@@ -394,7 +394,7 @@ ja:{subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone
   prev:"先週の実績",pdone:"実施",pundone:"未完了",carryAll:"未完了を今週へ持ち越す",carried:"持ち越し済",carry1:"今週へ持ち越す",
   review:"今週の振り返り・課題",good:"振り返り",issues:"課題・問題点",memo:"メモ（週をまたいで残ります）",addNote:"＋ 追加",
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
-  saveErr:"保存できませんでした",nosave:"デモ表示です。ここでの入力は保存されません。",
+  stale:"新しい版が公開されています。再読み込みすると続けて編集できます。",reload:"再読み込み",saveErr:"保存できませんでした",nosave:"デモ表示です。ここでの入力は保存されません。",
   viewonly:"名前を登録すると、自分のタスクを入力できます。",start:"はじめる / ログイン",
   ro:"閲覧のみ",hideDone:"完了を隠す",undo:"元に戻す",noUndo:"これ以上戻せません",
   rename:"アカウント",renameP:"チームのみんなに表示される名前です。",ok:"保存",cancel:"キャンセル",
@@ -410,7 +410,7 @@ en:{subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",
   prev:"Last Week's Results",pdone:"Done",pundone:"Not finished",carryAll:"Carry unfinished tasks to this week",carried:"Carried over",carry1:"Carry to this week",
   review:"This Week's Review & Issues",good:"Review",issues:"Issues & Problems",memo:"Memo (stays across weeks)",addNote:"+ Add",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
-  saveErr:"Couldn't save",nosave:"Demo view. Nothing you enter here is saved.",
+  stale:"A newer version is available. Reload to keep editing.",reload:"Reload",saveErr:"Couldn't save",nosave:"Demo view. Nothing you enter here is saved.",
   viewonly:"Register your name to enter your own tasks.",start:"Start / Log in",
   ro:"View only (only the owner of this board can edit)",hideDone:"Hide done",undo:"Undo",noUndo:"Nothing to undo",
   rename:"Account",renameP:"This name is shown to the team.",ok:"Save",cancel:"Cancel",
@@ -426,7 +426,7 @@ th:{subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิ
   prev:"ผลงานสัปดาห์ที่แล้ว",pdone:"ทำแล้ว",pundone:"ยังไม่เสร็จ",carryAll:"ย้ายงานที่ยังไม่เสร็จมาสัปดาห์นี้",carried:"ย้ายแล้ว",carry1:"ย้ายมาสัปดาห์นี้",
   review:"ทบทวนและปัญหาของสัปดาห์นี้",good:"ทบทวน",issues:"ปัญหา / สิ่งที่ต้องแก้ไข",memo:"โน้ต (อยู่ต่อทุกสัปดาห์)",addNote:"+ เพิ่ม",
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
-  saveErr:"บันทึกไม่สำเร็จ",nosave:"โหมดตัวอย่าง ข้อมูลที่กรอกจะไม่ถูกบันทึก",
+  stale:"มีเวอร์ชันใหม่แล้ว โหลดหน้าใหม่เพื่อแก้ไขต่อ",reload:"โหลดใหม่",saveErr:"บันทึกไม่สำเร็จ",nosave:"โหมดตัวอย่าง ข้อมูลที่กรอกจะไม่ถูกบันทึก",
   viewonly:"ลงทะเบียนชื่อเพื่อบันทึกงานของตัวเอง",start:"เริ่มใช้งาน / เข้าสู่ระบบ",
   ro:"ดูอย่างเดียว (เจ้าของบอร์ดเท่านั้นที่แก้ไขได้)",hideDone:"ซ่อนงานที่เสร็จ",undo:"ย้อนกลับ",noUndo:"ย้อนกลับไม่ได้แล้ว",
   rename:"บัญชี",renameP:"ชื่อนี้จะแสดงให้ทีมเห็น",ok:"บันทึก",cancel:"ยกเลิก",
@@ -470,6 +470,10 @@ function isDay(k){ return /^d[0-6]$/.test(k); }
 
 function normSubs(a){ return Array.isArray(a)?a.filter(function(x){ return x&&typeof x==="object"; }).slice(0,30).map(function(x){ return {id:String(x.id||nid()),text:String(x.text||""),done:!!x.done}; }):[]; }
 function isDate(v){ return typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v); }
+/* SCHEMA goes up whenever saved data gains fields; a page that meets data newer than itself stops writing */
+var SCHEMA=2, stale=false;
+function tooNew(d){ return !!(d&&typeof d==="object"&&+d.v>SCHEMA); }
+function setStale(){ if(stale) return; stale=true; try{ render(); }catch(_){} }
 function normTask(x){
   var n={id:String(x&&x.id||nid()),text:String(x&&x.text||""),color:COLORS.indexOf(x&&x.color)>=0?x.color:"white",done:!!(x&&x.done)};
   if(x){
@@ -492,7 +496,7 @@ function normRules(a){
 function normList(a){ return Array.isArray(a)?a.filter(function(x){return x&&typeof x==="object";}).map(function(x){ var n=normTask(x); if(x.carried) n.carried=true; return n; }):[]; }
 function normWeek(d){
   d=d&&typeof d==="object"?d:{};
-  var o={v:1,days:{},spans:[],good:normList(d.good),issues:normList(d.issues)};
+  var o={v:SCHEMA,days:{},spans:[],good:normList(d.good),issues:normList(d.issues)};
   DAYS.forEach(function(k){ o.days[k]=normList(d.days&&d.days[k]); });
   o.spans=normSpans(d.spans);
   o.gen=Array.isArray(d.gen)?d.gen.filter(function(x){ return typeof x==="string"; }).slice(-600):[];
@@ -505,8 +509,8 @@ function normSpans(arr){
     n.from=a; n.to=b; return n;
   });
 }
-function normCommon(d){ return {v:1,spans:normSpans(d&&d.spans)}; }
-function normMemo(d){ return {v:1,tasks:normList(d&&d.tasks),rules:normRules(d&&d.rules)}; }
+function normCommon(d){ return {v:SCHEMA,spans:normSpans(d&&d.spans)}; }
+function normMemo(d){ return {v:SCHEMA,tasks:normList(d&&d.tasks),rules:normRules(d&&d.rules)}; }
 function countWeek(w){
   var c=0,d=0;
   DAYS.forEach(function(k){ w.days[k].forEach(function(x){ c++; if(x.done) d++; }); });
@@ -593,6 +597,7 @@ function openDoc(ref,norm){
     var def=!m.fromCache;
     if(def){ clearTimeout(lt); }
     if(o.dirty||o.saving){ if(def) o.loaded=true; return; }
+    if(snap.exists&&tooNew(snap.data())){ setStale(); return; }
     var was=JSON.stringify(o.data), wasLoaded=o.loaded;
     if(snap.exists) o.data=norm(clone(snap.data()));
     else if(def) o.data=norm(null);
@@ -620,6 +625,7 @@ function flush(o){
   write(o);
 }
 function write(o){
+  if(stale){ o.dirty=false; return; }
   o.saving=true; o.dirty=false;
   var body=clone(o.data); body.updatedAt=new Date().toISOString();
   o.ref.set(body).then(function(){
@@ -630,6 +636,7 @@ function write(o){
     o.saving=false; o.wEnd=Date.now();
     var code=(e&&e.code)||"error";
     if(code==="forbidden"){ roForced=true; render(); setStatus(t("badPin")); return; }
+    if(code==="stale_client"){ setStale(); setStatus(t("stale")); return; }
     if(code==="offline"&&!o.closed){ o.dirty=true; clearTimeout(o.timer); o.timer=setTimeout(function(){ flush(o); },5000); }
     setStatus(t("saveErr")+"（"+code+"）");
   });
@@ -699,7 +706,7 @@ function mockDb(){
 
 /* ---------- who can edit what ---------- */
 function mayEditBoard(){
-  if(team||!mid||!ready) return false;
+  if(stale||team||!mid||!ready) return false;
   if(mid===myId) return canWrite!==false&&!roForced;
   return isOwner&&!roForced;
 }
@@ -735,6 +742,7 @@ function openBoard(){
   prev.ref=ref;
   ref.get().then(function(s){
     if(tok!==prev.tok) return;
+    if(s.exists&&tooNew(s.data())){ setStale(); return; }
     prev.def=!(s.metadata&&s.metadata.fromCache);
     prev.data=s.exists?normWeek(clone(s.data())):null;
     onRemote();
@@ -846,6 +854,11 @@ document.addEventListener("focusout",function(){ setTimeout(function(){ if(defer
 
 function showBanner(){
   var b=document.getElementById("banner"), msg="", btn=false;
+  if(stale){
+    b.textContent=t("stale"); b.hidden=false;
+    var rb=document.createElement("button"); rb.type="button"; rb.textContent=t("reload"); rb.addEventListener("click",function(){ location.reload(); }); b.appendChild(rb);
+    document.getElementById("adm").textContent=""; return;
+  }
   if(mock) msg=t("nosave");
   else if(ready&&(!myId||roForced)){ msg=roForced?t("badPin"):t("viewonly"); btn=true; }
   b.textContent=msg; b.hidden=!msg;
@@ -966,6 +979,7 @@ function quickHTML(){
 function remoteAdd(id,key,text){
   var ref=db.doc("staff/"+id+"/weeks/"+wof(key)), dk=sub(key);
   return ref.get().then(function(s2){
+    if(s2.exists&&tooNew(s2.data())){ setStale(); throw {code:"stale_client"}; }
     var d=normWeek(s2.exists?clone(s2.data()):null), tk={id:nid(),text:text,color:"white",done:false};
     if(id!==myId) tk.by=1;
     d.days[dk].push(tk); d.updatedAt=new Date().toISOString();
@@ -1269,6 +1283,7 @@ function autoCarry(){
     var ref=db.doc("staff/"+who+"/weeks/"+pk);
     ref.get().then(function(s2){
       if(!s2.exists||mid!==who||WK[cw]!==w||w.closed) return;
+      if(tooNew(s2.data())){ setStale(); return; }
       var pd=normWeek(clone(s2.data())), m2=pull(pd);
       if(!m2.length) return;
       m2.forEach(function(x){ w.data.days["d"+todayIdx()].push(x); });

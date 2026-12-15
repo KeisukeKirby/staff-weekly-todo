@@ -229,6 +229,11 @@ html,body{background:#f7f8fa}
 html,body{background:#fff}
 header.top{padding-top:14px}
 header.top h1{font-size:20px;font-weight:600;letter-spacing:0}
+#trb{border:1px solid #cfcbcb;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:500;border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+#trb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#trb.busy{opacity:.6}
+#trb[hidden]{display:none}
+@media (max-width:720px){ header.top{gap:8px} header.top h1{margin-right:auto} header.top .status{order:9;width:100%;margin:0;text-align:right} }
 #lang{border:1px solid #cfcbcb;color:var(--ink);font-weight:500;border-radius:6px}
 .chip{background:#fff;border:1px solid var(--line);font-weight:500;padding:4px 12px 4px 5px}
 .chip.on{border-color:var(--ink);background:#f9f8f8}
@@ -372,6 +377,7 @@ table.st td.av{box-shadow:inset 3px 0 0 #cfcbcb}
 <header class="top">
   <h1>Weekly To-Do</h1>
   <div class="status" id="status"></div>
+  <button id="trb" type="button" aria-pressed="false" hidden></button>
   <select id="lang" aria-label="Language">
     <option value="ja">日本語</option><option value="en">English</option><option value="th">ไทย</option>
   </select>
@@ -396,7 +402,7 @@ ja:{subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
   stale:"新しい版が公開されています。再読み込みすると続けて編集できます。",reload:"再読み込み",saveErr:"保存できませんでした",nosave:"デモ表示です。ここでの入力は保存されません。",
   viewonly:"名前を登録すると、自分のタスクを入力できます。",start:"はじめる / ログイン",
-  ro:"閲覧のみ",hideDone:"完了を隠す",undo:"元に戻す",noUndo:"これ以上戻せません",
+  ro:"閲覧のみ",hideDone:"完了を隠す",trB:"翻訳",trO:"原文に戻す",trBusy:"翻訳中…",trHint:"翻訳を表示中です。編集するときは原文に戻ります。",trNC:"翻訳の準備がまだ終わっていません。管理者に連絡してください。",trLim:"今日の翻訳量の上限に達しました。明日また使えます。",trErr:"翻訳できませんでした。少し待ってからもう一度押してください。",undo:"元に戻す",noUndo:"これ以上戻せません",
   rename:"アカウント",renameP:"チームのみんなに表示される名前です。",ok:"保存",cancel:"キャンセル",
   who:"あなたは誰ですか？",whoP:"自分の名前を選んでください。初めての方は「新しく登録」から。",newReg:"＋ 新しく登録",viewOnlyBtn:"閉じる",
   pinFor:"のPINを入力",pinL:"PIN（数字4〜8桁）",pinP:"PINはこの端末に記憶されるので、入力は最初の1回だけです。忘れたら管理者に再設定を依頼してください。",nameL:"名前",
@@ -412,7 +418,7 @@ en:{subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
   stale:"A newer version is available. Reload to keep editing.",reload:"Reload",saveErr:"Couldn't save",nosave:"Demo view. Nothing you enter here is saved.",
   viewonly:"Register your name to enter your own tasks.",start:"Start / Log in",
-  ro:"View only (only the owner of this board can edit)",hideDone:"Hide done",undo:"Undo",noUndo:"Nothing to undo",
+  ro:"View only (only the owner of this board can edit)",hideDone:"Hide done",trB:"Translate",trO:"Show original",trBusy:"Translating…",trHint:"Showing translations. Editing brings back the original text.",trNC:"Translation is not set up yet. Please contact the admin.",trLim:"Today's translation limit is reached. Try again tomorrow.",trErr:"Could not translate. Wait a moment and press the button again.",undo:"Undo",noUndo:"Nothing to undo",
   rename:"Account",renameP:"This name is shown to the team.",ok:"Save",cancel:"Cancel",
   who:"Who are you?",whoP:"Choose your name. If this is your first time, tap \"New member\".",newReg:"+ New member",viewOnlyBtn:"Close",
   pinFor:": enter PIN",pinL:"PIN (4–8 digits)",pinP:"Your PIN is remembered on this device, so you only type it once. If you forget it, ask the admin to reset it.",nameL:"Name",
@@ -428,7 +434,7 @@ th:{subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิ
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
   stale:"มีเวอร์ชันใหม่แล้ว โหลดหน้าใหม่เพื่อแก้ไขต่อ",reload:"โหลดใหม่",saveErr:"บันทึกไม่สำเร็จ",nosave:"โหมดตัวอย่าง ข้อมูลที่กรอกจะไม่ถูกบันทึก",
   viewonly:"ลงทะเบียนชื่อเพื่อบันทึกงานของตัวเอง",start:"เริ่มใช้งาน / เข้าสู่ระบบ",
-  ro:"ดูอย่างเดียว (เจ้าของบอร์ดเท่านั้นที่แก้ไขได้)",hideDone:"ซ่อนงานที่เสร็จ",undo:"ย้อนกลับ",noUndo:"ย้อนกลับไม่ได้แล้ว",
+  ro:"ดูอย่างเดียว (เจ้าของบอร์ดเท่านั้นที่แก้ไขได้)",hideDone:"ซ่อนงานที่เสร็จ",trB:"แปล",trO:"ดูต้นฉบับ",trBusy:"กำลังแปล…",trHint:"กำลังแสดงคำแปล เมื่อแก้ไขจะกลับเป็นข้อความต้นฉบับ",trNC:"ระบบแปลยังไม่พร้อมใช้งาน กรุณาติดต่อผู้ดูแล",trLim:"ถึงขีดจำกัดการแปลของวันนี้แล้ว ลองใหม่พรุ่งนี้",trErr:"แปลไม่สำเร็จ กรุณารอสักครู่แล้วกดอีกครั้ง",undo:"ย้อนกลับ",noUndo:"ย้อนกลับไม่ได้แล้ว",
   rename:"บัญชี",renameP:"ชื่อนี้จะแสดงให้ทีมเห็น",ok:"บันทึก",cancel:"ยกเลิก",
   who:"คุณคือใคร?",whoP:"เลือกชื่อของคุณ ถ้าใช้ครั้งแรกให้กด \"ลงทะเบียนใหม่\"",newReg:"+ ลงทะเบียนใหม่",viewOnlyBtn:"ปิด",
   pinFor:": กรอก PIN",pinL:"PIN (ตัวเลข 4–8 หลัก)",pinP:"PIN จะถูกจำไว้ในเครื่องนี้ กรอกแค่ครั้งแรกครั้งเดียว ถ้าลืมให้แจ้งผู้ดูแลเพื่อรีเซ็ต",nameL:"ชื่อ",
@@ -917,7 +923,7 @@ function renderNav(){
     if(mayEditBoard()) h+='<button class="nb" data-act="undo" type="button" title="Ctrl+Z"'+(hist.length?'':' disabled')+'>↶ '+esc(t("undo"))+'</button>';
   }
   document.getElementById("nav").innerHTML=h;
-  document.getElementById("hint").textContent=team?"":(mayEditBoard()?t("hint"):(ready?t("ro"):""));
+  document.getElementById("hint").textContent=trOn?t("trHint"):team?"":(mayEditBoard()?t("hint"):(ready?t("ro"):""));
 }
 function cardHTML(x,k,ed){
   var sb=sub(k), isCm=sb==="common", isSpan=sb==="spans"||isCm, op=!!openSubs[x.id];
@@ -927,7 +933,7 @@ function cardHTML(x,k,ed){
   var h='<div class="'+cls+'" data-id="'+esc(x.id)+'"'+(ed&&!isCm?' draggable="true"':'')+st+'>';
   if(isCm) h+='<span class="pin" title="'+esc(t("common"))+'">📌</span>';
   else if(sb!=="good"&&sb!=="issues") h+='<button class="ck" type="button" data-act="toggle"'+(ed?'':' disabled')+' aria-label="'+esc(t("done"))+'" aria-pressed="'+(x.done?'true':'false')+'">✓</button>';
-  h+='<div class="tx" data-ph="'+esc(t("ph"))+'">'+fmt(x.text)+'</div>';
+  h+='<div class="tx notranslate" translate="no" data-ph="'+esc(t("ph"))+'"'+trAttr(x.text)+'>'+fmt(tr(x.text))+'</div>';
   if(isSpan){ var a=fromKey(wof(k)); h+='<span class="rg">'+esc(md(addDays(a,x.from))+(x.to>x.from?"–"+md(addDays(a,x.to)):""))+'</span>'; }
   if(ed) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
   var meta='';
@@ -942,7 +948,7 @@ function cardHTML(x,k,ed){
   if(op){
     h+='<div class="subs">';
     (x.subs||[]).forEach(function(q){
-      h+='<div class="s1'+(q.done?' d':'')+'"><button class="ck" type="button" data-act="subtoggle" data-sid="'+esc(q.id)+'"'+(ed?'':' disabled')+'>✓</button><span>'+esc(q.text)+'</span>'+
+      h+='<div class="s1'+(q.done?' d':'')+'"><button class="ck" type="button" data-act="subtoggle" data-sid="'+esc(q.id)+'"'+(ed?'':' disabled')+'>✓</button><span class="notranslate" translate="no"'+trAttr(q.text)+'>'+esc(tr(q.text))+'</span>'+
         (ed?'<button class="sx" type="button" data-act="subdel" data-sid="'+esc(q.id)+'" aria-label="'+esc(t("tDel"))+'">×</button>':'')+'</div>';
     });
     if(ed) h+='<input class="sa" data-id="'+esc(x.id)+'" placeholder="'+esc(t("addSub"))+'" maxlength="200" enterkeyhint="done">';
@@ -1020,7 +1026,7 @@ function prevHTML(ed){
   h+='</div>';
   if(!prev.data||(!dn.length&&!un.length)) return h+'<div class="empty">'+esc(t("noPrev"))+'</div></section>';
   function pc(x,und){
-    return '<div class="card ro c-'+x.color+'"><div class="tx">'+fmt(x.text)+'</div>'+
+    return '<div class="card ro c-'+x.color+'"><div class="tx notranslate" translate="no"'+trAttr(x.text)+'>'+fmt(tr(x.text))+'</div>'+
       (und?(x.carried?'<span class="tag">↪ '+esc(t("carried"))+'</span>':(ed&&prev.def?'<button class="pill" data-act="carry" data-id="'+esc(x.id)+'" type="button" title="'+esc(t("carry1"))+'">↪</button>':'')):'')+'</div>';
   }
   h+='<div class="two"><div class="subcol"><div class="sub">'+esc(t("pdone"))+'（'+dn.length+'）</div>'+(dn.map(function(x){ return pc(x,false); }).join("")||'<div class="empty">'+esc(t("none"))+'</div>')+'</div>'+
@@ -1088,7 +1094,7 @@ function teamHTML(){
     var show=isCur?w.days["d"+ti].concat(w.spans.filter(function(x){ return x.from<=ti&&x.to>=ti; })):[];
     if(isCur){
       h+='<div class="tlh">'+esc(t("todayTasks"))+'</div>';
-      if(show.length){ h+='<ul class="tl">'; show.slice(0,8).forEach(function(x){ h+='<li class="'+(x.done?'d':'')+'">'+fmt(x.text.split("\n")[0])+'</li>'; }); h+='</ul>'; if(show.length>8) h+='<div class="ct">+'+(show.length-8)+'</div>'; }
+      if(show.length){ h+='<ul class="tl">'; show.slice(0,8).forEach(function(x){ h+='<li class="notranslate'+(x.done?' d':'')+'" translate="no"'+trAttr(x.text.split("\n")[0])+'>'+fmt(tr(x.text.split("\n")[0]))+'</li>'; }); h+='</ul>'; if(show.length>8) h+='<div class="ct">+'+(show.length-8)+'</div>'; }
       else h+='<div class="empty">'+esc(t("none"))+'</div>';
     }else if(!c.c) h+='<div class="empty">'+esc(t("noTasks"))+'</div>';
     h+='</button>';
@@ -1114,7 +1120,73 @@ function renderBody(){
     if(window.matchMedia("(max-width:720px)").matches&&view!=="w1"){ var tc=app.querySelector(".cell.today"); if(tc) tc.scrollIntoView({block:"start"}); }
   }
 }
-function render(){ auto(); showBanner(); renderChips(); renderNav(); renderBody(); }
+function render(){ auto(); showBanner(); renderChips(); renderNav(); trWant={}; renderBody(); trFlush(); }
+
+/* ---------- translation: display only, the saved text never changes ---------- */
+var trOn=false,trBusy=false,trMap={},trWant={},trGen=0;
+try{ trOn=localStorage.getItem("twk-tr")==="1"; }catch(_){}
+function trNeeds(s){
+  if(!/\p{L}/u.test(s)||s.length>3000) return false;
+  var kana=/[\u3041-\u30FA]/.test(s), thai=/[\u0E01-\u0E5B]/.test(s);
+  if(lang==="ja") return !(kana&&!thai);
+  if(lang==="th") return !(thai&&!kana);
+  return true;
+}
+function tr(s){
+  if(!trOn||!s||!trNeeds(s)) return s;
+  var k=lang+"|"+s;
+  if(Object.prototype.hasOwnProperty.call(trMap,k)) return trMap[k]||s;
+  trWant[k]=s; return s;
+}
+function trAttr(s){ return ' data-tr="'+esc(s)+'"'+(tr(s)!==s?' title="'+esc(s)+'"':''); }
+/* swaps the shown text in place, so a field being typed in keeps its focus */
+function trPaint(){
+  trWant={};
+  app.querySelectorAll("[data-tr]").forEach(function(n){
+    var s=n.getAttribute("data-tr"), v=tr(s);
+    if(n.contentEditable==="true") return;
+    n.innerHTML=n.nodeName==="SPAN"?esc(v):fmt(v);
+    if(v!==s) n.title=s; else n.removeAttribute("title");
+  });
+  renderNav(); trFlush();
+}
+function trSet(on){
+  trOn=on; trGen++; trWant={}; trBusy=false;
+  if(!mock) try{ localStorage.setItem("twk-tr",on?"1":"0"); }catch(_){}
+}
+function trButton(){
+  var b=document.getElementById("trb");
+  b.hidden=!ready||(!team&&!mid);
+  b.textContent=trOn?(trBusy?t("trBusy"):t("trO")):t("trB");
+  b.className=(trOn?"on":"")+(trBusy?" busy":""); b.setAttribute("aria-pressed",trOn?"true":"false");
+}
+function trAsk(l,texts){
+  if(mock) return new Promise(function(ok){ setTimeout(function(){ ok({texts:texts.map(function(x){ return "["+l.toUpperCase()+"] "+x; })}); },400); });
+  return fetch(CFG.url+"/functions/v1/translate",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},
+    body:JSON.stringify({member:cred.id||"",pin:cred.admin||cred.pin||"",lang:l,texts:texts})
+  }).then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ if(!r.ok||!j||!Array.isArray(j.texts)) throw {code:(j&&j.message)||"failed"}; return j; }); });
+}
+/* called after every render: fetches what the render asked for, a few at a time */
+function trFlush(){
+  if(!trOn||trBusy){ trButton(); return; }
+  var ks=Object.keys(trWant).filter(function(k){ return k.indexOf(lang+"|")===0; }), part=[], n=0;
+  ks.some(function(k){ var c=trWant[k].length; if(part.length&&(part.length>=40||n+c>3000)) return true; part.push(k); n+=c; return false; });
+  trWant={};
+  if(!part.length){ trButton(); return; }
+  var g=trGen, l=lang, src=part.map(function(k){ return k.slice(l.length+1); });
+  trBusy=true; trButton();
+  trAsk(l,src).then(function(j){
+    part.forEach(function(k,i){ trMap[k]=typeof j.texts[i]==="string"?j.texts[i]:""; });
+    if(g!==trGen) return;
+    trBusy=false; trPaint();
+  },function(e){
+    if(g!==trGen) return;
+    var c=(e&&e.code)||"";
+    trSet(false); trPaint();
+    setStatus(c==="forbidden"?t("badPin"):t(c==="not_configured"||c==="bad_key"?"trNC":(c==="daily_limit"?"trLim":"trErr")));
+  });
+}
+document.getElementById("trb").addEventListener("click",function(){ trSet(!trOn); setStatus(""); closeMenu(); render(); });
 
 /* ---------- editing text ---------- */
 function toMd(n){
@@ -1128,9 +1200,12 @@ function toMd(n){
   });
   return s;
 }
+var editBase=null;
 function startEdit(tx){
   if(!canEdit()) return;
-  var card=tx.closest(".card"); card.draggable=false;
+  var card=tx.closest(".card"), f0=findTask(card.dataset.id); card.draggable=false;
+  if(f0&&toMd(tx)!==f0.task.text) tx.innerHTML=fmt(f0.task.text);
+  tx.removeAttribute("title"); editBase=toMd(tx);
   tx.contentEditable="true"; tx.focus();
   var r=document.createRange(); r.selectNodeContents(tx); r.collapse(false);
   var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
@@ -1141,8 +1216,8 @@ function endEdit(tx){
   var f=findTask(card.dataset.id); if(!f) return;
   var v=toMd(tx).replace(/ /g," ").replace(/\n+$/,"");
   if(!v.trim()){ if(begin()){ f.arr.splice(f.idx,1); save(f.o); } defer=true; return; }
-  if(v!==f.task.text){ if(begin()){ f.task.text=v; save(f.o); } defer=true; }
-  else { card.draggable=true; tx.innerHTML=fmt(f.task.text); }
+  if(v!==f.task.text&&toMd(tx)!==editBase){ if(begin()){ f.task.text=v; save(f.o); } defer=true; }
+  else { card.draggable=true; tx.innerHTML=fmt(tr(f.task.text)); if(tr(f.task.text)!==f.task.text) tx.title=f.task.text; }
 }
 app.addEventListener("focusout",function(e){
   var tg=e.target;
@@ -1546,6 +1621,7 @@ langSel.value=lang;
 function setLang(l){
   lang=L[l]?l:"en";
   try{ localStorage.setItem("twk-lang",lang); }catch(_){}
+  trGen++; trBusy=false;
   document.documentElement.lang=lang; langSel.value=lang; closeMenu(); render();
 }
 langSel.addEventListener("change",function(){ setLang(langSel.value); });

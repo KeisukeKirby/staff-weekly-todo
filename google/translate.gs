@@ -1,14 +1,20 @@
 // Weekly To-Do: free translation through the Google account that owns this script.
-// 1. Run "setup" once. It prints the key (WTODO_TR_KEY) and three sample translations.
+// 1. Run "setup" once. It creates and prints the key (WTODO_TR_KEY).
 // 2. Deploy as a web app: execute as "Me", access "Anyone".
 
 function setup() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('KEY')) props.setProperty('KEY', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
   console.log('WTODO_TR_KEY: ' + props.getProperty('KEY'));
+}
+
+// Prints sample translations only, never the key.
+function sample() {
   console.log(one_({ from: 'en', html: 'Send the display plan to <span translate="no">Central Ladprao</span>' }, 'ja'));
   console.log(one_({ from: 'ja', html: '明日までに在庫を確認する' }, 'th'));
   console.log(one_({ from: 'th', html: 'โทรติดต่อกลับลูกค้าเรื่องไซส์รองเท้า' }, 'en'));
+  console.log(one_({ from: 'en', html: 'Prepare <b>sales materials</b> for front-line staff.<br>Follow up with <span translate="no">OLENO</span> next week' }, 'ja'));
+  console.log(one_({ from: 'th', html: 'ไป Set up Event ที่ร้านพาราไดซ์พาร์ค' }, 'ja'));
 }
 
 function doPost(e) {

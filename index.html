@@ -399,9 +399,8 @@ body{overflow-x:clip;max-width:100%}
   input,select,textarea,[contenteditable]{font-size:16px!important}
   .cal .card .tx{font-size:16px} /* same size before and while editing */
 }
-/* Opened from the home screen: behaves like an app, no sideways drag and no pinch zoom */
-html.app,html.app body{touch-action:pan-y}
-html.app .chips,html.app .pscroll,html.app .tscroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+/* Reaching the end of a sideways strip must not drag the page along. Pinch zoom stays available. */
+.chips,.pscroll,.tscroll{overscroll-behavior-x:contain}
 </style>
 </head>
 <body>
@@ -425,7 +424,6 @@ html.app .chips,html.app .pscroll,html.app .tscroll{touch-action:pan-x pan-y;ove
 <script>
 (function(){
 "use strict";
-if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)) document.documentElement.classList.add("app");
 
 /* ---------- i18n ---------- */
 var L={

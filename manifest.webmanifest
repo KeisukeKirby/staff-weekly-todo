@@ -1,0 +1,9 @@
+{
+  "name": "Team Weekly To-Do",
+  "short_name": "Weekly To-Do",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#f6f6f4"
+}

@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team Weekly To-Do</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weekly To-Do">
+<meta name="theme-color" content="#f6f6f4">
 <style>
 :root{
   --ink:#1f2328; --mute:#6b7280; --line:#d9dce1; --bg:#f6f6f4; --accent:#2f6fd0; --accent2:#6ea6f0;
@@ -386,6 +391,17 @@ table.st td.av{box-shadow:inset 3px 0 0 #cfcbcb}
   .sa{font-size:14px;padding:6px 0}
   .meta{font-size:12px;padding-left:28px}
 }
+/* Phones: the page itself never moves sideways. Only the strips made to scroll do. */
+html{overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;max-width:100%}
+@media (max-width:720px){
+  /* iOS zooms the page when a field under 16px takes focus, and the zoomed page then slides sideways */
+  input,select,textarea,[contenteditable]{font-size:16px!important}
+  .cal .card .tx{font-size:16px} /* same size before and while editing */
+}
+/* Opened from the home screen: behaves like an app, no sideways drag and no pinch zoom */
+html.app,html.app body{touch-action:pan-y}
+html.app .chips,html.app .pscroll,html.app .tscroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 </style>
 </head>
 <body>
@@ -409,6 +425,7 @@ table.st td.av{box-shadow:inset 3px 0 0 #cfcbcb}
 <script>
 (function(){
 "use strict";
+if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)) document.documentElement.classList.add("app");
 
 /* ---------- i18n ---------- */
 var L={

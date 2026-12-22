@@ -111,6 +111,12 @@ main{padding:14px 24px 80px}
 .tcard:hover{border-color:var(--accent2)}
 .tcard .nm{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;margin-bottom:8px}
 .tcard .av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.plan.team{margin-bottom:16px}
+.cal .card.tc{cursor:pointer;flex-wrap:nowrap;align-items:flex-start;gap:5px;padding:4px 5px}
+.cal .card.tc:hover{border-color:#afabac;border-left-color:var(--st)}
+.card.tc .who{flex:none;min-width:22px;text-align:center;font-size:10.5px;font-weight:800;line-height:1.5;border-radius:4px;padding:0 3px;color:#1f2328;white-space:nowrap}
+.card.tc .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.4;word-break:break-word;cursor:pointer}
+.card.tc .rg{flex:none}
 .tcard .bar{width:100%;margin:4px 0 4px}
 .tcard .ct{font-size:12px;color:var(--mute)}
 .mini{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
@@ -452,6 +458,7 @@ body{overflow-x:clip;max-width:100%}
   /* iOS zooms the page when a field under 16px takes focus, and the zoomed page then slides sideways */
   input,select,textarea,[contenteditable]{font-size:16px!important}
   .cal .card .tx{font-size:16px} /* same size before and while editing */
+  .cal .card.tc .tx{font-size:14px} .card.tc .who{font-size:12px;min-width:26px}
 }
 @media (max-width:720px){
   .cell.wkoff{display:none}
@@ -741,7 +748,7 @@ var CP=null,CO=null,WK={},SK={},view="w1",mo=new Date(new Date().getFullYear(),n
 try{ var sv=localStorage.getItem("twk-view"); if(sv==="w2"||sv==="mo") view=sv; }catch(_){}
 if(view==="mo") wk=keyOf(monday(mo));
 function weeks(){
-  if(team||view==="w1") return [wk];
+  if(view==="w1") return [wk];
   if(view==="w2") return [wk,keyOf(addDays(fromKey(wk),7))];
   var a=[],d=monday(mo),end=new Date(mo.getFullYear(),mo.getMonth()+1,0);
   while(d<=end){ a.push(keyOf(d)); d=addDays(d,7); }
@@ -752,17 +759,17 @@ function ruleOf(id){ if(!M) return null; for(var i=0;i<M.data.rules.length;i++) 
 function sub(k){ var i=k.indexOf("|"); return i<0?k:k.slice(i+1); }
 function wof(k){ var i=k.indexOf("|"); return i<0?wk:k.slice(0,i); }
 function hasToday(){ return weeks().indexOf(curWeek())>=0; }
-function enterTeam(){ if(view==="mo") wk=hasToday()?curWeek():keyOf(monday(mo)); team=true; }
-function leaveTeam(){ if(team&&view==="mo"){ var th=addDays(fromKey(wk),3); mo=new Date(th.getFullYear(),th.getMonth(),1); wk=keyOf(monday(mo)); } team=false; }
+function enterTeam(){ team=true; }
+function leaveTeam(){ team=false; }
 function setView(v){
   if(v===view) return;
   var cur=hasToday(), th=addDays(fromKey(wk),3);
-  if(v==="mo"){ var b=cur?new Date():(view==="w2"?fromKey(wk):th); mo=new Date(b.getFullYear(),b.getMonth(),1); if(!team) wk=keyOf(monday(mo)); }
-  else if(view==="mo"&&!team){ wk=cur?curWeek():keyOf(monday(mo)); }
+  if(v==="mo"){ var b=cur?new Date():(view==="w2"?fromKey(wk):th); mo=new Date(b.getFullYear(),b.getMonth(),1); wk=keyOf(monday(mo)); }
+  else if(view==="mo"){ wk=cur?curWeek():keyOf(monday(mo)); }
   view=v; try{ localStorage.setItem("twk-view",v); }catch(_){}
   quickKey=null; jump=true; closeMenu(); openBoard(); render();
 }
-var teamData={},teamTok=0,teamLoaded=false;
+var teamData={},teamTok=0,teamLoaded=false,teamW={},teamPer={},teamCo=[];
 var hist=[],selId=null,focusNew=null,refocus=null,defer=false,hideDone=false;
 try{ hideDone=localStorage.getItem("twk-hide")==="1"; }catch(_){}
 var statusEl=document.getElementById("status"), app=document.getElementById("app");
@@ -1002,9 +1009,21 @@ function loadTeam(){
     sk.forEach(function(k,i){ statData[k]={}; ids.forEach(function(id){ statData[k][id]=countWeek(withPeriods(res[i]&&res[i][id],k,per[id])); }); });
     if(team) renderBody();
   },function(){});
-  Promise.all([job,pj]).then(function(r){
+  var ws=weeks(), last=keyOf(addDays(fromKey(ws[ws.length-1]),6));
+  var wj=Promise.all(ws.map(function(k){
+    if(k===wk) return job.then(function(arr){ var o={}; ids.forEach(function(id,i){ o[id]=arr[i]; }); return o; });
+    if(db.weekAll) return db.weekAll(k).then(function(o){ var r={}; ids.forEach(function(id){ r[id]=o[id]?normWeek(o[id]):null; }); return r; });
+    return Promise.all(ids.map(function(id){ return db.doc("staff/"+id+"/weeks/"+k).get().then(function(x){ return x.exists?normWeek(clone(x.data())):null; },function(){ return null; }); }))
+      .then(function(arr){ var o={}; ids.forEach(function(id,i){ o[id]=arr[i]; }); return o; });
+  }));
+  /* shared tasks sit on several boards: keep one copy of each */
+  var cj=Promise.all(ids.map(function(id){ return db.doc("staff/"+id+"/collab/"+ws[0]+"_"+last).get().then(function(x){ return normCollab(x.exists?x.data():null).tasks; },function(){ return []; }); }))
+    .then(function(a){ var seen={},o=[]; a.forEach(function(l){ l.forEach(function(x){ if(!seen[x.id]){ seen[x.id]=1; o.push(x); } }); }); return o; });
+  Promise.all([wj,pj,cj]).then(function(r){
     if(tok!==teamTok) return;
-    teamData={}; ids.forEach(function(id,i){ teamData[id]=withPeriods(r[0][i],wk,r[1][id]); });
+    teamW={}; ws.forEach(function(k,i){ teamW[k]={}; ids.forEach(function(id){ teamW[k][id]=r[0][i][id]||normWeek(null); }); });
+    teamPer=r[1]; teamCo=r[2];
+    teamData={}; ids.forEach(function(id){ teamData[id]=withPeriods(teamW[wk]&&teamW[wk][id],wk,r[1][id]); });
     teamLoaded=true; if(team) renderBody();
   },function(){ if(tok===teamTok) setStatus(t("noconn")); });
 }
@@ -1126,7 +1145,7 @@ function renderChips(){
   document.getElementById("chips").innerHTML=h;
 }
 function rangeLabel(){
-  if(view==="mo"&&!team){
+  if(view==="mo"){
     try{ return mo.toLocaleDateString(lang,{year:"numeric",month:"long"}); }catch(_){ return mo.getFullYear()+"/"+(mo.getMonth()+1); }
   }
   var ws=weeks(), a=fromKey(ws[0]), b=addDays(fromKey(ws[ws.length-1]),6);
@@ -1134,12 +1153,9 @@ function rangeLabel(){
 }
 function renderNav(){
   if(ready&&!team&&!mid){ document.getElementById("nav").innerHTML=""; document.getElementById("hint").textContent=""; return; }
-  var h='';
-  if(!team){
-    h+='<div class="vtabs">';
-    [["w1","v1"],["w2","v2"],["mo","vm"]].forEach(function(p){ h+='<button type="button" data-view="'+p[0]+'" class="'+(view===p[0]?'on':'')+'">'+esc(t(p[1]))+'</button>'; });
-    h+='</div>';
-  }
+  var h='<div class="vtabs">';
+  [["w1","v1"],["w2","v2"],["mo","vm"]].forEach(function(p){ h+='<button type="button" data-view="'+p[0]+'" class="'+(view===p[0]?'on':'')+'">'+esc(t(p[1]))+'</button>'; });
+  h+='</div>';
   h+='<button class="nb'+(hasToday()?' on':'')+'" data-nav="0" type="button">'+esc(t("today"))+'</button>'+
     '<button class="nb" data-nav="-1" type="button" aria-label="previous">‹</button>'+
     '<button class="nb" data-nav="1" type="button" aria-label="next">›</button>'+
@@ -1151,7 +1167,7 @@ function renderNav(){
     h+='<div class="prog"><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+d+' / '+c+' '+esc(t("done"))+'</span></div>';
   }
   h+='<div class="sp"></div>';
-  if(!team){
+  {
     h+='<button class="nb'+(hideDone?' on':'')+'" data-act="hide" type="button">'+esc(t("hideDone"))+'</button>';
     if(mayEditBoard()) h+='<button class="nb" data-act="undo" type="button" title="Ctrl+Z"'+(hist.length?'':' disabled')+'>↶ '+esc(t("undo"))+'</button>';
   }
@@ -1491,15 +1507,71 @@ function boardHTML(){
       '<div class="subcol"><div class="sub">'+esc(t("issues"))+'</div>'+listHTML("issues",ed,t("addNote"))+'</div></div></section></div>'+memo+'</div>';
   return h;
 }
+/* the whole team on one calendar: read-only cards, each tagged with whose it is */
+function whoTag(id){ return Array.from(dispName(id).trim()).slice(0,2).join("")||"?"; }
+function tcHTML(x,ids,isSpan,k){
+  ids=ids.filter(function(id){ return staff[id]; }); if(!ids.length) return "";
+  var line=x.text.split("\n")[0], st=isSpan?' style="--gc:'+(Math.min(x.from,NC-1)+1)+' / '+(Math.min(x.to,NC-1)+2)+'"':'';
+  var h='<div class="card tc c-'+x.color+(x.done?' done':'')+(x.cl?' cl':'')+(x.cr?' cr':'')+'" data-mid="'+esc(ids[0])+'"'+st+' role="button" tabindex="0">';
+  ids.forEach(function(id){ h+='<span class="who" style="background:'+esc(colorOf(id))+'" title="'+esc(dispName(id))+'">'+esc(whoTag(id))+'</span>'; });
+  h+='<div class="tx notranslate" translate="no"'+trAttr(line)+'>'+(x.done?'✓ ':'')+fmt(tr(line))+'</div>';
+  if(isSpan){ var a=fromKey(k); h+='<span class="rg">'+esc(x.start?md(fromKey(x.start))+(x.end>x.start?"–"+md(fromKey(x.end)):""):md(addDays(a,x.from))+(x.to>x.from?"–"+md(addDays(a,x.to)):""))+'</span>'; }
+  return h+'</div>';
+}
+function coWho(x){ return x.owner&&x.members.indexOf(x.owner)>=0?[x.owner]:x.members; }
+function teamCalHTML(ids){
+  var ws=weeks(), tk=keyOf(new Date());
+  function coOn(dkey){ return teamCo.filter(function(x){ return x.start===x.end&&x.start===dkey; }); }
+  function spansOf(k){ var o=[]; ids.forEach(function(id){ teamW[k][id].spans.concat(perIn(k,teamPer[id])).forEach(function(x){ o.push([x,[id]]); }); });
+    perIn(k,teamCo.filter(function(x){ return x.start!==x.end; })).forEach(function(x){ o.push([x,coWho(x)]); }); return o; }
+  function dayOf(k,i){ var o=[], d=keyOf(addDays(fromKey(k),i)); ids.forEach(function(id){ teamW[k][id].days["d"+i].forEach(function(x){ o.push([x,[id]]); }); });
+    coOn(d).forEach(function(x){ o.push([x,coWho(x)]); }); return o; }
+  NC=5;
+  ws.forEach(function(k){
+    if(lastSat(addDays(fromKey(k),5))||dayOf(k,5).length) NC=Math.max(NC,6);
+    if(dayOf(k,6).length) NC=7;
+    spansOf(k).forEach(function(p){ if(p[0].from>4) NC=Math.max(NC,p[0].to+1); });
+  });
+  var h='<section class="frame plan team"><div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
+  if(view==="mo"){ h+='<div class="whead">'; DN[lang].forEach(function(x,i){ if(i<NC) h+='<div class="'+(i>4?'we':'')+'">'+esc(x)+'</div>'; }); h+='</div>'; }
+  ws.forEach(function(k){
+    var a=fromKey(k);
+    h+='<div class="wrow"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
+    DAYS.forEach(function(dk,i){
+      if(i>=NC) return;
+      var d=addDays(a,i), arr=dayOf(k,i), dn=arr.filter(function(p){ return p[0].done; }).length;
+      var lb=view==="mo"?(d.getDate()===1?md(d):String(d.getDate())):md(d);
+      h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
+    });
+    h+='</div><div class="spans">';
+    spansOf(k).forEach(function(p){ h+=tcHTML(p[0],p[1],true,k); });
+    h+='</div><div class="cells">';
+    DAYS.forEach(function(dk,i){
+      if(i>=NC) return;
+      var d=addDays(a,i), arr=dayOf(k,i), isT=keyOf(d)===tk, off=i>4&&!(i===5&&lastSat(d))&&!arr.length;
+      h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(arr.length?'<span class="n">'+arr.filter(function(p){ return p[0].done; }).length+'/'+arr.length+'</span>':'')+'</div><div class="drop">';
+      arr.forEach(function(p){ h+=tcHTML(p[0],p[1],false,k); });
+      h+='</div></div>';
+    });
+    h+='</div></div>';
+  });
+  return h+'</div></div></section>';
+}
 function teamHTML(){
   var ids=memberIds(), isCur=wk===curWeek(), ti=todayIdx();
   if(!ids.length) return '<div class="empty">'+esc(t("noTasks"))+'</div>';
   if(!teamLoaded) return '<div class="empty">'+esc(t("loading"))+'</div>';
-  var h='<div class="tgrid">';
+  var one=view==="w1", ws=weeks(), z=keyOf(addDays(fromKey(ws[ws.length-1]),6));
+  var h=teamCalHTML(ids)+'<div class="tgrid">';
   ids.forEach(function(id){
-    var w=teamData[id]||normWeek(null), c=countWeek(w), pc=c.c?Math.round(c.d/c.c*100):0;
-    h+='<button class="tcard" data-mid="'+esc(id)+'" type="button"><div class="nm"><span class="av" style="background:'+esc(colorOf(id))+'">'+esc(initial(id))+'</span><span>'+esc(dispName(id))+'</span></div>'+
-      '<div class="bar"><i style="width:'+pc+'%"></i></div><div class="ct">'+c.d+' / '+c.c+' '+esc(t("done"))+(c.c-c.d?' ・ '+esc(t("left"))+' '+(c.c-c.d):'')+'</div><div class="mini">';
+    var w=teamData[id]||normWeek(null), c=countWeek(w), pc;
+    if(!one){ c={c:0,d:0}; ws.forEach(function(k){ var q=countWeek(teamW[k][id]); c.c+=q.c; c.d+=q.d; });
+      (teamPer[id]||[]).forEach(function(x){ if(x.start<=z&&x.end>=ws[0]){ c.c++; if(x.done) c.d++; } }); }
+    pc=c.c?Math.round(c.d/c.c*100):0;
+    h+='<button class="tcard" data-mid="'+esc(id)+'" type="button"><div class="nm"><span class="av" style="background:'+esc(colorOf(id))+'">'+esc(whoTag(id))+'</span><span>'+esc(dispName(id))+'</span></div>'+
+      '<div class="bar"><i style="width:'+pc+'%"></i></div><div class="ct">'+c.d+' / '+c.c+' '+esc(t("done"))+(c.c-c.d?' ・ '+esc(t("left"))+' '+(c.c-c.d):'')+'</div>';
+    if(!one){ h+='</button>'; return; }
+    h+='<div class="mini">';
     DAYS.forEach(function(k,i){
       var arr=w.days[k], d=arr.filter(function(x){ return x.done; }).length;
       h+='<span class="'+(isCur&&i===ti?'t':'')+(arr.length&&d===arr.length?' full':'')+'">'+esc(DN[lang][i])+' '+(arr.length?d+'/'+arr.length:'–')+'</span>';
@@ -1834,7 +1906,7 @@ function carry(id){
 }
 app.addEventListener("click",function(e){
   var tg=e.target;
-  var tc=tg.closest(".tcard"); if(tc){ leaveTeam(); mid=tc.dataset.mid; openMember(); render(); return; }
+  var tc=tg.closest(".tcard,.card.tc"); if(tc){ leaveTeam(); mid=tc.dataset.mid; openMember(); render(); return; }
   var btn=tg.closest("[data-act]"), card=tg.closest(".card");
   if(btn){
     var act=btn.dataset.act;
@@ -2107,12 +2179,12 @@ document.getElementById("nav").addEventListener("click",function(e){
   if(b.dataset.view){ setView(b.dataset.view); return; }
   if(b.dataset.nav===undefined) return;
   var n=+b.dataset.nav;
-  if(view==="mo"&&!team){
+  if(view==="mo"){
     var now=new Date();
     mo=n===0?new Date(now.getFullYear(),now.getMonth(),1):new Date(mo.getFullYear(),mo.getMonth()+n,1);
     wk=keyOf(monday(mo));
   }else{
-    wk=n===0?curWeek():keyOf(addDays(fromKey(wk),(view==="w2"&&!team?14:7)*n));
+    wk=n===0?curWeek():keyOf(addDays(fromKey(wk),(view==="w2"?14:7)*n));
   }
   quickKey=null; jump=true; closeMenu();
   openBoard(); render();

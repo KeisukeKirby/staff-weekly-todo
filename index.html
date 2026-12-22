@@ -114,7 +114,6 @@ main{padding:14px 24px 80px}
 .card.cm.k-sale{--st:#f08a3c;--tint:var(--orange)}.card.cm.k-meet{--st:#4a90e2;--tint:var(--blue)}
 .card.cm.k-event{--st:#57b46a;--tint:var(--green)}.card.cm.k-other{--st:#8a9099;--tint:#eceef1}
 .cal .card.cm.k-sale,.cal .card.cm.k-meet,.cal .card.cm.k-event,.cal .card.cm.k-other{border-color:#e3e0df;border-left-color:var(--st)}
-.kd{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:0 5px;white-space:nowrap;background:#fff;border:1px solid var(--st);color:#3a3f47}
 .seg.k2{grid-template-columns:repeat(2,1fr)}
 .seg.k2 button{font-size:13px;padding:8px 4px;border-left-width:6px}
 .seg button.k-sale{border-left-color:#f08a3c}.seg button.k-meet{border-left-color:#4a90e2}.seg button.k-event{border-left-color:#57b46a}.seg button.k-other{border-left-color:#8a9099}
@@ -1306,7 +1305,6 @@ function cardHTML(x,k,ed){
   var meta='';
   if(x.late) meta+='<span class="late" title="'+esc(t("lateFrom"))+'">↪ '+esc(md(fromKey(x.late)))+'</span>';
   meta+=lvHTML(x);
-  if(isC&&x.cat) meta+='<span class="kd k-'+x.cat+'">'+esc(t(KLBL[x.cat]))+'</span>';
   if(isCo){ var cn=(x.members||[]).filter(function(id){ return id!==mid; }).map(dispName).join("、"); meta+='<span class="cob" title="'+esc(t("collab"))+'">👥 '+esc(cn||t("collab"))+'</span>'; }
   if(isCo&&x.owner&&staff[x.owner]&&(x.members||[]).length>1) meta+='<span class="own" title="'+esc(t("owner"))+'">👑 '+esc(t("owner")+" "+dispName(x.owner))+'</span>';
   if(x.by) meta+='<span class="byt">'+esc(t("fromAdmin"))+'</span>';

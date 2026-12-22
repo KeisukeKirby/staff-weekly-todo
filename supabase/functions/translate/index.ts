@@ -2,7 +2,7 @@
 // The translating is done by google/translate.gs, a web app on a Google account (free).
 // Needs two secrets, set in the Supabase dashboard: WTODO_TR_URL and WTODO_TR_KEY.
 import { createClient } from "npm:@supabase/supabase-js@2.120.0";
-import { detect, fromHtml, nothingToTranslate, toHtml } from "./text.ts";
+import { detect, fromHtml, nothingToTranslate, polish, toHtml } from "./text.ts";
 
 const DAILY_CHARS = 100000; // keeps one person from using up the day's Google allowance
 const MAX_TEXTS = 40, MAX_TEXT = 3000, MAX_TOTAL = 6000;
@@ -69,7 +69,9 @@ Deno.serve(async (req) => {
     console.error("lookup", found.error.message);
     return reply(500, { message: "failed" });
   }
-  const out = found.data as (string | null)[];
+  // Stored translations are kept as Google gave them; the wording is tidied on the way out,
+  // so a better rule also reaches notes that were translated before it existed.
+  const out = (found.data as (string | null)[]).map((t) => t == null ? t : polish(t, lang));
   (texts as string[]).forEach((t, i) => {
     if (out[i] == null && (detect(t) === lang || nothingToTranslate(t))) out[i] = t;
   });
@@ -94,7 +96,7 @@ Deno.serve(async (req) => {
       if (stored.error) console.error("store", stored.error.message);
     }
     if (got.error) throw new Fail(got.error === "daily_limit" ? "daily_limit" : "failed");
-    const map = new Map(rows.map((r) => [r.s, r.t]));
+    const map = new Map(rows.map((r) => [r.s, polish(r.t, lang)]));
     return reply(200, { texts: (texts as string[]).map((t, i) => out[i] ?? map.get(t) ?? null) });
   } catch (e) {
     // The code only: the note itself must not end up in the logs.

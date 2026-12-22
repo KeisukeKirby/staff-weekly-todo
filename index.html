@@ -469,7 +469,7 @@ body{overflow-x:clip;max-width:100%}
    Compare what is running with what the server has now, and reload once nothing would be lost. */
 var SELF=(function(){ var c=document.currentScript, y=document.querySelector("style"); return c&&y?nl(y.textContent)+"\u0000"+nl(c.textContent):null; })();
 function nl(x){ return String(x).replace(/\r\n?/g,"\n"); }
-var newer=false, updBusy=false;
+var newer=null, updBusy=false;
 function checkUpdate(){
   if(!SELF||updBusy||!/^https?:$/.test(location.protocol)) return;
   if(newer){ tryReload(); return; }
@@ -477,15 +477,16 @@ function checkUpdate(){
   fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():null; }).then(function(h){
     updBusy=false; if(!h) return;
     var a=/<style>([\s\S]*?)<\/style>/.exec(h), b=/<script>([\s\S]*)<\/script>/.exec(h);
-    if(a&&b&&nl(a[1])+"\u0000"+nl(b[1])!==SELF){ newer=true; tryReload(); }
+    var x=a&&b?nl(a[1])+"\u0000"+nl(b[1]):null;
+    if(x&&x!==SELF){ var n=5381; for(var i=0;i<x.length;i++) n=((n*33)^x.charCodeAt(i))>>>0; newer=x.length+":"+n; tryReload(); }
   },function(){ updBusy=false; });
 }
 function tryReload(){
   if(!newer) return;
-  var last=0; try{ last=+sessionStorage.getItem("wtodo.upd")||0; }catch(_){}
-  if(Date.now()-last<60000) return;
+  /* one reload per release: if a reload did not bring that release, do not loop */
+  try{ if(sessionStorage.getItem("wtodo.upd")===newer) return; }catch(_){ return; }
   if(unsafeToReload()){ setTimeout(tryReload,4000); return; }
-  try{ sessionStorage.setItem("wtodo.upd",String(Date.now())); }catch(_){}
+  try{ sessionStorage.setItem("wtodo.upd",newer); }catch(_){ return; }
   location.reload();
 }
 

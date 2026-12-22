@@ -57,7 +57,7 @@ main{padding:14px 24px 80px}
 .pill:hover{background:var(--accent);color:#fff}
 .pscroll{overflow-x:auto;padding:16px 0 4px}
 .pgrid{min-width:1040px}
-.heads,.spans,.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.heads,.spans,.cols{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:10px}
 .colhead{font-size:15px;font-weight:800;padding:2px 4px 8px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .colhead .n{font-size:11px;font-weight:600;color:var(--mute)}
 .colhead.today{color:var(--accent)}
@@ -272,10 +272,10 @@ header.top h1{font-size:20px;font-weight:600;letter-spacing:0}
 .cal{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;--ch:330px}
 .cal.v-w2{--ch:210px}
 .cal.v-mo{--ch:112px}
-.whead,.dnums,.cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.whead,.dnums,.cells{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}
 .whead{background:#f9f8f8}
 .whead div{padding:6px 10px;font-size:12px;font-weight:500;color:var(--mute)}
-.wrow{border-top:1px solid var(--line);background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px),var(--line) calc(100%/7))}
+.wrow{border-top:1px solid var(--line);background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7)))}
 .wlabel,.chead{display:none}
 .dnum{padding:6px 8px 2px;display:flex;align-items:center;gap:6px;font-size:13px}
 .dnum b{font-weight:500;padding:1px 6px;border-radius:99px;margin-left:-4px}
@@ -1124,7 +1124,7 @@ function cardHTML(x,k,ed){
   var sb=sub(k), isC=isCm(sb), isCo=sb==="co", isP=sb==="per"||sb==="cper"||(isCo&&x.from!==undefined), isSpan=sb==="spans"||isP||isC, op=!!openSubs[x.id];
   var cls="card c-"+x.color+(x.done&&!isC?" done":"")+(selId===x.id?" sel":"")+(ed?"":" ro")+(isC?" cm":"")+(x.cl?" cl":"")+(x.cr?" cr":"");
   var st="";
-  if(isSpan) st=' style="--gc:'+(x.from+1)+' / '+(x.to+2)+'"';
+  if(isSpan) st=' style="--gc:'+(Math.min(x.from,NC-1)+1)+' / '+(Math.min(x.to,NC-1)+2)+'"';
   var h='<div class="'+cls+'" data-id="'+esc(x.id)+'"'+(ed&&!isC&&!isP&&!isCo?' draggable="true"':'')+st+'>';
   if(isC) h+='<span class="pin" title="'+esc(t("common"))+'">📌</span>';
   else if(sb!=="good"&&sb!=="issues") h+='<button class="ck" type="button" data-act="toggle"'+(ed?'':' disabled')+' aria-label="'+esc(t("done"))+'" aria-pressed="'+(x.done?'true':'false')+'">✓</button>';
@@ -1371,11 +1371,26 @@ function prevHTML(ed){
      '<div class="subcol"><div class="sub">'+esc(t("pundone"))+'（'+un.length+'）</div>'+(un.map(function(x){ return pc(x,true); }).join("")||'<div class="empty">'+esc(t("none"))+'</div>')+'</div></div>';
   return h+'</section>';
 }
+/* NC: day columns on show. The weekend is left out unless a week on screen needs it:
+   the month's last Saturday (a working day), a weekend day that holds tasks, or an event that lies wholly in the weekend */
+var NC=7;
+function lastSat(d){ return addDays(d,7).getMonth()!==d.getMonth(); }
+function wkCols(k){
+  var a=fromKey(k), w=WK[k], sh=SK[k], n=5;
+  function has(i){ return w.data.days["d"+i].length||coDay(keyOf(addDays(a,i))).length; }
+  if(lastSat(addDays(a,5))||has(5)) n=6;
+  if(has(6)) n=7;
+  var sp=w.data.spans.concat(sh?sh.data.spans:[],CP?perIn(k,CP.data.periods):[],M?perIn(k,M.data.periods):[],
+    CO?perIn(k,CO.data.tasks.filter(function(x){ return x.start!==x.end; })):[]);
+  sp.forEach(function(x){ if(x.from>4) n=Math.max(n,x.to+1); });
+  return n;
+}
 function weekHTML(k,ed){
   var a=fromKey(k), w=WK[k], sh=SK[k], tk=keyOf(new Date());
   var cmEd=ed&&sh&&sh.loaded&&!sh.err;
   var h='<div class="wrow"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
   DAYS.forEach(function(dk,i){
+    if(i>=NC) return;
     var d=addDays(a,i), arr=w.data.days[dk].concat(coDay(keyOf(d))), dn=arr.filter(function(x){ return x.done; }).length;
     var lb=view==="mo"?(d.getDate()===1?md(d):String(d.getDate())):md(d);
     h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
@@ -1394,9 +1409,10 @@ function weekHTML(k,ed){
   w.data.spans.forEach(function(x){ h+=cardHTML(x,k+"|spans",ed); });
   h+='</div><div class="cells">';
   DAYS.forEach(function(dk,i){
+    if(i>=NC) return;
     var d=addDays(a,i), key=k+"|"+dk, isT=keyOf(d)===tk;
     /* phones leave out the weekend, except the month's last Saturday (a working day) and any day that already holds tasks */
-    var off=i>4&&!(i===5&&addDays(d,7).getMonth()!==d.getMonth())&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
+    var off=i>4&&!(i===5&&lastSat(d))&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
     h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div><div class="drop" data-list="'+key+'">';
     w.data.days[dk].forEach(function(x){ h+=cardHTML(x,key,ed); });
     coDay(keyOf(d)).forEach(function(x){ h+=cardHTML(x,k+"|co",ed&&coOk()); });
@@ -1409,10 +1425,11 @@ function boardHTML(){
   var h=(ed?quickHTML():'')+'<section class="frame plan">';
   if(ed) h+='<div class="fhead"><button class="pill" data-act="addev" type="button">'+esc(t("ev"))+'</button>'+
     '<button class="pill adminp" data-act="addcommon" type="button">'+esc(t("addCommon"))+'</button></div>';
-  h+='<div class="pscroll"><div class="pgrid cal v-'+view+'">';
+  NC=5; weeks().forEach(function(k){ if(WK[k]) NC=Math.max(NC,wkCols(k)); });
+  h+='<div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
   if(view==="mo"){
     h+='<div class="whead">';
-    DN[lang].forEach(function(x,i){ h+='<div class="'+(i>4?'we':'')+'">'+esc(x)+'</div>'; });
+    DN[lang].forEach(function(x,i){ if(i<NC) h+='<div class="'+(i>4?'we':'')+'">'+esc(x)+'</div>'; });
     h+='</div>';
   }
   weeks().forEach(function(k){ if(WK[k]) h+=weekHTML(k,ed); });
@@ -1991,7 +2008,7 @@ app.addEventListener("drop",function(e){
   var tk=f.task;
   if(isSp){
     var rc=d.getBoundingClientRect(), len=(f.sub==="spans")?(tk.to-tk.from):0;
-    var ix=Math.max(0,Math.min(6,Math.floor((e.clientX-rc.left)/(rc.width/7))));
+    var ix=Math.max(0,Math.min(NC-1,Math.floor((e.clientX-rc.left)/(rc.width/NC))));
     if(ix+len>6) ix=6-len;
     tk.from=ix; tk.to=ix+len;
   }else{ delete tk.from; delete tk.to; }

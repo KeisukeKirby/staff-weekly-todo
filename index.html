@@ -467,8 +467,8 @@ body{overflow-x:clip;max-width:100%}
 "use strict";
 /* A page left open (a home-screen app above all) is resumed, not reloaded, so it never sees a new release.
    Compare what is running with what the server has now, and reload once nothing would be lost. */
-var SELF=(function(){ var c=document.currentScript, y=document.querySelector("style"); return c&&y?nl(y.textContent)+"\u0000"+nl(c.textContent):null; })();
-function nl(x){ return String(x).replace(/\r\n?/g,"\n"); }
+var SELF=(function(){ var c=document.currentScript, y=document.querySelector("style"); return c&&y?eolLF(y.textContent)+"\u0000"+eolLF(c.textContent):null; })();
+function eolLF(x){ return String(x).replace(/\r\n?/g,"\n"); }
 var newer=null, updBusy=false;
 function checkUpdate(){
   if(!SELF||updBusy||!/^https?:$/.test(location.protocol)) return;
@@ -477,7 +477,7 @@ function checkUpdate(){
   fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():null; }).then(function(h){
     updBusy=false; if(!h) return;
     var a=/<style>([\s\S]*?)<\/style>/.exec(h), b=/<script>([\s\S]*)<\/script>/.exec(h);
-    var x=a&&b?nl(a[1])+"\u0000"+nl(b[1]):null;
+    var x=a&&b?eolLF(a[1])+"\u0000"+eolLF(b[1]):null;
     if(x&&x!==SELF){ var n=5381; for(var i=0;i<x.length;i++) n=((n*33)^x.charCodeAt(i))>>>0; newer=x.length+":"+n; tryReload(); }
   },function(){ updBusy=false; });
 }

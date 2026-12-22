@@ -134,6 +134,16 @@ main{padding:14px 24px 80px}
 .tlg .k{width:16px;height:12px;border-radius:3px;border:1px solid #d5d8dd;display:inline-block}
 .tlg .kp{background:#fff;border-left:4px solid #8a9099}.tlg .kt{background:var(--purple);border-left:4px solid #9b6dd6}.tlg .ke{background:linear-gradient(90deg,var(--orange) 0 34%,var(--blue) 34% 67%,var(--green) 67%)}
 .cal .card.tc.cm{cursor:default}
+.repd:empty{display:none}
+.repd{margin-top:8px}
+.repd .rl{font-size:11px;color:var(--mute);margin:0 0 4px}
+.repd .dgx{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.repd .dgx button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;min-width:0}
+.repd .dgx button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg.c2{grid-template-columns:1fr 1fr}
+.seg.c2 button{font-size:13px}
+.repd .rsel{display:flex;gap:8px;margin-top:6px}
+.repd .rsel select{flex:1;min-width:0;padding:9px 6px;font-size:16px;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .plan.team{margin-bottom:16px}
 .cal .card.tc{cursor:pointer;flex-wrap:nowrap;align-items:flex-start;gap:5px;padding:4px 5px}
 .cal .card.tc:hover{border-color:#afabac;border-left-color:var(--st)}
@@ -540,7 +550,7 @@ function tryReload(){
 
 /* ---------- i18n ---------- */
 var L={
-ja:{setTeam:"チームを設定",teamName:"チーム名",teamP:"同じチーム名のメンバーは、お互いのボードを見られます（編集はできません）。空欄にするとチームから外れます。",peerRO:"同じチームのメンバーのボードです（閲覧のみ）",lgP:"個人のタスク",lgT:"チーム（コラボ）タスク",lgE:"イベント・お知らせ",evTitle:"予定を追加（全員に表示）",evText:"予定の内容",evKind:"種類",needKind:"種類を選んでください",kSale:"販売イベント系",kMeet:"社内会議系",kEvent:"社内行事・アナウンス系",kOther:"その他",holiday:"祝日",owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
+ja:{repDet:"繰り返しの詳細",repDows:"曜日（複数選べます）",repByDate:"日付で指定",repByNth:"第◯曜日で指定",setTeam:"チームを設定",teamName:"チーム名",teamP:"同じチーム名のメンバーは、お互いのボードを見られます（編集はできません）。空欄にするとチームから外れます。",peerRO:"同じチームのメンバーのボードです（閲覧のみ）",lgP:"個人のタスク",lgT:"チーム（コラボ）タスク",lgE:"イベント・お知らせ",evTitle:"予定を追加（全員に表示）",evText:"予定の内容",evKind:"種類",needKind:"種類を選んでください",kSale:"販売イベント系",kMeet:"社内会議系",kEvent:"社内行事・アナウンス系",kOther:"その他",holiday:"祝日",owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
   prev:"先週の実績",pdone:"実施",pundone:"未完了",carryAll:"未完了を今週へ持ち越す",carried:"持ち越し済",carry1:"今週へ持ち越す",
   review:"今週の振り返り・課題",good:"振り返り",issues:"課題・問題点",memo:"メモ（週をまたいで残ります）",addNote:"＋ 追加",
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
@@ -556,7 +566,7 @@ ja:{setTeam:"チームを設定",teamName:"チーム名",teamP:"同じチーム�
   hint:"○ を押すと完了／文字を押して編集／⋯ で日付の移動・複製・削除／カードはドラッグでも移動できます",
   none:"なし",noTasks:"まだタスクがありません",todayTasks:"今日のタスク",left:"残り",ph:"入力…",
   tColor:"色を変える",tBold:"太字",tPrev:"前の日へ",tNext:"次の日へ",tShort:"1日短く",tLong:"1日延ばす",tDel:"削除",noPrev:"先週の記録はありません"},
-en:{setTeam:"Set team",teamName:"Team name",teamP:"Members with the same team name can see each other's boards (view only). Leave empty to take the member off the team.",peerRO:"A teammate's board (view only)",lgP:"Personal task",lgT:"Team (shared) task",lgE:"Event / announcement",evTitle:"Add an event (shown to everyone)",evText:"Event",evKind:"Type",needKind:"Choose a type",kSale:"Sales event",kMeet:"Internal meeting",kEvent:"Company event / announcement",kOther:"Other",holiday:"Holiday",owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
+en:{repDet:"Repeat details",repDows:"Days of the week (choose one or more)",repByDate:"By date",repByNth:"By weekday (e.g. 2nd Tue)",setTeam:"Set team",teamName:"Team name",teamP:"Members with the same team name can see each other's boards (view only). Leave empty to take the member off the team.",peerRO:"A teammate's board (view only)",lgP:"Personal task",lgT:"Team (shared) task",lgE:"Event / announcement",evTitle:"Add an event (shown to everyone)",evText:"Event",evKind:"Type",needKind:"Choose a type",kSale:"Sales event",kMeet:"Internal meeting",kEvent:"Company event / announcement",kOther:"Other",holiday:"Holiday",owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
   prev:"Last Week's Results",pdone:"Done",pundone:"Not finished",carryAll:"Carry unfinished tasks to this week",carried:"Carried over",carry1:"Carry to this week",
   review:"This Week's Review & Issues",good:"Review",issues:"Issues & Problems",memo:"Memo (stays across weeks)",addNote:"+ Add",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
@@ -572,7 +582,7 @@ en:{setTeam:"Set team",teamName:"Team name",teamP:"Members with the same team na
   hint:"Tap ○ to complete / tap text to edit / ⋯ to move, duplicate, delete / drag cards to move",
   none:"None",noTasks:"No tasks yet",todayTasks:"Today's tasks",left:"left",ph:"Type…",
   tColor:"Change colour",tBold:"Bold",tPrev:"Move to previous day",tNext:"Move to next day",tShort:"One day shorter",tLong:"One day longer",tDel:"Delete",noPrev:"No record for last week"},
-th:{setTeam:"ตั้งทีม",teamName:"ชื่อทีม",teamP:"สมาชิกที่มีชื่อทีมเดียวกันจะดูบอร์ดของกันและกันได้ (ดูอย่างเดียว) เว้นว่างเพื่อนำออกจากทีม",peerRO:"บอร์ดของเพื่อนร่วมทีม (ดูอย่างเดียว)",lgP:"งานส่วนตัว",lgT:"งานทีม (ทำร่วมกัน)",lgE:"กิจกรรม/ประกาศ",evTitle:"เพิ่มกำหนดการ (แสดงให้ทุกคน)",evText:"รายละเอียดกำหนดการ",evKind:"ประเภท",needKind:"กรุณาเลือกประเภท",kSale:"อีเวนต์ขาย",kMeet:"ประชุมภายใน",kEvent:"กิจกรรม/ประกาศของบริษัท",kOther:"อื่น ๆ",holiday:"วันหยุด",owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการ (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
+th:{repDet:"รายละเอียดการทำซ้ำ",repDows:"วันในสัปดาห์ (เลือกได้หลายวัน)",repByDate:"ตามวันที่",repByNth:"ตามวันในสัปดาห์ (เช่น อังคารที่ 2)",setTeam:"ตั้งทีม",teamName:"ชื่อทีม",teamP:"สมาชิกที่มีชื่อทีมเดียวกันจะดูบอร์ดของกันและกันได้ (ดูอย่างเดียว) เว้นว่างเพื่อนำออกจากทีม",peerRO:"บอร์ดของเพื่อนร่วมทีม (ดูอย่างเดียว)",lgP:"งานส่วนตัว",lgT:"งานทีม (ทำร่วมกัน)",lgE:"กิจกรรม/ประกาศ",evTitle:"เพิ่มกำหนดการ (แสดงให้ทุกคน)",evText:"รายละเอียดกำหนดการ",evKind:"ประเภท",needKind:"กรุณาเลือกประเภท",kSale:"อีเวนต์ขาย",kMeet:"ประชุมภายใน",kEvent:"กิจกรรม/ประกาศของบริษัท",kOther:"อื่น ๆ",holiday:"วันหยุด",owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการ (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
   prev:"ผลงานสัปดาห์ที่แล้ว",pdone:"ทำแล้ว",pundone:"ยังไม่เสร็จ",carryAll:"ย้ายงานที่ยังไม่เสร็จมาสัปดาห์นี้",carried:"ย้ายแล้ว",carry1:"ย้ายมาสัปดาห์นี้",
   review:"ทบทวนและปัญหาของสัปดาห์นี้",good:"ทบทวน",issues:"ปัญหา / สิ่งที่ต้องแก้ไข",memo:"โน้ต (อยู่ต่อทุกสัปดาห์)",addNote:"+ เพิ่ม",
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
@@ -624,7 +634,7 @@ function isDay(k){ return /^d[0-6]$/.test(k); }
 function normSubs(a){ return Array.isArray(a)?a.filter(function(x){ return x&&typeof x==="object"; }).slice(0,30).map(function(x){ var q={id:String(x.id||nid()),text:String(x.text||""),done:!!x.done}; if(x.who) q.who=String(x.who); return q; }):[]; }
 function isDate(v){ return typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v); }
 /* SCHEMA goes up whenever saved data gains fields; a page that meets data newer than itself stops writing */
-var SCHEMA=5, stale=false;
+var SCHEMA=6, stale=false;
 function tooNew(d){ return !!(d&&typeof d==="object"&&+d.v>SCHEMA); }
 function setStale(){ if(stale) return; stale=true; try{ render(); }catch(_){} }
 function lvOf(v){ v=+v; return v===1||v===2||v===3?v:0; }
@@ -642,10 +652,61 @@ function normTask(x){
   }
   return n;
 }
+/* repeat details: weekly on chosen weekdays; monthly on a date or on the nth (or last) weekday */
+var NTHS=[1,2,3,4,5,-1], NTHL={ja:["第1","第2","第3","第4","第5","最終"],en:["1st","2nd","3rd","4th","5th","Last"],th:["ครั้งที่ 1","ครั้งที่ 2","ครั้งที่ 3","ครั้งที่ 4","ครั้งที่ 5","ครั้งสุดท้าย"]};
+function nthName(n){ return NTHL[lang][NTHS.indexOf(n)]||""; }
+function domName(n){ return lang==="ja"?n+"日":(lang==="th"?"วันที่ "+n:"day "+n); }
+function repDefault(d){ var i=(d.getDay()+6)%7; return {freq:"",dows:[i],nth:0,nth0:Math.ceil(d.getDate()/7),dow:i,dom:d.getDate(),auto:true}; }
+function repOf(ru,d){ var r=repDefault(d); r.freq=ru.freq; if(ru.freq==="weekly") r.dows=(ru.dows||[ru.dow]).slice(); if(ru.freq==="monthly"){ r.dom=ru.dom; if(ru.nth){ r.nth=ru.nth; r.dow=ru.dow; } } r.auto=false; return r; }
+function repApply(ru,rp,d){
+  ru.dow=(d.getDay()+6)%7; ru.dom=d.getDate(); delete ru.dows; delete ru.nth;
+  if(!rp) return ru;
+  if(ru.freq==="weekly"&&rp.dows&&rp.dows.length) ru.dows=rp.dows.slice().sort();
+  if(ru.freq==="monthly"){ if(rp.nth){ ru.nth=rp.nth; ru.dow=rp.dow; } else if(rp.dom>=1&&rp.dom<=31) ru.dom=rp.dom; }
+  return ru;
+}
+function repLabel(ru){
+  if(ru.freq==="daily") return t("rDaily");
+  if(ru.freq==="weekly") return t("rWeekly")+" "+(ru.dows||[ru.dow]).map(function(i){ return DN[lang][i]; }).join("・");
+  return t("rMonthly")+" "+(ru.nth?nthName(ru.nth)+" "+DN[lang][ru.dow]:domName(ru.dom));
+}
+function repUI(host,rp){
+  host.textContent="";
+  if(rp.freq==="weekly"){
+    host.appendChild(el("div","rl",t("repDows")));
+    var g=el("div","dgx");
+    DN[lang].forEach(function(n,i){
+      var b=el("button",rp.dows.indexOf(i)>=0?"on":"",n); b.type="button"; b.setAttribute("aria-pressed",rp.dows.indexOf(i)>=0?"true":"false");
+      b.addEventListener("click",function(){ var k=rp.dows.indexOf(i); if(k>=0){ if(rp.dows.length>1) rp.dows.splice(k,1); } else rp.dows.push(i); rp.auto=false; repUI(host,rp); });
+      g.appendChild(b);
+    });
+    host.appendChild(g);
+  }else if(rp.freq==="monthly"){
+    var g2=el("div","seg c2");
+    [[0,t("repByDate")],[1,t("repByNth")]].forEach(function(p){
+      var b=el("button","pl"+((!!rp.nth)===!!p[0]?" on":""),p[1]); b.type="button";
+      b.addEventListener("click",function(){ rp.nth=p[0]?(rp.nth||rp.nth0):0; rp.auto=false; repUI(host,rp); });
+      g2.appendChild(b);
+    });
+    host.appendChild(g2);
+    var row=el("div","rsel");
+    function sel(items,cur,set){ var q=el("select"); items.forEach(function(it){ var o=el("option","",it[1]); o.value=String(it[0]); q.appendChild(o); }); q.value=String(cur); q.addEventListener("change",function(){ set(+q.value); rp.auto=false; }); row.appendChild(q); }
+    if(rp.nth){
+      sel(NTHS.map(function(n){ return [n,nthName(n)]; }),rp.nth,function(v){ rp.nth=v; });
+      sel(DN[lang].map(function(n,i){ return [i,n]; }),rp.dow,function(v){ rp.dow=v; });
+    }else{
+      var ds=[]; for(var n=1;n<=31;n++) ds.push([n,domName(n)]);
+      sel(ds,rp.dom,function(v){ rp.dom=v; });
+    }
+    host.appendChild(row);
+  }
+}
 function normRules(a){
   return (Array.isArray(a)?a:[]).filter(function(x){ return x&&typeof x==="object"&&x.id&&isDate(x.start); }).slice(0,100).map(function(x){
     var r={id:String(x.id),text:String(x.text||""),color:COLORS.indexOf(x.color)>=0?x.color:"white",
       freq:["daily","weekly","monthly"].indexOf(x.freq)>=0?x.freq:"weekly",dow:Math.max(0,Math.min(6,+x.dow||0)),dom:Math.max(1,Math.min(31,+x.dom||1)),start:x.start};
+    if(r.freq==="weekly"&&Array.isArray(x.dows)){ var ds=x.dows.map(Number).filter(function(v,i,a){ return v>=0&&v<=6&&v===Math.floor(v)&&a.indexOf(v)===i; }).sort(); if(ds.length) r.dows=ds; }
+    if(r.freq==="monthly"&&NTHS.indexOf(+x.nth)>=0) r.nth=+x.nth;
     if(Array.isArray(x.subs)&&x.subs.length) r.subs=x.subs.slice(0,30).map(String);
     if(x.by) r.by=1;
     copyLv(x,r);
@@ -1249,7 +1310,7 @@ function cardHTML(x,k,ed){
   if(isCo){ var cn=(x.members||[]).filter(function(id){ return id!==mid; }).map(dispName).join("、"); meta+='<span class="cob" title="'+esc(t("collab"))+'">👥 '+esc(cn||t("collab"))+'</span>'; }
   if(isCo&&x.owner&&staff[x.owner]&&(x.members||[]).length>1) meta+='<span class="own" title="'+esc(t("owner"))+'">👑 '+esc(t("owner")+" "+dispName(x.owner))+'</span>';
   if(x.by) meta+='<span class="byt">'+esc(t("fromAdmin"))+'</span>';
-  if(x.rid){ var ru=ruleOf(x.rid); if(ru) meta+='<span class="ri">↻ '+esc(t(ru.freq==="daily"?"rDaily":(ru.freq==="weekly"?"rWeekly":"rMonthly")))+'</span>'; }
+  if(x.rid){ var ru=ruleOf(x.rid); if(ru) meta+='<span class="ri">↻ '+esc(repLabel(ru))+'</span>'; }
   if(x.subs&&x.subs.length){
     var nd=x.subs.filter(function(q){ return q.done; }).length;
     meta+='<button class="sbb'+(nd===x.subs.length?' full':'')+'" type="button" data-act="subs" title="'+esc(t("subs"))+'">☑ '+nd+'/'+x.subs.length+'</button>';
@@ -1341,7 +1402,7 @@ function openTaskDlg(key){
   if(!canEdit()) return;
   dayOpts();
   var k0=key&&WK[wof(key)]&&isDay(sub(key))?key:quickKey, d0=keyOf(addDays(fromKey(wof(k0)),+sub(k0).slice(1)));
-  var st={imp:0,urg:0,color:"white",freq:"",co:[]};
+  var st={imp:0,urg:0,color:"white",freq:"",co:[],rp:repDefault(fromKey(d0))};
   var ids=isOwner?memberIds():[];
   dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
   box.appendChild(el("h2","",t("tkTitle")));
@@ -1377,11 +1438,13 @@ function openTaskDlg(key){
     paint(); box.appendChild(g); return g;
   }
   box.appendChild(el("label","",t("rep")));
-  var rg=group("seg r4",[["",t("rNone"),"pl"],["daily",t("rDaily"),"pl"],["weekly",t("rWeekly"),"pl"],["monthly",t("rMonthly"),"pl"]],function(){ return st.freq; },function(v){ st.freq=v; });
+  var rg=group("seg r4",[["",t("rNone"),"pl"],["daily",t("rDaily"),"pl"],["weekly",t("rWeekly"),"pl"],["monthly",t("rMonthly"),"pl"]],function(){ return st.freq; },function(v){ st.freq=v; st.rp.freq=v; repUI(rd,st.rp); });
+  var rd=el("div","repd"); box.appendChild(rd);
   var note=el("div","note"); box.appendChild(note);
   function span(){
     var same=p0.value===p1.value, one=same&&!st.co.length;
-    if(!one&&st.freq){ st.freq=""; Array.prototype.forEach.call(rg.children,function(c,i){ c.classList.toggle("on",i===0); }); }
+    if(!one&&st.freq){ st.freq=""; st.rp.freq=""; repUI(rd,st.rp); Array.prototype.forEach.call(rg.children,function(c,i){ c.classList.toggle("on",i===0); }); }
+    if(st.rp.auto&&isDate(p0.value)){ st.rp=repDefault(fromKey(p0.value)); st.rp.freq=st.freq; repUI(rd,st.rp); }
     Array.prototype.forEach.call(rg.children,function(c,i){ c.disabled=!one&&i>0; });
     note.textContent=one?"":t(same?"collabRep":"repOne");
   }
@@ -1399,7 +1462,7 @@ function openTaskDlg(key){
     if(e0<s0){ var sw=s0; s0=e0; e0=sw; }
     if(e0>keyOf(addDays(fromKey(s0),366))){ err.textContent=t("perLong"); return; }
     if(who) quickWho=who.value;
-    var o={text:v,start:s0,end:e0,color:st.color,imp:st.imp,urg:st.urg,freq:s0===e0&&!st.co.length?st.freq:"",co:st.co.slice()};
+    var o={text:v,start:s0,end:e0,color:st.color,imp:st.imp,urg:st.urg,freq:s0===e0&&!st.co.length?st.freq:"",rep:st.rp,co:st.co.slice()};
     dlgClose(); addEntry(o);
   }
   var row=el("div","row");
@@ -1468,7 +1531,7 @@ function setCollab(id,sel){
 function entryParts(o,by){
   var d=fromKey(o.start), i=(d.getDay()+6)%7, tk=copyLv(o,{id:nid(),text:o.text,color:COLORS.indexOf(o.color)>=0?o.color:"white",done:false}), ru=null;
   if(by) tk.by=1;
-  if(o.freq&&o.start===o.end){ ru=copyLv(o,{id:nid(),text:tk.text,color:tk.color,freq:o.freq,dow:i,dom:d.getDate(),start:o.start}); if(by) ru.by=1; }
+  if(o.freq&&o.start===o.end){ ru=copyLv(o,{id:nid(),text:tk.text,color:tk.color,freq:o.freq,dow:i,dom:d.getDate(),start:o.start}); repApply(ru,o.rep,d); if(by) ru.by=1; }
   return {tk:tk,ru:ru,wk:keyOf(monday(d)),dk:"d"+i,one:o.start===o.end};
 }
 function remoteEntry(id,o){
@@ -1889,7 +1952,11 @@ function addSub(id,v,keep,who){
 /* repeating tasks: rules live in the member's memo doc, instances are written into each week once */
 function ruleHits(r,d,i){
   if(keyOf(d)<r.start) return false;
-  return r.freq==="daily"||(r.freq==="weekly"&&r.dow===i)||(r.freq==="monthly"&&r.dom===d.getDate());
+  if(r.freq==="daily") return true;
+  if(r.freq==="weekly") return (r.dows||[r.dow]).indexOf(i)>=0;
+  if(r.freq!=="monthly") return false;
+  if(!r.nth) return r.dom===d.getDate();
+  return r.dow===i&&(r.nth===-1?addDays(d,7).getMonth()!==d.getMonth():Math.ceil(d.getDate()/7)===r.nth);
 }
 function materialize(){
   if(!canEdit()||!M.data.rules.length) return false;
@@ -1912,7 +1979,43 @@ function materialize(){
   });
   return ch;
 }
-function setRepeat(f,freq){
+/* a rule changed: take away the not-yet-done future copies the old rule made on days the new one skips */
+function pruneRule(old,nu,keepId){
+  var tk=keyOf(new Date());
+  Object.keys(WK).forEach(function(k){
+    var a=fromKey(k), ch=false;
+    DAYS.forEach(function(dk,di){
+      var arr=WK[k].data.days[dk], d=addDays(a,di);
+      if(keyOf(d)<=tk||!ruleHits(old,d,di)||ruleHits(nu,d,di)) return;
+      for(var j=arr.length-1;j>=0;j--){ var x=arr[j]; if(x.rid===nu.id&&!x.done&&x.id!==keepId){ arr.splice(j,1); ch=true; } }
+      var gi=WK[k].data.gen.indexOf(nu.id+"|"+dk); if(gi>=0){ WK[k].data.gen.splice(gi,1); ch=true; }
+    });
+    if(ch) save(WK[k]);
+  });
+}
+function openRepDlg(id){
+  var f=findTask(id); if(!f||!canEdit()||!isDay(f.sub)) return;
+  var d=addDays(fromKey(f.wk),+f.sub.slice(1)), ru=f.task.rid?ruleOf(f.task.rid):null, rp=ru?repOf(ru,d):repDefault(d);
+  dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
+  box.appendChild(el("h2","",t("repDet")));
+  box.appendChild(el("p","",f.task.text.split("\n")[0]));
+  var g=el("div","seg r4"), rd=el("div","repd");
+  [["","rNone"],["daily","rDaily"],["weekly","rWeekly"],["monthly","rMonthly"]].forEach(function(p){
+    var b=el("button","pl"+(rp.freq===p[0]?" on":""),t(p[1])); b.type="button";
+    b.addEventListener("click",function(){ rp.freq=p[0]; Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle("on",c===b); }); repUI(rd,rp); });
+    g.appendChild(b);
+  });
+  box.appendChild(g); box.appendChild(rd); repUI(rd,rp);
+  var row=el("div","row");
+  var c=el("button","nb",t("cancel")); c.type="button"; c.addEventListener("click",dlgClose); row.appendChild(c);
+  var ok=el("button","nb on",t("ok")); ok.type="button"; ok.addEventListener("click",function(){
+    var f2=findTask(id); dlgClose();
+    if(!f2||!isDay(f2.sub)||!begin()) return;
+    setRepeat(f2,rp.freq,rp); save(f2.o); render();
+  }); row.appendChild(ok);
+  box.appendChild(row);
+}
+function setRepeat(f,freq,rp){
   var i=+f.sub.slice(1), d=addDays(fromKey(f.wk),i), ru=f.task.rid?ruleOf(f.task.rid):null, g;
   if(!freq){
     if(!ru) return;
@@ -1932,9 +2035,9 @@ function setRepeat(f,freq){
     });
     save(M); return;
   }
-  if(ru){ ru.freq=freq; ru.dow=i; ru.dom=d.getDate(); }
+  if(ru){ var old=clone(ru); ru.freq=freq; repApply(ru,rp,d); pruneRule(old,ru,f.task.id); }
   else{
-    ru={id:nid(),text:f.task.text,color:f.task.color,freq:freq,dow:i,dom:d.getDate(),start:keyOf(d)};
+    ru=repApply({id:nid(),text:f.task.text,color:f.task.color,freq:freq,dow:i,dom:d.getDate(),start:keyOf(d)},rp,d);
     if(f.task.subs) ru.subs=f.task.subs.map(function(x){ return x.text; });
     if(f.task.by) ru.by=1;
     copyLv(f.task,ru);
@@ -2144,7 +2247,7 @@ function openMenu(id,anchor){
     [["","rNone"],["daily","rDaily"],["weekly","rWeekly"],["monthly","rMonthly"]].forEach(function(p){
       h+='<button type="button" data-m="rep" data-f="'+p[0]+'" class="'+(cf===p[0]?'on':'')+'">'+esc(t(p[1]))+'</button>';
     });
-    h+='</div>';
+    h+='</div><button class="mi" type="button" data-m="repdet">↻ '+esc(t("repDet"))+(cr?'（'+esc(repLabel(cr))+'）':'')+'</button>';
   }
   if(isDay(f.sub)||f.sub==="spans"||f.sub==="per"||f.sub==="co") ["imp","urg"].forEach(function(k){
     h+='<div class="ml">'+esc(t(k))+'</div><div class="seg">';
@@ -2167,6 +2270,7 @@ function openMenu(id,anchor){
 }
 menu.addEventListener("click",function(e){
   var b=e.target.closest("[data-m]"); if(!b||!menuId) return;
+  if(b.dataset.m==="repdet"){ var rid0=menuId; closeMenu(); openRepDlg(rid0); return; }
   var f=findTask(menuId);
   if(!f||!begin()){ closeMenu(); return; }
   var m=b.dataset.m, d=+b.dataset.d, keep=false;

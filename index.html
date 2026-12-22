@@ -111,6 +111,20 @@ main{padding:14px 24px 80px}
 .tcard:hover{border-color:var(--accent2)}
 .tcard .nm{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;margin-bottom:8px}
 .tcard .av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.card.cm.k-sale{--st:#f08a3c;--tint:var(--orange)}.card.cm.k-meet{--st:#4a90e2;--tint:var(--blue)}
+.card.cm.k-event{--st:#57b46a;--tint:var(--green)}.card.cm.k-other{--st:#8a9099;--tint:#eceef1}
+.cal .card.cm.k-sale,.cal .card.cm.k-meet,.cal .card.cm.k-event,.cal .card.cm.k-other{border-color:#e3e0df;border-left-color:var(--st)}
+.kd{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:0 5px;white-space:nowrap;background:#fff;border:1px solid var(--st);color:#3a3f47}
+.seg.k2{grid-template-columns:repeat(2,1fr)}
+.seg.k2 button{font-size:13px;padding:8px 4px;border-left-width:6px}
+.seg button.k-sale{border-left-color:#f08a3c}.seg button.k-meet{border-left-color:#4a90e2}.seg button.k-event{border-left-color:#57b46a}.seg button.k-other{border-left-color:#8a9099}
+.seg button.on.k-sale{background:var(--orange);border-color:#f08a3c}.seg button.on.k-meet{background:var(--blue);border-color:#4a90e2}
+.seg button.on.k-event{background:var(--green);border-color:#57b46a}.seg button.on.k-other{background:#eceef1;border-color:#8a9099}
+#menu .seg.k2 button{font-size:11.5px;padding:6px 2px;border-left-width:5px}
+.cell.hol,.cell.hol.today{background:rgba(214,69,69,.09)}
+.dnum.hol b,.dnum.hol .wd{color:#c0392b;font-weight:700}
+.holb{font-size:11px;line-height:1.35;font-weight:700;color:#fff;background:#d64545;border-radius:5px;padding:2px 6px;word-break:break-word}
+.holb b{font-weight:500;margin-left:5px}
 .plan.team{margin-bottom:16px}
 .cal .card.tc{cursor:pointer;flex-wrap:nowrap;align-items:flex-start;gap:5px;padding:4px 5px}
 .cal .card.tc:hover{border-color:#afabac;border-left-color:var(--st)}
@@ -458,6 +472,7 @@ body{overflow-x:clip;max-width:100%}
   /* iOS zooms the page when a field under 16px takes focus, and the zoomed page then slides sideways */
   input,select,textarea,[contenteditable]{font-size:16px!important}
   .cal .card .tx{font-size:16px} /* same size before and while editing */
+  .holb{font-size:13px;padding:4px 8px;margin:2px 0} .cell.hol{border-radius:8px}
   .cal .card.tc .tx{font-size:14px} .card.tc .who{font-size:12px;min-width:26px}
 }
 @media (max-width:720px){
@@ -516,7 +531,7 @@ function tryReload(){
 
 /* ---------- i18n ---------- */
 var L={
-ja:{owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 共通の予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
+ja:{evTitle:"予定を追加（全員に表示）",evText:"予定の内容",evKind:"種類",needKind:"種類を選んでください",kSale:"販売イベント系",kMeet:"社内会議系",kEvent:"社内行事・アナウンス系",kOther:"その他",holiday:"祝日",owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
   prev:"先週の実績",pdone:"実施",pundone:"未完了",carryAll:"未完了を今週へ持ち越す",carried:"持ち越し済",carry1:"今週へ持ち越す",
   review:"今週の振り返り・課題",good:"振り返り",issues:"課題・問題点",memo:"メモ（週をまたいで残ります）",addNote:"＋ 追加",
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
@@ -532,7 +547,7 @@ ja:{owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの�
   hint:"○ を押すと完了／文字を押して編集／⋯ で色・日付の移動・複製・削除／カードはドラッグでも移動できます",
   none:"なし",noTasks:"まだタスクがありません",todayTasks:"今日のタスク",left:"残り",ph:"入力…",
   tColor:"色を変える",tBold:"太字",tPrev:"前の日へ",tNext:"次の日へ",tShort:"1日短く",tLong:"1日延ばす",tDel:"削除",noPrev:"先週の記録はありません"},
-en:{owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Shared event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
+en:{evTitle:"Add an event (shown to everyone)",evText:"Event",evKind:"Type",needKind:"Choose a type",kSale:"Sales event",kMeet:"Internal meeting",kEvent:"Company event / announcement",kOther:"Other",holiday:"Holiday",owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
   prev:"Last Week's Results",pdone:"Done",pundone:"Not finished",carryAll:"Carry unfinished tasks to this week",carried:"Carried over",carry1:"Carry to this week",
   review:"This Week's Review & Issues",good:"Review",issues:"Issues & Problems",memo:"Memo (stays across weeks)",addNote:"+ Add",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
@@ -548,7 +563,7 @@ en:{owner:"Owner",ownerOnly:"Only the owner can change this task. You can add an
   hint:"Tap ○ to complete / tap text to edit / ⋯ for colour, move, duplicate, delete / drag cards to move",
   none:"None",noTasks:"No tasks yet",todayTasks:"Today's tasks",left:"left",ph:"Type…",
   tColor:"Change colour",tBold:"Bold",tPrev:"Move to previous day",tNext:"Move to next day",tShort:"One day shorter",tLong:"One day longer",tDel:"Delete",noPrev:"No record for last week"},
-th:{owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการร่วม (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
+th:{evTitle:"เพิ่มกำหนดการ (แสดงให้ทุกคน)",evText:"รายละเอียดกำหนดการ",evKind:"ประเภท",needKind:"กรุณาเลือกประเภท",kSale:"อีเวนต์ขาย",kMeet:"ประชุมภายใน",kEvent:"กิจกรรม/ประกาศของบริษัท",kOther:"อื่น ๆ",holiday:"วันหยุด",owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการ (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
   prev:"ผลงานสัปดาห์ที่แล้ว",pdone:"ทำแล้ว",pundone:"ยังไม่เสร็จ",carryAll:"ย้ายงานที่ยังไม่เสร็จมาสัปดาห์นี้",carried:"ย้ายแล้ว",carry1:"ย้ายมาสัปดาห์นี้",
   review:"ทบทวนและปัญหาของสัปดาห์นี้",good:"ทบทวน",issues:"ปัญหา / สิ่งที่ต้องแก้ไข",memo:"โน้ต (อยู่ต่อทุกสัปดาห์)",addNote:"+ เพิ่ม",
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
@@ -597,7 +612,7 @@ function isDay(k){ return /^d[0-6]$/.test(k); }
 function normSubs(a){ return Array.isArray(a)?a.filter(function(x){ return x&&typeof x==="object"; }).slice(0,30).map(function(x){ var q={id:String(x.id||nid()),text:String(x.text||""),done:!!x.done}; if(x.who) q.who=String(x.who); return q; }):[]; }
 function isDate(v){ return typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v); }
 /* SCHEMA goes up whenever saved data gains fields; a page that meets data newer than itself stops writing */
-var SCHEMA=4, stale=false;
+var SCHEMA=5, stale=false;
 function tooNew(d){ return !!(d&&typeof d==="object"&&+d.v>SCHEMA); }
 function setStale(){ if(stale) return; stale=true; try{ render(); }catch(_){} }
 function lvOf(v){ v=+v; return v===1||v===2||v===3?v:0; }
@@ -641,9 +656,33 @@ function normSpans(arr){
     n.from=a; n.to=b; return n;
   });
 }
+/* events shown to everyone carry a kind; each kind has its own colour */
+var CATS=["sale","meet","event","other"], KLBL={sale:"kSale",meet:"kMeet",event:"kEvent",other:"kOther"}, KCOL={sale:"orange",meet:"blue",event:"green",other:"white"};
+/* company holidays, from the yearly notice (2027: announced 13 Nov 2026). [ja,en,th] */
+var HOL={
+"2027-01-01":["元日","New Year's Day","วันขึ้นปีใหม่"],
+"2027-02-22":["万仏節（マーカブーチャ）の振替休日","Makha Bucha Day (substitute)","ชดเชยวันมาฆบูชา"],
+"2027-04-06":["チャクリー王朝記念日","Chakri Day","วันจักรี"],
+"2027-04-13":["ソンクラーン","Songkran","วันสงกรานต์"],
+"2027-04-14":["ソンクラーン","Songkran","วันสงกรานต์"],
+"2027-04-15":["ソンクラーン","Songkran","วันสงกรานต์"],
+"2027-05-03":["メーデーの振替休日","National Labour Day (substitute)","ชดเชยวันแรงงานแห่งชาติ"],
+"2027-05-04":["戴冠記念日","Coronation Day","วันฉัตรมงคล"],
+"2027-05-20":["仏誕節（ヴィサカブーチャ）","Visakha Bucha Day","วันวิสาขบูชา"],
+"2027-06-03":["スティダー王妃誕生日","H.M. Queen Suthida's Birthday","วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา"],
+"2027-07-19":["三宝節（アーサーンハブーチャ）の振替休日","Asarnha Bucha Day (substitute)","ชดเชยวันอาสาฬหบูชา"],
+"2027-07-28":["国王誕生日","H.M. the King's Birthday","วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว"],
+"2027-08-12":["母の日","National Mother's Day","วันแม่แห่งชาติ"],
+"2027-10-13":["ラーマ9世記念日","King Bhumibol Memorial Day","วันนวมินทรมหาราช"],
+"2027-10-25":["チュラロンコーン大王記念日の振替休日","Chulalongkorn Day (substitute)","ชดเชยวันปิยมหาราช"],
+"2027-12-06":["父の日の振替休日","National Father's Day (substitute)","ชดเชยวันพ่อแห่งชาติ"],
+"2027-12-10":["憲法記念日","Constitution Day","วันรัฐธรรมนูญ"],
+"2027-12-31":["大晦日","New Year's Eve","วันสิ้นปี"]};
+function holOf(dkey){ var h=HOL[dkey]; return h?h[lang==="ja"?0:(lang==="th"?2:1)]:""; }
+function holHTML(d){ var n=holOf(keyOf(d)); return n?'<div class="holb notranslate" translate="no">'+esc(t("holiday"))+'<b>'+esc(n)+'</b></div>':''; }
 function normPeriods(a){
   return (Array.isArray(a)?a:[]).filter(function(x){ return x&&typeof x==="object"&&isDate(x.start)&&isDate(x.end); }).slice(0,500).map(function(x){
-    var n=normTask(x); n.start=x.start<=x.end?x.start:x.end; n.end=x.start<=x.end?x.end:x.start; return n;
+    var n=normTask(x); n.start=x.start<=x.end?x.start:x.end; n.end=x.start<=x.end?x.end:x.start; if(CATS.indexOf(x.cat)>=0) n.cat=x.cat; return n;
   });
 }
 /* tasks shared with collaborators: one copy that everyone on it sees. base remembers what the server had, so a save sends only what changed */
@@ -1176,7 +1215,7 @@ function renderNav(){
 }
 function cardHTML(x,k,ed){
   var sb=sub(k), isC=isCm(sb), isCo=sb==="co", lock=isCo&&coLocked(x), isP=sb==="per"||sb==="cper"||(isCo&&x.from!==undefined), isSpan=sb==="spans"||isP||isC, op=!!openSubs[x.id];
-  var cls="card c-"+x.color+(x.done&&!isC?" done":"")+(selId===x.id?" sel":"")+(ed?"":" ro")+(isC?" cm":"")+(x.cl?" cl":"")+(x.cr?" cr":"");
+  var cls="card c-"+x.color+(x.done&&!isC?" done":"")+(selId===x.id?" sel":"")+(ed?"":" ro")+(isC?" cm":"")+(isC&&x.cat?" k-"+x.cat:"")+(x.cl?" cl":"")+(x.cr?" cr":"");
   var st="";
   if(isSpan) st=' style="--gc:'+(Math.min(x.from,NC-1)+1)+' / '+(Math.min(x.to,NC-1)+2)+'"';
   var h='<div class="'+cls+'" data-id="'+esc(x.id)+'"'+(ed&&!isC&&!isP&&!isCo?' draggable="true"':'')+st+'>';
@@ -1189,6 +1228,7 @@ function cardHTML(x,k,ed){
   var meta='';
   if(x.late) meta+='<span class="late" title="'+esc(t("lateFrom"))+'">↪ '+esc(md(fromKey(x.late)))+'</span>';
   meta+=lvHTML(x);
+  if(isC&&x.cat) meta+='<span class="kd k-'+x.cat+'">'+esc(t(KLBL[x.cat]))+'</span>';
   if(isCo){ var cn=(x.members||[]).filter(function(id){ return id!==mid; }).map(dispName).join("、"); meta+='<span class="cob" title="'+esc(t("collab"))+'">👥 '+esc(cn||t("collab"))+'</span>'; }
   if(isCo&&x.owner&&staff[x.owner]&&(x.members||[]).length>1) meta+='<span class="own" title="'+esc(t("owner"))+'">👑 '+esc(t("owner")+" "+dispName(x.owner))+'</span>';
   if(x.by) meta+='<span class="byt">'+esc(t("fromAdmin"))+'</span>';
@@ -1236,6 +1276,50 @@ function quickHTML(){
   return '<div class="addbar"><button class="qbtn" type="button" data-act="newtask">'+esc(t("newTask"))+'</button></div>';
 }
 /* The entry screen. key is the day the task goes to; the top button passes none and gets today. */
+/* an event everyone sees: what, when, and which kind */
+function openEvDlg(){
+  if(!canEdit()) return;
+  if(!(CP&&CP.loaded&&!CP.err)){ setStatus(t("noconn")); return; }
+  dayOpts();
+  var k0=quickKey&&WK[wof(quickKey)]?quickKey:(weeks()[0]+"|d0"), d0=keyOf(addDays(fromKey(wof(k0)),+sub(k0).slice(1))), cat="";
+  dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
+  box.appendChild(el("h2","",t("evTitle")));
+  box.appendChild(el("label","",t("evText")));
+  var tx=el("input"); tx.type="text"; tx.maxLength=500; tx.autocomplete="off"; tx.enterKeyHint="done"; box.appendChild(tx);
+  box.appendChild(el("label","",t("mPeriod")));
+  var pr=el("div","two2"), p0=el("input"), p1=el("input");
+  [[p0,"pFrom"],[p1,"pTo"]].forEach(function(p){ var w=el("div"); w.appendChild(el("span","",t(p[1]))); p[0].type="date"; p[0].value=d0; p[0].required=true; w.appendChild(p[0]); pr.appendChild(w); });
+  box.appendChild(pr);
+  p0.addEventListener("change",function(){ if(isDate(p0.value)&&(!isDate(p1.value)||p1.value<p0.value||p1.dataset.own!=="1")) p1.value=p0.value; });
+  p1.addEventListener("change",function(){ p1.dataset.own="1"; if(isDate(p1.value)&&isDate(p0.value)&&p1.value<p0.value) p0.value=p1.value; });
+  box.appendChild(el("label","",t("evKind")));
+  var g=el("div","seg k2");
+  CATS.forEach(function(c){
+    var b=el("button","k-"+c,t(KLBL[c])); b.type="button"; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){ cat=c; Array.prototype.forEach.call(g.children,function(q){ var on=q===b; q.classList.toggle("on",on); q.setAttribute("aria-pressed",on?"true":"false"); }); err.textContent=""; });
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+  var err=el("div","err"); box.appendChild(err);
+  function go(){
+    var v=tx.value.trim(), s0=p0.value, e0=p1.value;
+    if(!v){ err.textContent=t("needText"); tx.focus(); return; }
+    if(!isDate(s0)||!isDate(e0)){ err.textContent=t("mPeriod"); return; }
+    if(e0<s0){ var sw=s0; s0=e0; e0=sw; }
+    if(e0>keyOf(addDays(fromKey(s0),366))){ err.textContent=t("perLong"); return; }
+    if(!cat){ err.textContent=t("needKind"); return; }
+    if(!(CP&&CP.loaded&&!CP.err)||!begin()){ dlgClose(); setStatus(t("noconn")); return; }
+    dlgClose();
+    CP.data.periods.push({id:nid(),text:v,color:KCOL[cat],done:false,start:s0,end:e0,cat:cat});
+    save(CP); render();
+  }
+  var row=el("div","row");
+  var c=el("button","nb",t("cancel")); c.type="button"; c.addEventListener("click",dlgClose); row.appendChild(c);
+  var ok=el("button","nb on",t("addBtn")); ok.type="button"; ok.addEventListener("click",go); row.appendChild(ok);
+  box.appendChild(row);
+  tx.addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); go(); } });
+  tx.focus();
+}
 function openTaskDlg(key){
   if(!canEdit()) return;
   dayOpts();
@@ -1458,7 +1542,7 @@ function weekHTML(k,ed){
     if(i>=NC) return;
     var d=addDays(a,i), arr=w.data.days[dk].concat(coDay(keyOf(d))), dn=arr.filter(function(x){ return x.done; }).length;
     var lb=view==="mo"?(d.getDate()===1?md(d):String(d.getDate())):md(d);
-    h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
+    h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+(holOf(keyOf(d))?' hol':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
   });
   h+='</div>';
   var cp=CP?perIn(k,CP.data.periods):[];
@@ -1478,7 +1562,7 @@ function weekHTML(k,ed){
     var d=addDays(a,i), key=k+"|"+dk, isT=keyOf(d)===tk;
     /* phones leave out the weekend, except the month's last Saturday (a working day) and any day that already holds tasks */
     var off=i>4&&!(i===5&&lastSat(d))&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
-    h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div><div class="drop" data-list="'+key+'">';
+    h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+(holOf(keyOf(d))?' hol':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div>'+holHTML(d)+'<div class="drop" data-list="'+key+'">';
     w.data.days[dk].forEach(function(x){ h+=cardHTML(x,key,ed); });
     coDay(keyOf(d)).forEach(function(x){ h+=cardHTML(x,k+"|co",ed&&coOk()); });
     h+='</div>'+(ed?'<button class="dadd" type="button" data-act="newtask" data-list="'+key+'">'+esc(t("add"))+'</button>':'')+'</div>';
@@ -1488,8 +1572,7 @@ function weekHTML(k,ed){
 function boardHTML(){
   var ed=canEdit();
   var h=(ed?quickHTML():'')+'<section class="frame plan">';
-  if(ed) h+='<div class="fhead"><button class="pill" data-act="addev" type="button">'+esc(t("ev"))+'</button>'+
-    '<button class="pill adminp" data-act="addcommon" type="button">'+esc(t("addCommon"))+'</button></div>';
+  if(ed) h+='<div class="fhead"><button class="pill adminp" data-act="addcommon" type="button">'+esc(t("addCommon"))+'</button></div>';
   NC=5; weeks().forEach(function(k){ if(WK[k]) NC=Math.max(NC,wkCols(k)); });
   h+='<div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
   if(view==="mo"){
@@ -1541,7 +1624,7 @@ function teamCalHTML(ids){
       if(i>=NC) return;
       var d=addDays(a,i), arr=dayOf(k,i), dn=arr.filter(function(p){ return p[0].done; }).length;
       var lb=view==="mo"?(d.getDate()===1?md(d):String(d.getDate())):md(d);
-      h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
+      h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+(holOf(keyOf(d))?' hol':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
     });
     h+='</div><div class="spans">';
     spansOf(k).forEach(function(p){ h+=tcHTML(p[0],p[1],true,k); });
@@ -1549,7 +1632,7 @@ function teamCalHTML(ids){
     DAYS.forEach(function(dk,i){
       if(i>=NC) return;
       var d=addDays(a,i), arr=dayOf(k,i), isT=keyOf(d)===tk, off=i>4&&!(i===5&&lastSat(d))&&!arr.length;
-      h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(arr.length?'<span class="n">'+arr.filter(function(p){ return p[0].done; }).length+'/'+arr.length+'</span>':'')+'</div><div class="drop">';
+      h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+(holOf(keyOf(d))?' hol':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(arr.length?'<span class="n">'+arr.filter(function(p){ return p[0].done; }).length+'/'+arr.length+'</span>':'')+'</div>'+holHTML(d)+'<div class="drop">';
       arr.forEach(function(p){ h+=tcHTML(p[0],p[1],false,k); });
       h+='</div></div>';
     });
@@ -1912,14 +1995,7 @@ app.addEventListener("click",function(e){
     var act=btn.dataset.act;
     if(act==="carry"){ carry(btn.dataset.id||null); return; }
     if(act==="newtask"){ openTaskDlg(btn.dataset.list||null); return; }
-    if(act==="addev"||act==="addcommon"){
-      if(!begin()) return;
-      var qk=quickKey&&WK[wof(quickKey)]?quickKey:(weeks()[0]+"|d0"), ew=wof(qk), di=+sub(qk).slice(1), sh=SK[ew];
-      if(act==="addcommon"&&!(sh&&sh.loaded&&!sh.err)){ hist.pop(); return; }
-      var ev={id:nid(),text:"",color:"yellow",done:false,from:di,to:di};
-      if(act==="addcommon"){ ev.color="orange"; sh.data.spans.push(ev); save(sh); } else { WK[ew].data.spans.push(ev); save(WK[ew]); }
-      focusNew=ev.id; render(); return;
-    }
+    if(act==="addcommon"){ openEvDlg(); return; }
     if(!card) return;
     var f=findTask(card.dataset.id); if(!f) return;
     if(act==="menu"){ openMenu(card.dataset.id,btn); return; }
@@ -2018,9 +2094,16 @@ function openMenu(id,anchor){
   var f=findTask(id); if(!f||!canEdit()||lockedT(f)) return;
   if(menuId===id){ closeMenu(); return; }
   menuId=id;
-  var h='<div class="ml">'+esc(t("mColor"))+'</div><div class="sw">';
-  COLORS.forEach(function(c){ h+='<button type="button" data-m="color" data-c="'+c+'" class="'+(f.task.color===c?'on':'')+'" style="background:'+SW[c]+'" aria-label="'+c+'"></button>'; });
-  h+='</div>';
+  var h='';
+  if(f.sub==="cper"){
+    h+='<div class="ml">'+esc(t("evKind"))+'</div><div class="seg k2">';
+    CATS.forEach(function(c){ h+='<button type="button" data-m="kind" data-v="'+c+'" class="k-'+c+(f.task.cat===c?' on':'')+'">'+esc(t(KLBL[c]))+'</button>'; });
+    h+='</div>';
+  }else{
+    h+='<div class="ml">'+esc(t("mColor"))+'</div><div class="sw">';
+    COLORS.forEach(function(c){ h+='<button type="button" data-m="color" data-c="'+c+'" class="'+(f.task.color===c?'on':'')+'" style="background:'+SW[c]+'" aria-label="'+c+'"></button>'; });
+    h+='</div>';
+  }
   if(isDay(f.sub)){
     h+='<div class="ml">'+esc(t("mMove"))+'</div><div class="dg">';
     DAYS.forEach(function(k,i){ h+='<button type="button" data-m="moveto" data-k="'+k+'" class="'+(k===f.sub?'on':'')+'">'+esc(DN[lang][i])+'</button>'; });
@@ -2077,6 +2160,7 @@ menu.addEventListener("click",function(e){
     if(!setPeriod(f,p0,p1)){ hist.pop(); setStatus(t("loading")); return; }
   }
   else if(m==="color") f.task.color=b.dataset.c;
+  else if(m==="kind"){ if(CATS.indexOf(b.dataset.v)>=0){ f.task.cat=b.dataset.v; f.task.color=KCOL[f.task.cat]; } }
   else if(m==="lv"){ var lk=b.dataset.f==="urg"?"urg":"imp", lvv=lvOf(b.dataset.v); if(f.task[lk]===lvv) delete f.task[lk]; else f.task[lk]=lvv; if(f.task.rid){ var lr=ruleOf(f.task.rid); if(lr){ copyLv(f.task,lr); save(M); } } }
   else if(m==="moveto"){ if(b.dataset.k!==f.sub&&isDay(b.dataset.k)){ f.arr.splice(f.idx,1); WK[f.wk].data.days[b.dataset.k].push(f.task); } }
   else if(m==="wkmove"){

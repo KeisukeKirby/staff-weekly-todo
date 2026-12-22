@@ -393,6 +393,33 @@ table.st td.av{box-shadow:inset 3px 0 0 #cfcbcb}
   .sa{font-size:14px;padding:6px 0}
   .meta{font-size:12px;padding-left:28px}
 }
+/* Task entry screen, importance and urgency */
+.addbar{margin-bottom:12px}
+.addbar .qbtn{height:40px;padding:0 20px;font-size:15px}
+.dadd{display:block;width:100%;border:0;background:transparent;border-radius:6px;padding:5px 6px;font-size:13px;color:#7d8590;text-align:left;cursor:pointer;flex:none;font-family:inherit}
+.dadd:hover,.dadd:focus-visible{background:rgba(16,24,40,.06);color:var(--ink)}
+@media (hover:hover){
+  .cal .dadd{opacity:0}
+  .cell:hover .dadd,.cal .dadd:focus-visible{opacity:1}
+}
+@media (max-width:720px){
+  .dadd{font-size:15px;padding:8px}
+  .addbar .qbtn{width:100%;height:44px}
+}
+#dlg.tsk{align-items:flex-start}
+#dlg.tsk .box{width:min(420px,100%);max-height:100%;overflow-y:auto}
+#dlg select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:15px;outline:none;background:#fff;font-family:inherit}
+#dlg select:focus{border-color:var(--accent2)}
+#dlg label small{font-weight:500;margin-left:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.seg button:hover{border-color:var(--accent2)}
+#menu .seg{gap:4px;padding:0 6px 6px}
+#menu .seg button{border:1px solid #e3e5e9;border-radius:8px;padding:6px 0;font-size:12px}
+.seg button.on.l3,.lv.l3{background:#fde8e8;border-color:#e0a09a;color:#c0392b}
+.seg button.on.l2,.lv.l2{background:#fdf1d6;border-color:#e2c078;color:#8a5a00}
+.seg button.on.l1,.lv.l1{background:#e8eef6;border-color:#b9c6d8;color:#44566e}
+.tl .lv{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 /* Phones: the page itself never moves sideways. Only the strips made to scroll do. */
 html{overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{overflow-x:clip;max-width:100%}
@@ -429,7 +456,7 @@ body{overflow-x:clip;max-width:100%}
 
 /* ---------- i18n ---------- */
 var L={
-ja:{subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 共通の予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
+ja:{newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 共通の予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
   prev:"先週の実績",pdone:"実施",pundone:"未完了",carryAll:"未完了を今週へ持ち越す",carried:"持ち越し済",carry1:"今週へ持ち越す",
   review:"今週の振り返り・課題",good:"振り返り",issues:"課題・問題点",memo:"メモ（週をまたいで残ります）",addNote:"＋ 追加",
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
@@ -445,7 +472,7 @@ ja:{subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone
   hint:"○ を押すと完了／文字を押して編集／⋯ で色・日付の移動・複製・削除／カードはドラッグでも移動できます",
   none:"なし",noTasks:"まだタスクがありません",todayTasks:"今日のタスク",left:"残り",ph:"入力…",
   tColor:"色を変える",tBold:"太字",tPrev:"前の日へ",tNext:"次の日へ",tShort:"1日短く",tLong:"1日延ばす",tDel:"削除",noPrev:"先週の記録はありません"},
-en:{subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Shared event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
+en:{newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Shared event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
   prev:"Last Week's Results",pdone:"Done",pundone:"Not finished",carryAll:"Carry unfinished tasks to this week",carried:"Carried over",carry1:"Carry to this week",
   review:"This Week's Review & Issues",good:"Review",issues:"Issues & Problems",memo:"Memo (stays across weeks)",addNote:"+ Add",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
@@ -461,7 +488,7 @@ en:{subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",
   hint:"Tap ○ to complete / tap text to edit / ⋯ for colour, move, duplicate, delete / drag cards to move",
   none:"None",noTasks:"No tasks yet",todayTasks:"Today's tasks",left:"left",ph:"Type…",
   tColor:"Change colour",tBold:"Bold",tPrev:"Move to previous day",tNext:"Move to next day",tShort:"One day shorter",tLong:"One day longer",tDel:"Delete",noPrev:"No record for last week"},
-th:{subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการร่วม (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
+th:{newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการร่วม (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
   prev:"ผลงานสัปดาห์ที่แล้ว",pdone:"ทำแล้ว",pundone:"ยังไม่เสร็จ",carryAll:"ย้ายงานที่ยังไม่เสร็จมาสัปดาห์นี้",carried:"ย้ายแล้ว",carry1:"ย้ายมาสัปดาห์นี้",
   review:"ทบทวนและปัญหาของสัปดาห์นี้",good:"ทบทวน",issues:"ปัญหา / สิ่งที่ต้องแก้ไข",memo:"โน้ต (อยู่ต่อทุกสัปดาห์)",addNote:"+ เพิ่ม",
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
@@ -510,9 +537,13 @@ function isDay(k){ return /^d[0-6]$/.test(k); }
 function normSubs(a){ return Array.isArray(a)?a.filter(function(x){ return x&&typeof x==="object"; }).slice(0,30).map(function(x){ return {id:String(x.id||nid()),text:String(x.text||""),done:!!x.done}; }):[]; }
 function isDate(v){ return typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v); }
 /* SCHEMA goes up whenever saved data gains fields; a page that meets data newer than itself stops writing */
-var SCHEMA=3, stale=false;
+var SCHEMA=4, stale=false;
 function tooNew(d){ return !!(d&&typeof d==="object"&&+d.v>SCHEMA); }
 function setStale(){ if(stale) return; stale=true; try{ render(); }catch(_){} }
+function lvOf(v){ v=+v; return v===1||v===2||v===3?v:0; }
+/* importance and urgency: 3 high, 2 medium, 1 low, absent when not set */
+function copyLv(a,b){ ["imp","urg"].forEach(function(k){ var v=lvOf(a&&a[k]); if(v) b[k]=v; else delete b[k]; }); return b; }
+function lvHTML(x){ var h=""; [["imp","impS"],["urg","urgS"]].forEach(function(p){ if(x[p[0]]) h+='<span class="lv l'+x[p[0]]+'">'+esc(t(p[1])+" "+t("lv"+x[p[0]]))+'</span>'; }); return h; }
 function normTask(x){
   var n={id:String(x&&x.id||nid()),text:String(x&&x.text||""),color:COLORS.indexOf(x&&x.color)>=0?x.color:"white",done:!!(x&&x.done)};
   if(x){
@@ -520,6 +551,7 @@ function normTask(x){
     if(x.rid) n.rid=String(x.rid);
     if(x.by) n.by=1;
     if(isDate(x.late)) n.late=x.late;
+    copyLv(x,n);
   }
   return n;
 }
@@ -529,6 +561,7 @@ function normRules(a){
       freq:["daily","weekly","monthly"].indexOf(x.freq)>=0?x.freq:"weekly",dow:Math.max(0,Math.min(6,+x.dow||0)),dom:Math.max(1,Math.min(31,+x.dom||1)),start:x.start};
     if(Array.isArray(x.subs)&&x.subs.length) r.subs=x.subs.slice(0,30).map(String);
     if(x.by) r.by=1;
+    copyLv(x,r);
     return r;
   });
 }
@@ -1007,6 +1040,7 @@ function cardHTML(x,k,ed){
   if(ed) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
   var meta='';
   if(x.late) meta+='<span class="late" title="'+esc(t("lateFrom"))+'">↪ '+esc(md(fromKey(x.late)))+'</span>';
+  meta+=lvHTML(x);
   if(x.by) meta+='<span class="byt">'+esc(t("fromAdmin"))+'</span>';
   if(x.rid){ var ru=ruleOf(x.rid); if(ru) meta+='<span class="ri">↻ '+esc(t(ru.freq==="daily"?"rDaily":(ru.freq==="weekly"?"rWeekly":"rMonthly")))+'</span>'; }
   if(x.subs&&x.subs.length){
@@ -1027,7 +1061,7 @@ function cardHTML(x,k,ed){
 }
 var quickKey=null;
 function outM(d){ return view==="mo"&&d.getMonth()!==mo.getMonth(); }
-function quickHTML(){
+function dayOpts(){
   var tk=keyOf(new Date()), opts=[], hasT=null, first=null;
   weeks().forEach(function(k){
     var a=fromKey(k);
@@ -1039,41 +1073,82 @@ function quickHTML(){
     });
   });
   if(!quickKey||!WK[wof(quickKey)]) quickKey=hasT||first||opts[0][0];
-  var h='<div class="quick"><input class="qin" maxlength="500" enterkeyhint="done" placeholder="'+esc(t("quickPh"))+'">';
+  return opts;
+}
+function quickHTML(){
+  dayOpts();
+  return '<div class="addbar"><button class="qbtn" type="button" data-act="newtask">'+esc(t("newTask"))+'</button></div>';
+}
+/* The entry screen. key is the day the task goes to; the top button passes none and gets today. */
+function openTaskDlg(key){
+  if(!canEdit()) return;
+  var opts=dayOpts(), day=key&&WK[wof(key)]&&isDay(sub(key))?key:quickKey, lv={imp:0,urg:0};
   var ids=isOwner?memberIds():[];
+  dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
+  box.appendChild(el("h2","",t("tkTitle")));
+  box.appendChild(el("label","",t("tkText")));
+  var tx=el("input"); tx.type="text"; tx.maxLength=500; tx.autocomplete="off"; tx.enterKeyHint="done"; box.appendChild(tx);
+  var who=null;
   if(ids.length>1){
     if(quickWho!=="*"&&ids.indexOf(quickWho)<0) quickWho=mid;
-    h+='<select class="qday qwho" aria-label="assignee">';
-    ids.forEach(function(id){ h+='<option value="'+esc(id)+'"'+(id===quickWho?' selected':'')+'>👤 '+esc(dispName(id))+'</option>'; });
-    h+='<option value="*"'+(quickWho==="*"?' selected':'')+'>👥 '+esc(t("everyone"))+'</option></select>';
-  }else quickWho=null;
-  h+='<select class="qday qd" aria-label="day">';
-  opts.forEach(function(o){ h+='<option value="'+o[0]+'"'+(o[0]===quickKey?' selected':'')+'>'+esc(o[1])+'</option>'; });
-  return h+'</select><button class="qbtn" type="button" data-act="quickadd">'+esc(t("addBtn"))+'</button></div>';
+    box.appendChild(el("label","",t("tkWho")));
+    who=el("select");
+    ids.forEach(function(id){ var o=el("option","","👤 "+dispName(id)); o.value=id; who.appendChild(o); });
+    var all=el("option","","👥 "+t("everyone")); all.value="*"; who.appendChild(all);
+    who.value=quickWho; box.appendChild(who);
+  }
+  box.appendChild(el("label","",t("tkDay")));
+  var ds=el("select");
+  opts.forEach(function(o){ var op=el("option","",o[1]); op.value=o[0]; ds.appendChild(op); });
+  ds.value=day; box.appendChild(ds);
+  ["imp","urg"].forEach(function(k){
+    var lb=el("label","",t(k)); lb.appendChild(el("small","","（"+t("optional")+"）")); box.appendChild(lb);
+    var g=el("div","seg");
+    [3,2,1].forEach(function(v){
+      var b=el("button","l"+v,t("lv"+v)); b.type="button"; b.setAttribute("aria-pressed","false");
+      b.addEventListener("click",function(){
+        lv[k]=lv[k]===v?0:v;
+        Array.prototype.forEach.call(g.children,function(c,i){ var on=lv[k]===3-i; c.classList.toggle("on",on); c.setAttribute("aria-pressed",on?"true":"false"); });
+      });
+      g.appendChild(b);
+    });
+    box.appendChild(g);
+  });
+  var err=el("div","err"); box.appendChild(err);
+  function go(){
+    var v=tx.value.trim();
+    if(!v){ err.textContent=t("needText"); tx.focus(); return; }
+    var k=ds.value; if(!WK[wof(k)]){ dlgClose(); return; }
+    quickKey=k; if(who) quickWho=who.value;
+    dlgClose(); addEntry(k,v,lv);
+  }
+  var row=el("div","row");
+  var c=el("button","nb",t("cancel")); c.type="button"; c.addEventListener("click",dlgClose); row.appendChild(c);
+  var ok=el("button","nb on",t("addBtn")); ok.type="button"; ok.addEventListener("click",go); row.appendChild(ok);
+  box.appendChild(row);
+  tx.addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); go(); } });
+  tx.focus();
 }
-function remoteAdd(id,key,text){
+function remoteAdd(id,key,text,lv){
   var ref=db.doc("staff/"+id+"/weeks/"+wof(key)), dk=sub(key);
   return ref.get().then(function(s2){
     if(s2.exists&&tooNew(s2.data())){ setStale(); throw {code:"stale_client"}; }
-    var d=normWeek(s2.exists?clone(s2.data()):null), tk={id:nid(),text:text,color:"white",done:false};
+    var d=normWeek(s2.exists?clone(s2.data()):null), tk=copyLv(lv,{id:nid(),text:text,color:"white",done:false});
     if(id!==myId) tk.by=1;
     d.days[dk].push(tk); d.updatedAt=new Date().toISOString();
     return ref.set(d);
   });
 }
-function quickAdd(){
-  var i=app.querySelector(".qin"); if(!i) return;
-  var v=i.value.trim(); if(!v){ i.focus(); return; }
+function addEntry(key,v,lv){
   var who=(isOwner&&quickWho)?quickWho:mid, ids=who==="*"?memberIds():[who];
   var rem=ids.filter(function(id){ return id!==mid; });
-  i.value="";
   if(rem.length){
     setStatus(t("saving"));
-    Promise.all(rem.map(function(id){ return remoteAdd(id,quickKey,v); })).then(function(){
+    Promise.all(rem.map(function(id){ return remoteAdd(id,key,v,lv); })).then(function(){
       setStatus(t("assigned")+"（"+ids.map(dispName).join("、")+"）");
     },function(e){ setStatus(t("saveErr")+"（"+((e&&e.code)||"error")+"）"); });
   }
-  if(ids.indexOf(mid)>=0) addTask(quickKey,v,"quick"); else i.focus();
+  if(ids.indexOf(mid)>=0) addTask(key,v,null,lv);
 }
 function listHTML(k,ed,ph){
   var l=listOf(k), h='<div class="drop" data-list="'+k+'">';
@@ -1128,7 +1203,7 @@ function weekHTML(k,ed){
     var d=addDays(a,i), key=k+"|"+dk, isT=keyOf(d)===tk;
     h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(w.data.days[dk].length?'<span class="n">'+w.data.days[dk].filter(function(x){ return x.done; }).length+'/'+w.data.days[dk].length+'</span>':'')+'</div><div class="drop" data-list="'+key+'">';
     w.data.days[dk].forEach(function(x){ h+=cardHTML(x,key,ed); });
-    h+='</div>'+(ed?'<input class="qa" data-list="'+key+'" placeholder="'+esc(t("add"))+'" maxlength="500" enterkeyhint="done">':'')+'</div>';
+    h+='</div>'+(ed?'<button class="dadd" type="button" data-act="newtask" data-list="'+key+'">'+esc(t("add"))+'</button>':'')+'</div>';
   });
   return h+'</div></div>';
 }
@@ -1170,7 +1245,7 @@ function teamHTML(){
     var show=isCur?w.days["d"+ti].concat(w.spans.filter(function(x){ return x.from<=ti&&x.to>=ti; })):[];
     if(isCur){
       h+='<div class="tlh">'+esc(t("todayTasks"))+'</div>';
-      if(show.length){ h+='<ul class="tl">'; show.slice(0,8).forEach(function(x){ h+='<li class="notranslate'+(x.done?' d':'')+'" translate="no"'+trAttr(x.text.split("\n")[0])+'>'+fmt(tr(x.text.split("\n")[0]))+'</li>'; }); h+='</ul>'; if(show.length>8) h+='<div class="ct">+'+(show.length-8)+'</div>'; }
+      if(show.length){ h+='<ul class="tl">'; show.slice(0,8).forEach(function(x){ h+='<li class="notranslate'+(x.done?' d':'')+'" translate="no"'+trAttr(x.text.split("\n")[0])+'>'+fmt(tr(x.text.split("\n")[0]))+lvHTML(x)+'</li>'; }); h+='</ul>'; if(show.length>8) h+='<div class="ct">+'+(show.length-8)+'</div>'; }
       else h+='<div class="empty">'+esc(t("none"))+'</div>';
     }else if(!c.c) h+='<div class="empty">'+esc(t("noTasks"))+'</div>';
     h+='</button>';
@@ -1335,11 +1410,12 @@ app.addEventListener("paste",function(e){
 });
 
 /* ---------- actions ---------- */
-function addTask(k,text,rf){
+function addTask(k,text,rf,lv){
   if(!begin()){ setStatus(t("loading")); return; }
   var l=listOf(k); if(!l){ hist.pop(); return; }
   var tk={id:nid(),text:text,color:(k==="good"||k==="issues")?"o":(k==="memo"?"yellow":"white"),done:false};
   if(isOwner&&mid!==myId&&isDay(sub(k))) tk.by=1;
+  if(lv&&isDay(sub(k))) copyLv(lv,tk);
   l.arr.push(tk);
   save(l.o); refocus=rf===undefined?k:rf; render();
 }
@@ -1368,6 +1444,7 @@ function materialize(){
         var tk={id:nid(),text:r.text,color:r.color,done:false,rid:r.id};
         if(r.subs) tk.subs=r.subs.map(function(x){ return {id:nid(),text:x,done:false}; });
         if(r.by) tk.by=1;
+        copyLv(r,tk);
         w.data.days[dk].push(tk); wch=true;
       });
     });
@@ -1400,6 +1477,7 @@ function setRepeat(f,freq){
     ru={id:nid(),text:f.task.text,color:f.task.color,freq:freq,dow:i,dom:d.getDate(),start:keyOf(d)};
     if(f.task.subs) ru.subs=f.task.subs.map(function(x){ return x.text; });
     if(f.task.by) ru.by=1;
+    copyLv(f.task,ru);
     M.data.rules.push(ru); f.task.rid=ru.id;
   }
   g=ru.id+"|"+f.sub;
@@ -1430,6 +1508,7 @@ function autoCarry(){
         var c={id:nid(),text:x.text,color:x.color,done:false,late:x.late||keyOf(addDays(fromKey(pk),di))};
         if(x.subs) c.subs=clone(x.subs);
         if(x.by) c.by=1;
+        copyLv(x,c);
         m.push(c);
       });
     });
@@ -1464,7 +1543,7 @@ function carry(id){
   var all=[]; DAYS.forEach(function(k){ all=all.concat(prev.data.days[k]); }); all=all.concat(prev.data.spans);
   all.forEach(function(x){
     if(x.done||x.carried||(id&&x.id!==id)) return;
-    W.data.days[tk].push({id:nid(),text:x.text,color:x.color,done:false}); x.carried=true; n++;
+    W.data.days[tk].push(copyLv(x,{id:nid(),text:x.text,color:x.color,done:false})); x.carried=true; n++;
   });
   if(!n) return;
   save(W);
@@ -1479,7 +1558,7 @@ app.addEventListener("click",function(e){
   if(btn){
     var act=btn.dataset.act;
     if(act==="carry"){ carry(btn.dataset.id||null); return; }
-    if(act==="quickadd"){ quickAdd(); return; }
+    if(act==="newtask"){ openTaskDlg(btn.dataset.list||null); return; }
     if(act==="addev"||act==="addcommon"){
       if(!begin()) return;
       var qk=quickKey&&WK[wof(quickKey)]?quickKey:(weeks()[0]+"|d0"), ew=wof(qk), di=+sub(qk).slice(1), sh=SK[ew];
@@ -1539,7 +1618,6 @@ app.addEventListener("keydown",function(e){
     var sv3=tg.value.trim(); tg.value=""; if(sv3) addSub(tg.dataset.id,sv3,true);
     return;
   }
-  if(tg.classList&&tg.classList.contains("qin")&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); quickAdd(); return; }
   if(tg.classList&&tg.classList.contains("tx")&&e.key==="Escape") tg.blur();
 });
 document.addEventListener("keydown",function(e){
@@ -1606,6 +1684,11 @@ function openMenu(id,anchor){
     });
     h+='</div>';
   }
+  if(isDay(f.sub)||f.sub==="spans"||f.sub==="per") ["imp","urg"].forEach(function(k){
+    h+='<div class="ml">'+esc(t(k))+'</div><div class="seg">';
+    [3,2,1].forEach(function(v){ h+='<button type="button" data-m="lv" data-f="'+k+'" data-v="'+v+'" class="l'+v+(f.task[k]===v?' on':'')+'">'+esc(t("lv"+v))+'</button>'; });
+    h+='</div>';
+  });
   if(isDay(f.sub)||f.sub==="spans"||f.sub==="per") h+='<button class="mi" type="button" data-m="subs">☑ '+esc(t("subs"))+'</button>';
   if(isDay(f.sub)||f.sub==="spans"){
     var pw=keyOf(addDays(fromKey(f.wk),-7)), nw=keyOf(addDays(fromKey(f.wk),7));
@@ -1633,6 +1716,7 @@ menu.addEventListener("click",function(e){
     if(!setPeriod(f,p0,p1)){ hist.pop(); setStatus(t("loading")); return; }
   }
   else if(m==="color") f.task.color=b.dataset.c;
+  else if(m==="lv"){ var lk=b.dataset.f==="urg"?"urg":"imp", lvv=lvOf(b.dataset.v); if(f.task[lk]===lvv) delete f.task[lk]; else f.task[lk]=lvv; if(f.task.rid){ var lr=ruleOf(f.task.rid); if(lr){ copyLv(f.task,lr); save(M); } } }
   else if(m==="moveto"){ if(b.dataset.k!==f.sub&&isDay(b.dataset.k)){ f.arr.splice(f.idx,1); WK[f.wk].data.days[b.dataset.k].push(f.task); } }
   else if(m==="wkmove"){
     var tw=WK[keyOf(addDays(fromKey(f.wk),7*d))];
@@ -1757,7 +1841,7 @@ langSel.addEventListener("change",function(){ setLang(langSel.value); });
 
 /* ---------- dialogs: who are you / account / admin ---------- */
 var dlg=document.getElementById("dlg"), box=document.getElementById("dlgBox");
-function dlgClose(){ dlg.hidden=true; box.textContent=""; }
+function dlgClose(){ dlg.hidden=true; dlg.classList.remove("tsk"); box.textContent=""; }
 function el(tag,cls,text){ var x=document.createElement(tag); if(cls) x.className=cls; if(text!==undefined) x.textContent=text; return x; }
 function errText(e){
   var c=(e&&e.code)||"";
@@ -1767,7 +1851,7 @@ function errText(e){
   return t("errGen");
 }
 function dlgForm(o){
-  box.textContent=""; dlg.hidden=false;
+  box.textContent=""; dlg.classList.remove("tsk"); dlg.hidden=false;
   box.appendChild(el("h2","",o.title));
   if(o.desc) box.appendChild(el("p","",o.desc));
   var inputs={}, ok=null, busy=false;

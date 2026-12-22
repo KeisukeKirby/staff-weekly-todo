@@ -359,6 +359,14 @@ header.top h1{font-size:20px;font-weight:600;letter-spacing:0}
 .card.done .s1.d{opacity:1}
 .card .s1 .ck,.card.done .s1 .ck{width:14px;height:14px;font-size:9px;border-width:1.5px;background:#fff;border-color:#b4bac3;color:transparent;margin-top:1px}
 .card .s1.d .ck,.card.done .s1.d .ck{background:#58a182;border-color:#58a182;color:#fff}
+.s1 span.sw1{flex:none;background:#eef1f5;color:#4d5868;border-radius:4px;padding:0 5px;font-size:11px;white-space:nowrap}
+.s1 span[data-act]{cursor:text}
+.sarow{display:flex;gap:6px;align-items:center}
+.sarow .sa{flex:1;min-width:0;width:auto}
+.subs{min-width:0;max-width:100%}
+.swh{flex:none;min-width:0;max-width:44%;font-size:12px;border:1px solid #d9d6d5;border-radius:6px;background:#fff;padding:2px 4px;color:var(--mute)}
+.se{flex:1;min-width:0;font-size:12px;border:0;border-bottom:1px solid var(--accent);background:transparent;outline:none;padding:2px 0}
+.own{background:#fff4d6;color:#8a6410}
 .sx{border:0;background:none;color:#b0b3b8;cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
 .sx:hover{color:#c0392b}
 .sa{width:100%;border:0;border-bottom:1px solid transparent;background:transparent;font-size:12px;padding:3px 0;outline:none}
@@ -391,6 +399,7 @@ table.st td.av{box-shadow:inset 3px 0 0 #cfcbcb}
   .s1{font-size:14px}
   .card .s1 .ck,.card.done .s1 .ck{width:18px;height:18px;font-size:11px}
   .sa{font-size:14px;padding:6px 0}
+  .se,.swh{font-size:14px}
   .meta{font-size:12px;padding-left:28px}
 }
 /* Task entry screen, importance and urgency */
@@ -500,7 +509,7 @@ function tryReload(){
 
 /* ---------- i18n ---------- */
 var L={
-ja:{collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、完了や変更が全員に反映されます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 共通の予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
+ja:{owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 共通の予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
   prev:"先週の実績",pdone:"実施",pundone:"未完了",carryAll:"未完了を今週へ持ち越す",carried:"持ち越し済",carry1:"今週へ持ち越す",
   review:"今週の振り返り・課題",good:"振り返り",issues:"課題・問題点",memo:"メモ（週をまたいで残ります）",addNote:"＋ 追加",
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
@@ -516,7 +525,7 @@ ja:{collab:"コラボレーター",collabNote:"選んだ人のボードにも同
   hint:"○ を押すと完了／文字を押して編集／⋯ で色・日付の移動・複製・削除／カードはドラッグでも移動できます",
   none:"なし",noTasks:"まだタスクがありません",todayTasks:"今日のタスク",left:"残り",ph:"入力…",
   tColor:"色を変える",tBold:"太字",tPrev:"前の日へ",tNext:"次の日へ",tShort:"1日短く",tLong:"1日延ばす",tDel:"削除",noPrev:"先週の記録はありません"},
-en:{collab:"Collaborators",collabNote:"The task also appears on their boards. Changes and completion are shared by everyone on it.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Shared event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
+en:{owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Shared event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
   prev:"Last Week's Results",pdone:"Done",pundone:"Not finished",carryAll:"Carry unfinished tasks to this week",carried:"Carried over",carry1:"Carry to this week",
   review:"This Week's Review & Issues",good:"Review",issues:"Issues & Problems",memo:"Memo (stays across weeks)",addNote:"+ Add",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
@@ -532,7 +541,7 @@ en:{collab:"Collaborators",collabNote:"The task also appears on their boards. Ch
   hint:"Tap ○ to complete / tap text to edit / ⋯ for colour, move, duplicate, delete / drag cards to move",
   none:"None",noTasks:"No tasks yet",todayTasks:"Today's tasks",left:"left",ph:"Type…",
   tColor:"Change colour",tBold:"Bold",tPrev:"Move to previous day",tNext:"Move to next day",tShort:"One day shorter",tLong:"One day longer",tDel:"Delete",noPrev:"No record for last week"},
-th:{collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย การแก้ไขและการทำเสร็จจะเห็นตรงกันทุกคน",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการร่วม (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
+th:{owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการร่วม (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
   prev:"ผลงานสัปดาห์ที่แล้ว",pdone:"ทำแล้ว",pundone:"ยังไม่เสร็จ",carryAll:"ย้ายงานที่ยังไม่เสร็จมาสัปดาห์นี้",carried:"ย้ายแล้ว",carry1:"ย้ายมาสัปดาห์นี้",
   review:"ทบทวนและปัญหาของสัปดาห์นี้",good:"ทบทวน",issues:"ปัญหา / สิ่งที่ต้องแก้ไข",memo:"โน้ต (อยู่ต่อทุกสัปดาห์)",addNote:"+ เพิ่ม",
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
@@ -578,7 +587,7 @@ function hashColor(id){ var h=0; id=String(id); for(var i=0;i<id.length;i++) h=(
 var DAYS=["d0","d1","d2","d3","d4","d5","d6"];
 function isDay(k){ return /^d[0-6]$/.test(k); }
 
-function normSubs(a){ return Array.isArray(a)?a.filter(function(x){ return x&&typeof x==="object"; }).slice(0,30).map(function(x){ return {id:String(x.id||nid()),text:String(x.text||""),done:!!x.done}; }):[]; }
+function normSubs(a){ return Array.isArray(a)?a.filter(function(x){ return x&&typeof x==="object"; }).slice(0,30).map(function(x){ var q={id:String(x.id||nid()),text:String(x.text||""),done:!!x.done}; if(x.who) q.who=String(x.who); return q; }):[]; }
 function isDate(v){ return typeof v==="string"&&/^\d{4}-\d\d-\d\d$/.test(v); }
 /* SCHEMA goes up whenever saved data gains fields; a page that meets data newer than itself stops writing */
 var SCHEMA=4, stale=false;
@@ -635,12 +644,22 @@ function coMembers(a){ return (Array.isArray(a)?a:[]).map(String).filter(functio
 function normCollab(d){
   var ts=(d&&Array.isArray(d.tasks)?d.tasks:[]).filter(function(x){ return x&&typeof x==="object"&&isDate(x.start)&&isDate(x.end); }).slice(0,500).map(function(x){
     var n=normTask(x); delete n.rid; delete n.late;
-    n.start=x.start<=x.end?x.start:x.end; n.end=x.start<=x.end?x.end:x.start; n.members=coMembers(x.members); return n;
+    n.start=x.start<=x.end?x.start:x.end; n.end=x.start<=x.end?x.end:x.start; n.members=coMembers(x.members); if(x.owner) n.owner=String(x.owner); return n;
   });
   var base={}; ts.forEach(function(x){ base[x.id]=JSON.stringify(x); });
   return {v:SCHEMA,tasks:ts,base:base};
 }
 function coDay(dkey){ return CO?CO.data.tasks.filter(function(x){ return x.start===x.end&&x.start===dkey; }):[]; }
+/* a shared task belongs to whoever made it: the others on it may only add and edit its subtasks. Admin mode is not held to this */
+function coLocked(x){ return !!(x&&x.owner&&x.owner!==mid&&!isOwner&&(x.members||[]).indexOf(x.owner)>=0); }
+function lockedT(f){ return !!(f&&f.sub==="co"&&coLocked(f.task)); }
+function subWhoIds(x,isCo){ var a=isCo?(x.members||[]).filter(function(id){ return staff[id]; }):Object.keys(staff); return a.slice().sort(function(p,q){ return (q===mid)-(p===mid)||dispName(p).localeCompare(dispName(q)); }); }
+function whoSel(ids,cur,attrs){
+  var h='<select class="swh" '+attrs+' aria-label="'+esc(t("subWho"))+'"><option value="">'+esc(t("subNo"))+'</option>';
+  if(cur&&ids.indexOf(cur)<0&&staff[cur]) ids=ids.concat([cur]);
+  ids.forEach(function(id){ h+='<option value="'+esc(id)+'"'+(id===cur?' selected':'')+'>👤 '+esc(dispName(id))+'</option>'; });
+  return h+'</select>';
+}
 function coOk(){ return !!(CO&&CO.loaded&&!CO.err); }
 function collabIds(){ return Object.keys(staff).filter(function(id){ return id!==mid; }).sort(function(a,b){ return dispName(a).localeCompare(dispName(b)); }); }
 function normShared(d){ return {v:SCHEMA,periods:normPeriods(d&&d.periods)}; }
@@ -728,7 +747,7 @@ function weeks(){
   while(d<=end){ a.push(keyOf(d)); d=addDays(d,7); }
   return a;
 }
-var openSubs={},refSub=null,quickWho=null,carryTok=null,statData=null;
+var openSubs={},refSub=null,subEdit=null,quickWho=null,carryTok=null,statData=null;
 function ruleOf(id){ if(!M) return null; for(var i=0;i<M.data.rules.length;i++) if(M.data.rules[i].id===id) return M.data.rules[i]; return null; }
 function sub(k){ var i=k.indexOf("|"); return i<0?k:k.slice(i+1); }
 function wof(k){ var i=k.indexOf("|"); return i<0?wk:k.slice(0,i); }
@@ -1065,7 +1084,7 @@ function undo(){
 function begin(){ if(!canEdit()) return false; pushHist(); ensureJoined(); return true; }
 
 /* ---------- render ---------- */
-function isEditing(){ var a=document.activeElement; return !!(a&&(a.isContentEditable||(a.classList&&(a.classList.contains("qa")||a.classList.contains("qin")||a.classList.contains("sa"))))); }
+function isEditing(){ var a=document.activeElement; return !!(a&&(a.isContentEditable||(a.classList&&(a.classList.contains("qa")||a.classList.contains("qin")||a.classList.contains("sa")||a.classList.contains("se")||a.classList.contains("swh"))))); }
 function onRemote(){ if(isEditing()){ defer=true; return; } render(); }
 document.addEventListener("focusout",function(){ setTimeout(function(){ if(defer&&!isEditing()){ defer=false; render(); } },0); });
 
@@ -1140,20 +1159,22 @@ function renderNav(){
   document.getElementById("hint").textContent=trOn?t("trHint"):team?"":(mayEditBoard()?t("hint"):(ready?t("ro"):""));
 }
 function cardHTML(x,k,ed){
-  var sb=sub(k), isC=isCm(sb), isCo=sb==="co", isP=sb==="per"||sb==="cper"||(isCo&&x.from!==undefined), isSpan=sb==="spans"||isP||isC, op=!!openSubs[x.id];
+  var sb=sub(k), isC=isCm(sb), isCo=sb==="co", lock=isCo&&coLocked(x), isP=sb==="per"||sb==="cper"||(isCo&&x.from!==undefined), isSpan=sb==="spans"||isP||isC, op=!!openSubs[x.id];
   var cls="card c-"+x.color+(x.done&&!isC?" done":"")+(selId===x.id?" sel":"")+(ed?"":" ro")+(isC?" cm":"")+(x.cl?" cl":"")+(x.cr?" cr":"");
   var st="";
   if(isSpan) st=' style="--gc:'+(Math.min(x.from,NC-1)+1)+' / '+(Math.min(x.to,NC-1)+2)+'"';
   var h='<div class="'+cls+'" data-id="'+esc(x.id)+'"'+(ed&&!isC&&!isP&&!isCo?' draggable="true"':'')+st+'>';
   if(isC) h+='<span class="pin" title="'+esc(t("common"))+'">📌</span>';
-  else if(sb!=="good"&&sb!=="issues") h+='<button class="ck" type="button" data-act="toggle"'+(ed?'':' disabled')+' aria-label="'+esc(t("done"))+'" aria-pressed="'+(x.done?'true':'false')+'">✓</button>';
+  else if(sb!=="good"&&sb!=="issues") h+='<button class="ck" type="button" data-act="toggle"'+(ed&&!lock?'':' disabled')+(lock?' title="'+esc(t("ownerOnly"))+'"':'')+' aria-label="'+esc(t("done"))+'" aria-pressed="'+(x.done?'true':'false')+'">✓</button>';
   h+='<div class="tx notranslate" translate="no" data-ph="'+esc(t("ph"))+'"'+trAttr(x.text)+'>'+fmt(tr(x.text))+'</div>';
   if(isSpan){ var a=fromKey(wof(k)); h+='<span class="rg">'+esc(isP?md(fromKey(x.start))+(x.end>x.start?"–"+md(fromKey(x.end)):""):md(addDays(a,x.from))+(x.to>x.from?"–"+md(addDays(a,x.to)):""))+'</span>'; }
-  if(ed) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
+  if(ed&&lock){ if(!(x.subs&&x.subs.length)) h+='<button class="more" type="button" data-act="subs" title="'+esc(t("subs"))+'" aria-label="'+esc(t("subs"))+'">☑</button>'; }
+  else if(ed) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
   var meta='';
   if(x.late) meta+='<span class="late" title="'+esc(t("lateFrom"))+'">↪ '+esc(md(fromKey(x.late)))+'</span>';
   meta+=lvHTML(x);
   if(isCo){ var cn=(x.members||[]).filter(function(id){ return id!==mid; }).map(dispName).join("、"); meta+='<span class="cob" title="'+esc(t("collab"))+'">👥 '+esc(cn||t("collab"))+'</span>'; }
+  if(isCo&&x.owner&&staff[x.owner]&&(x.members||[]).length>1) meta+='<span class="own" title="'+esc(t("owner"))+'">👑 '+esc(t("owner")+" "+dispName(x.owner))+'</span>';
   if(x.by) meta+='<span class="byt">'+esc(t("fromAdmin"))+'</span>';
   if(x.rid){ var ru=ruleOf(x.rid); if(ru) meta+='<span class="ri">↻ '+esc(t(ru.freq==="daily"?"rDaily":(ru.freq==="weekly"?"rWeekly":"rMonthly")))+'</span>'; }
   if(x.subs&&x.subs.length){
@@ -1163,11 +1184,17 @@ function cardHTML(x,k,ed){
   if(meta) h+='<div class="meta">'+meta+'</div>';
   if(op){
     h+='<div class="subs">';
+    var wids=subWhoIds(x,isCo);
     (x.subs||[]).forEach(function(q){
-      h+='<div class="s1'+(q.done?' d':'')+'"><button class="ck" type="button" data-act="subtoggle" data-sid="'+esc(q.id)+'"'+(ed?'':' disabled')+'>✓</button><span class="notranslate" translate="no"'+trAttr(q.text)+'>'+esc(tr(q.text))+'</span>'+
-        (ed?'<button class="sx" type="button" data-act="subdel" data-sid="'+esc(q.id)+'" aria-label="'+esc(t("tDel"))+'">×</button>':'')+'</div>';
+      if(ed&&subEdit&&subEdit.t===x.id&&subEdit.s===q.id){
+        h+='<div class="s1 sarow"><input class="se" data-id="'+esc(x.id)+'" data-sid="'+esc(q.id)+'" value="'+esc(q.text)+'" maxlength="200" enterkeyhint="done">'+whoSel(wids,q.who||"",'data-id="'+esc(x.id)+'" data-sid="'+esc(q.id)+'"')+'</div>';
+        return;
+      }
+      h+='<div class="s1'+(q.done?' d':'')+'"><button class="ck" type="button" data-act="subtoggle" data-sid="'+esc(q.id)+'"'+(ed?'':' disabled')+'>✓</button><span class="notranslate" translate="no"'+(ed?' data-act="subedit" data-sid="'+esc(q.id)+'"':'')+(tr(q.text)!==q.text?trAttr(q.text):(ed?' title="'+esc(t("subEdit"))+'"':''))+'>'+esc(tr(q.text))+'</span>'+
+        (q.who&&staff[q.who]?'<span class="sw1" title="'+esc(t("subWho"))+'">👤 '+esc(dispName(q.who))+'</span>':'')+
+        (ed&&!lock?'<button class="sx" type="button" data-act="subdel" data-sid="'+esc(q.id)+'" aria-label="'+esc(t("tDel"))+'">×</button>':'')+'</div>';
     });
-    if(ed) h+='<input class="sa" data-id="'+esc(x.id)+'" placeholder="'+esc(t("addSub"))+'" maxlength="200" enterkeyhint="done">';
+    if(ed) h+='<div class="sarow"><input class="sa" data-id="'+esc(x.id)+'" placeholder="'+esc(t("addSub"))+'" maxlength="200" enterkeyhint="done">'+whoSel(wids,"",'data-id="'+esc(x.id)+'" data-new="1"')+'</div>';
     h+='</div>';
   }
   return h+'</div>';
@@ -1287,12 +1314,14 @@ function sharedEntry(o){
   var tk=copyLv(o,{id:nid(),text:o.text,color:COLORS.indexOf(o.color)>=0?o.color:"white",done:false});
   if(isOwner&&mid!==myId) tk.by=1;
   tk.start=o.start; tk.end=o.end; tk.members=mem;
+  var own=who==="*"?myId:who; if(mem.indexOf(own)>=0) tk.owner=own;
   CO.data.tasks.push(tk); save(CO); render();
   if(mem.indexOf(mid)<0) setStatus(t("assigned")+"（"+mem.map(dispName).join("、")+"）");
 }
 /* from the card menu: add or drop collaborators; with none left the task goes back to being the owner's own */
 function openCollabDlg(id){
   var f=findTask(id); if(!f||!canEdit()) return;
+  if(lockedT(f)){ setStatus(t("ownerOnly")); return; }
   if(!coOk()){ setStatus(t("loading")); return; }
   var sel=f.sub==="co"?(f.task.members||[]).filter(function(m){ return m!==mid; }):[];
   dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
@@ -1308,11 +1337,12 @@ function setCollab(id,sel){
   var f=findTask(id); if(!f||!coOk()||!M) return;
   var x=f.task, isCo=f.sub==="co";
   if(!isCo&&!sel.length) return;
+  if(isCo&&coLocked(x)) return;
   var pd=datesOf(f); if(!pd||!begin()) return;
   if(isCo&&sel.length){ x.members=coMembers([mid].concat(sel)); save(CO); render(); return; }
   f.arr.splice(f.idx,1); save(f.o);
-  delete x.from; delete x.to; delete x.carried; delete x.start; delete x.end; delete x.members;
-  if(!isCo){ delete x.rid; delete x.late; delete x.by; x.start=pd[0]; x.end=pd[1]; x.members=coMembers([mid].concat(sel)); CO.data.tasks.push(x); save(CO); }
+  delete x.from; delete x.to; delete x.carried; delete x.start; delete x.end; delete x.members; delete x.owner;
+  if(!isCo){ delete x.rid; delete x.late; delete x.by; x.start=pd[0]; x.end=pd[1]; x.members=coMembers([mid].concat(sel)); x.owner=mid; CO.data.tasks.push(x); save(CO); }
   else{
     var d=fromKey(pd[0]), w=WK[keyOf(monday(d))];
     if(pd[0]===pd[1]&&w){ w.data.days["d"+((d.getDay()+6)%7)].push(x); save(w); }
@@ -1498,6 +1528,7 @@ function renderBody(){
   if(focusNew){ var el=app.querySelector('.card[data-id="'+focusNew+'"] .tx'); focusNew=null; if(el) startEdit(el); }
   else if(refocus){ var q=refocus==="quick"?app.querySelector(".qin"):app.querySelector('.qa[data-list="'+refocus+'"]'); refocus=null; if(q) q.focus(); }
   var qn=app.querySelector(".qin"); if(qn&&qv) qn.value=qv;
+  if(subEdit){ var eI=app.querySelector('.se'); if(eI){ if(document.activeElement!==eI&&!(document.activeElement&&document.activeElement.classList.contains("swh"))){ eI.focus(); eI.setSelectionRange(eI.value.length,eI.value.length); } } else subEdit=null; }
   if(refSub){ var sI=app.querySelector('.sa[data-id="'+refSub+'"]'); refSub=null; if(sI) sI.focus(); }
   if(jump&&W&&W.loaded){
     jump=false;
@@ -1595,7 +1626,8 @@ function toMd(n){
 var editBase=null;
 function startEdit(tx){
   if(!canEdit()) return;
-  var card=tx.closest(".card"), f0=findTask(card.dataset.id); card.draggable=false;
+  var card=tx.closest(".card"), f0=findTask(card.dataset.id);
+  if(lockedT(f0)){ setStatus(t("ownerOnly")); return; } card.draggable=false;
   if(f0&&toMd(tx)!==f0.task.text) tx.innerHTML=fmt(f0.task.text);
   tx.removeAttribute("title"); editBase=toMd(tx);
   tx.contentEditable="true"; tx.focus();
@@ -1614,9 +1646,15 @@ function endEdit(tx){
 app.addEventListener("focusout",function(e){
   var tg=e.target;
   if(tg.classList&&tg.classList.contains("tx")&&tg.contentEditable==="true"){ endEdit(tg); return; }
-  if(tg.classList&&tg.classList.contains("sa")){
-    var sv2=tg.value.trim(); if(!sv2) return;
-    tg.value=""; addSub(tg.dataset.id,sv2,false); return;
+  var rt0=e.relatedTarget, row0=tg.parentNode;
+  if(tg.classList&&(tg.classList.contains("se")||(tg.classList.contains("swh")&&tg.dataset.sid))){
+    if(rt0&&row0&&row0.contains(rt0)) return;
+    saveSubEdit(row0.querySelector(".se")); return;
+  }
+  if(tg.classList&&(tg.classList.contains("sa")||(tg.classList.contains("swh")&&tg.dataset.new))){
+    if(rt0&&row0&&row0.contains(rt0)) return;
+    var si0=row0.querySelector(".sa"), sv2=si0.value.trim(); if(!sv2) return;
+    var sw0=subWho(si0); si0.value=""; addSub(si0.dataset.id,sv2,false,sw0); return;
   }
   if(tg.classList&&tg.classList.contains("qa")){
     var v=tg.value.trim(); if(!v) return;
@@ -1654,11 +1692,19 @@ function addTask(k,text,rf){
   l.arr.push(tk);
   save(l.o); refocus=rf===undefined?k:rf; render();
 }
-function addSub(id,v,keep){
+function subWho(inp){ var s=inp.parentNode&&inp.parentNode.querySelector(".swh"); return s?s.value:""; }
+function saveSubEdit(inp){
+  var e0=subEdit; if(!e0) return; subEdit=null;
+  var f=findTask(e0.t), q=f&&(f.task.subs||[]).filter(function(z){ return z.id===e0.s; })[0], v=inp?inp.value.trim():"", w=inp?subWho(inp):"";
+  if(q&&v&&(v!==q.text||w!==(q.who||""))&&begin()){ q.text=v; if(w) q.who=w; else delete q.who; save(f.o); }
+  render();
+}
+function addSub(id,v,keep,who){
   var f=findTask(id); if(!f||isCm(f.sub)||!begin()) return;
   if(!f.task.subs) f.task.subs=[];
   if(f.task.subs.length>=30){ hist.pop(); return; }
-  f.task.subs.push({id:nid(),text:v,done:false});
+  var nq={id:nid(),text:v,done:false}; if(who&&staff[who]) nq.who=who;
+  f.task.subs.push(nq);
   save(f.o); if(keep) refSub=id; render();
 }
 /* repeating tasks: rules live in the member's memo doc, instances are written into each week once */
@@ -1806,6 +1852,8 @@ app.addEventListener("click",function(e){
     var f=findTask(card.dataset.id); if(!f) return;
     if(act==="menu"){ openMenu(card.dataset.id,btn); return; }
     if(act==="subs"){ if(openSubs[f.task.id]) delete openSubs[f.task.id]; else openSubs[f.task.id]=true; render(); return; }
+    if(act==="subedit"){ if(canEdit()&&!isCm(f.sub)){ subEdit={t:f.task.id,s:btn.dataset.sid}; render(); } return; }
+    if((act==="subdel"||act==="toggle"||act==="bold")&&lockedT(f)){ setStatus(t("ownerOnly")); return; }
     if(act==="subtoggle"||act==="subdel"){
       if(isCm(f.sub)||!begin()) return;
       var si=(f.task.subs||[]).findIndex(function(q){ return q.id===btn.dataset.sid; });
@@ -1849,8 +1897,12 @@ app.addEventListener("keydown",function(e){
   }
   if(tg.classList&&tg.classList.contains("sa")&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){
     e.preventDefault();
-    var sv3=tg.value.trim(); tg.value=""; if(sv3) addSub(tg.dataset.id,sv3,true);
+    var sv3=tg.value.trim(), sw3=subWho(tg); tg.value=""; if(sv3) addSub(tg.dataset.id,sv3,true,sw3);
     return;
+  }
+  if(tg.classList&&tg.classList.contains("se")){
+    if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); saveSubEdit(tg); return; }
+    if(e.key==="Escape"){ subEdit=null; render(); return; }
   }
   if(tg.classList&&tg.classList.contains("tx")&&e.key==="Escape") tg.blur();
 });
@@ -1891,7 +1943,7 @@ function setPeriod(f,s0,e0){
   return true;
 }
 function openMenu(id,anchor){
-  var f=findTask(id); if(!f||!canEdit()) return;
+  var f=findTask(id); if(!f||!canEdit()||lockedT(f)) return;
   if(menuId===id){ closeMenu(); return; }
   menuId=id;
   var h='<div class="ml">'+esc(t("mColor"))+'</div><div class="sw">';
@@ -1943,6 +1995,7 @@ menu.addEventListener("click",function(e){
   var f=findTask(menuId);
   if(!f||!begin()){ closeMenu(); return; }
   var m=b.dataset.m, d=+b.dataset.d, keep=false;
+  if(lockedT(f)){ hist.pop(); closeMenu(); setStatus(t("ownerOnly")); return; }
   if(m==="period"){
     var p0=menu.querySelector(".p0").value, p1=menu.querySelector(".p1").value;
     if(!isDate(p0)||!isDate(p1)){ hist.pop(); return; }
@@ -1971,7 +2024,7 @@ menu.addEventListener("click",function(e){
   else if(m==="collab"){ hist.pop(); closeMenu(); openCollabDlg(f.task.id); return; }
   else if(m==="subs"){ hist.pop(); openSubs[f.task.id]=true; refSub=f.task.id; closeMenu(); render(); return; }
   else if(m==="rep"){ if(isDay(f.sub)) setRepeat(f,b.dataset.f); }
-  else if(m==="dup"){ var c=clone(f.task); c.id=nid(); c.done=false; delete c.carried; delete c.rid; delete c.late; if(c.subs) c.subs.forEach(function(q){ q.id=nid(); q.done=false; }); f.arr.splice(f.idx+1,0,c); }
+  else if(m==="dup"){ var c=clone(f.task); c.id=nid(); c.done=false; delete c.carried; delete c.rid; delete c.late; if(c.subs) c.subs.forEach(function(q){ q.id=nid(); q.done=false; }); if(f.sub==="co") c.owner=mid; f.arr.splice(f.idx+1,0,c); }
   else if(m==="del"){ f.arr.splice(f.idx,1); selId=null; }
   if(keep){ var dd=datesOf(f), i0=menu.querySelector(".p0"), i1=menu.querySelector(".p1"); if(dd&&i0&&i1){ i0.value=dd[0]; i1.value=dd[1]; } }
   save(f.o); if(!keep) closeMenu(); render();

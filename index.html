@@ -444,6 +444,10 @@ body{overflow-x:clip;max-width:100%}
   input,select,textarea,[contenteditable]{font-size:16px!important}
   .cal .card .tx{font-size:16px} /* same size before and while editing */
 }
+@media (max-width:720px){
+  .cell.wkoff{display:none}
+  .lower.half .memo{order:-1} /* memo sits right under the week's tasks */
+}
 /* Reaching the end of a sideways strip must not drag the page along. Pinch zoom stays available. */
 .chips,.pscroll,.tscroll{overscroll-behavior-x:contain}
 </style>
@@ -1391,7 +1395,9 @@ function weekHTML(k,ed){
   h+='</div><div class="cells">';
   DAYS.forEach(function(dk,i){
     var d=addDays(a,i), key=k+"|"+dk, isT=keyOf(d)===tk;
-    h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div><div class="drop" data-list="'+key+'">';
+    /* phones leave out the weekend, except the month's last Saturday (a working day) and any day that already holds tasks */
+    var off=i>4&&!(i===5&&addDays(d,7).getMonth()!==d.getMonth())&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
+    h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div><div class="drop" data-list="'+key+'">';
     w.data.days[dk].forEach(function(x){ h+=cardHTML(x,key,ed); });
     coDay(keyOf(d)).forEach(function(x){ h+=cardHTML(x,k+"|co",ed&&coOk()); });
     h+='</div>'+(ed?'<button class="dadd" type="button" data-act="newtask" data-list="'+key+'">'+esc(t("add"))+'</button>':'')+'</div>';

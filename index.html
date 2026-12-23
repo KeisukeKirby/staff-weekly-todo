@@ -499,7 +499,6 @@ body{overflow-x:clip;max-width:100%}
 }
 .nta{display:block;width:100%;box-sizing:border-box;min-height:150px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:15px;line-height:1.5;resize:vertical;background:#fff;color:var(--ink)}
 .nta[readonly]{background:#f9f8f8}
-.card .nti{flex:none;font-size:12px;line-height:1.5;opacity:.75;cursor:pointer}
 .card.dt .tx{cursor:pointer} .card.dt .tx[contenteditable="true"]{cursor:text}
 .dlb{font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 4px}
 .dtx{border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:15px;line-height:1.5;font-weight:600;white-space:pre-wrap;word-break:break-word;outline:none;background:#fff;min-height:1.5em}
@@ -517,45 +516,70 @@ body{overflow-x:clip;max-width:100%}
 #dlg .row.stk .dn.un{background:#fff;border-color:var(--line);color:var(--mute)}
 .chip.admc{display:none}
 @media (max-width:720px){ .chip.admc{display:flex} }
-/* ---- phone: month as a calendar grid of small chips, two weeks as two columns ---- */
+/* ---- month and two weeks: a calendar grid of one-line chips, on every width ---- */
+:root{--calh:#7dbb6c;--calr:#d2382d}
+.ovl{display:none}
+.cal:is(.v-mo,.v-w2){border:1px solid var(--line);border-radius:8px;overflow:hidden;--rh:128px}
+.cal.v-w2{--rh:256px}
+.cal:is(.v-mo,.v-w2) .whead{display:grid;background:var(--calh)}
+.cal:is(.v-mo,.v-w2) .whead div{padding:5px 0;text-align:center;font-size:13px;font-weight:700;color:#fff;box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
+.cal:is(.v-mo,.v-w2) .whead div:last-child{box-shadow:none}
+.cal:is(.v-mo,.v-w2) .whead div.su{color:var(--calr)}
+.cal:is(.v-mo,.v-w2) .wrow{position:relative;z-index:0;display:flex;flex-direction:column;min-height:var(--rh);margin:0;border-top:1px solid var(--line);background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7)))}
+.cal:is(.v-mo,.v-w2) .ovl{display:block;position:absolute;z-index:-1;top:0;bottom:0;left:calc(100%/var(--n,7)*var(--i));width:calc(100%/var(--n,7));pointer-events:none}
+.cal:is(.v-mo,.v-w2) .ovl.out{background:rgba(120,120,120,.08)}
+.cal:is(.v-mo,.v-w2) .ovl.td{background:rgba(125,187,108,.12);box-shadow:inset 0 0 0 2px var(--calh)}
+.cal:is(.v-mo,.v-w2) .wlabel,.cal:is(.v-mo,.v-w2) .chead,.cal:is(.v-mo,.v-w2) .dnum .n{display:none}
+.cal:is(.v-mo,.v-w2) .dnums{display:grid;background:none}
+.cal:is(.v-mo,.v-w2) .dnum{padding:3px 6px 1px;font-size:17px;line-height:1.25;justify-content:flex-start;white-space:nowrap}
+.cal:is(.v-mo,.v-w2) .dnum b{margin:0;padding:0;border-radius:0;background:none;color:var(--ink);font-weight:500}
+.cal:is(.v-mo,.v-w2) .dnum.today b{font-weight:800}
+.cal:is(.v-mo,.v-w2) .dnum.out b{color:#a9a7a6}
+.cal:is(.v-mo,.v-w2) .dnum.su b,.cal:is(.v-mo,.v-w2) .dnum.hol b{color:var(--calr)}
+.cal:is(.v-mo,.v-w2) .spans{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));padding:0;min-height:0}
+.cal:is(.v-mo,.v-w2) .spans .card{grid-column:var(--gc);margin:1px 2px}
+.cal:is(.v-mo,.v-w2) .spans .card.cl{margin-left:0}
+.cal:is(.v-mo,.v-w2) .spans .card.cr{margin-right:0}
+.cal:is(.v-mo,.v-w2) .cells{display:grid;flex:1 1 auto}
+.cal:is(.v-mo,.v-w2) .cell,.cal:is(.v-mo,.v-w2) .cell.wkoff,.cal:is(.v-mo,.v-w2) .cell.out,.cal:is(.v-mo,.v-w2) .cell.hol.today{display:flex;min-height:0;padding:1px 2px 4px;border-bottom:0;border-radius:0;gap:2px;background:none}
+.cal:is(.v-mo,.v-w2) .cell .drop{gap:2px;min-height:0;flex:1 1 auto}
+.cal:is(.v-mo,.v-w2) .card,.cal:is(.v-mo,.v-w2) .card.cm,.cal:is(.v-mo,.v-w2) .card.cm.c-orange{display:block;min-height:0;height:calc(1.5em + 2px);padding:1px 4px;border:0;border-radius:3px;box-shadow:none;background:var(--tint,#e9edf3);font-size:13px;line-height:1.5;font-weight:600;white-space:nowrap;overflow:hidden;cursor:pointer;color:var(--ink);color:color-mix(in srgb,var(--st) 55%,#1f2328)}
+.cal:is(.v-mo,.v-w2) .card.c-white{background:#e9edf3;color:var(--ink)}
+.cal:is(.v-mo,.v-w2) .card.cm.k-other{background:#dfe2e7;color:var(--ink)}
+.cal:is(.v-mo,.v-w2) .card.tc{border-left:3px solid var(--st)}
+.cal:is(.v-mo,.v-w2) .card.tc.c-white{background:var(--mc,#e9edf3)}
+.cal:is(.v-mo,.v-w2) .card.sel{box-shadow:0 0 0 2px var(--accent2)}
+.cal:is(.v-mo,.v-w2) .card .tx{display:inline;font-size:inherit!important;line-height:inherit;white-space:nowrap;cursor:pointer}
+.cal:is(.v-mo,.v-w2) .card.done:not(.tc) .tx::before{content:"✓ "}
+.cal:is(.v-mo,.v-w2) .card .ck,.cal:is(.v-mo,.v-w2) .card .more,.cal:is(.v-mo,.v-w2) .card .meta,.cal:is(.v-mo,.v-w2) .card .subs,.cal:is(.v-mo,.v-w2) .card .rg,.cal:is(.v-mo,.v-w2) .card .pin{display:none}
+.cal:is(.v-mo,.v-w2) .card.tc .who{display:inline;font-size:10px;min-width:0;padding:0 2px;margin-right:3px;background:rgba(255,255,255,.7)!important;border-radius:2px}
+.cal:is(.v-mo,.v-w2) .holb{font-size:11.5px;line-height:1.5;padding:1px 4px;margin:0;border-radius:3px;white-space:nowrap;overflow:hidden}
+.cal:is(.v-mo,.v-w2) .holb b{margin-left:3px}
+.cal:is(.v-mo,.v-w2) .dadd{padding:1px 4px;font-size:11.5px}
+/* one week: the date and weekday strip takes the calendar colour */
+.cal.v-w1 .dnums{background:var(--calh)}
+.cal.v-w1 .dnum{color:#fff;box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
+.cal.v-w1 .dnum:last-child{box-shadow:none}
+.cal.v-w1 .dnum .wd,.cal.v-w1 .dnum .n{color:#fff;font-weight:700}
+.cal.v-w1 .dnum b{font-weight:700}
+.cal.v-w1 .dnum.today b{background:#fff;color:#2f7a2a}
+.cal.v-w1 .dnum.hol b,.cal.v-w1 .dnum.su b{background:#fff;color:var(--calr)}
+.cal.v-w1 .dnum.hol .wd,.cal.v-w1 .dnum.su .wd{color:#fff}
 @media (max-width:720px){
-  .cal.v-mo{border:1px solid var(--line);border-radius:8px;overflow:hidden}
-  .cal.v-mo .whead{display:grid;background:#f9f8f8}
-  .cal.v-mo .whead div{padding:4px 0;text-align:center;font-size:11px}
-  .cal.v-mo .wrow{margin:0;border-top:1px solid var(--line);cursor:pointer;background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7)))}
-  .cal.v-mo .wlabel,.cal.v-mo .chead,.cal.v-mo .dadd,.cal.v-mo .dnum .n{display:none}
-  .cal.v-mo .dnums{display:grid}
-  .cal.v-mo .dnum{padding:3px 0 1px;justify-content:center;font-size:12px}
-  .cal.v-mo .dnum b{margin:0;padding:1px 6px}
-  .cal.v-mo .spans{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));padding:0;min-height:0}
-  .cal.v-mo .spans .card{grid-column:var(--gc);margin:1px}
-  .cal.v-mo .cells{display:grid}
-  .cal.v-mo .cell,.cal.v-mo .cell.wkoff{display:flex;min-height:58px;padding:0 1px 4px;border-bottom:0;border-radius:0;gap:2px}
-  .cal.v-mo .cell.out{display:flex;background:rgba(249,248,248,.75)}
-  .cal.v-mo .cell .drop{gap:2px;min-height:0}
-  .cal.v-mo .card,.cal.v-mo .card.cm{pointer-events:none;display:block;min-height:0;padding:1px 3px;border:0;border-left:3px solid var(--st);border-radius:3px;background:var(--tint,#e9edf3);font-size:10.5px;line-height:1.45;font-weight:600;white-space:nowrap;overflow:hidden}
-  .cal.v-mo .card.c-white{background:#e9edf3}
-  .cal.v-mo .card.cm.k-other{background:#dfe2e7}
-  .cal.v-mo .card.tc.c-white{background:var(--mc,#e9edf3)}
-  .cal.v-mo .card .nti{display:none}
-  .cal.v-mo .card .tx{display:inline;font-size:10.5px!important;white-space:nowrap}
-  .cal.v-mo .card .ck,.cal.v-mo .card .more,.cal.v-mo .card .meta,.cal.v-mo .card .subs,.cal.v-mo .card .rg,.cal.v-mo .card .pin{display:none}
-  .cal.v-mo .card.tc .who{display:inline;font-size:9px;min-width:0;padding:0 2px;margin-right:2px;background:rgba(255,255,255,.7)!important;border-radius:2px}
-  .cal.v-mo .holb{font-size:9.5px;line-height:1.45;padding:1px 3px;margin:0;border-radius:3px;white-space:nowrap;overflow:hidden}
-  .cal.v-mo .holb b{margin-left:2px}
-  .cal.v-mo .cell.hol,.cal.v-mo .cell.today{border-radius:0}
-  .cal.v-w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;align-items:start}
-  .cal.v-w2 .wrow{min-width:0;margin-bottom:0}
-  .cal.v-w2 .cell{padding:6px 0 8px}
-  .cal.v-w2 .chead{font-size:13px;gap:4px;flex-wrap:wrap}
-  .cal.v-w2 .card{font-size:14px;padding:6px 4px 6px 6px;gap:5px}
-  .cal.v-w2 .card .tx{font-size:14px}
-  .cal.v-w2 .more{width:22px}
-  .cal.v-w2 .meta{padding-left:0}
-  .cal.v-w2 .dadd{font-size:13px;padding:6px 2px}
-  .cal.v-w2 .holb{font-size:11.5px;padding:3px 6px}
-  .cal.v-w2 .card.tc .tx{font-size:13px}
-  .cal.v-w2 .spans .card .rg{flex-basis:100%;order:9;align-self:auto;padding-left:2px}
+  .cal:is(.v-mo,.v-w2){--rh:104px}
+  .cal.v-w2{--rh:208px}
+  .cal:is(.v-mo,.v-w2) .wrow{cursor:pointer}
+  .cal:is(.v-mo,.v-w2) .whead div{padding:4px 0;font-size:11px}
+  .cal:is(.v-mo,.v-w2) .dnum{padding:2px 3px 0;font-size:15px}
+  .cal:is(.v-mo,.v-w2) .spans .card{margin:1px}
+  .cal:is(.v-mo,.v-w2) .cell,.cal:is(.v-mo,.v-w2) .cell.wkoff,.cal:is(.v-mo,.v-w2) .cell.out,.cal:is(.v-mo,.v-w2) .cell.hol.today{padding:1px 1px 4px}
+  .cal:is(.v-mo,.v-w2) .card,.cal:is(.v-mo,.v-w2) .card.cm,.cal:is(.v-mo,.v-w2) .card.cm.c-orange{font-size:12px;padding:1px 3px}
+  .cal:is(.v-mo,.v-w2) .card.tc .who{font-size:9px;margin-right:2px}
+  .cal:is(.v-mo,.v-w2) .holb{font-size:11px;padding:1px 3px}
+  .cal:is(.v-mo,.v-w2) .dadd{display:none}
+  .cal.v-w1 .chead{background:var(--calh);color:#fff;border-radius:6px;padding:4px 8px;margin-bottom:2px}
+  .cal.v-w1 .chead .n{color:#fff}
+  .cal.v-w1 .chead .tb{background:#fff;color:#2f7a2a}
 }
 /* Reaching the end of a sideways strip must not drag the page along. Pinch zoom stays available. */
 .chips,.pscroll,.tscroll{overscroll-behavior-x:contain}
@@ -699,6 +723,26 @@ function setStale(){ if(stale) return; stale=true; try{ render(); }catch(_){} }
 function lvOf(v){ v=+v; return v===1||v===2||v===3?v:0; }
 /* importance and urgency: 3 high, 2 medium, 1 low, absent when not set */
 function copyLv(a,b){ ["imp","urg"].forEach(function(k){ var v=lvOf(a&&a[k]); if(v) b[k]=v; else delete b[k]; }); return b; }
+/* shown order: urgency first, then importance; no urgency goes last, and the saved order breaks ties */
+function pri(x){ return lvOf(x&&x.urg)*10+lvOf(x&&x.imp); }
+function byPri(a,get){ return a.slice().sort(function(p,q){ return pri(get?get(q):q)-pri(get?get(p):p); }); }
+/* month and two weeks are a grid of one-line chips; one week keeps full cards */
+function isGrid(){ return view!=="w1"; }
+function dnumHTML(d,i,arr,done,tk){
+  var g=isGrid(), lb=g?(d.getDate()===1||(view==="w2"&&i===0)?md(d):String(d.getDate())):md(d);
+  return '<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+(holOf(keyOf(d))?' hol':'')+(i===6?' su':'')+'">'+(g?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+done+'/'+arr.length+'</span>':'')+'</div>';
+}
+function wheadHTML(){
+  if(!isGrid()) return '';
+  var h='<div class="whead">'; DN[lang].forEach(function(x,i){ if(i<NC) h+='<div class="'+(i>4?'we':'')+(i===6?' su':'')+'">'+esc(x)+'</div>'; });
+  return h+'</div>';
+}
+/* tints laid under a whole day of the grid: today, and days of another month */
+function ovlHTML(a,tk){
+  var h=''; if(!isGrid()) return h;
+  for(var i=0;i<NC;i++){ var d=addDays(a,i), c=keyOf(d)===tk?'td':(outM(d)?'out':''); if(c) h+='<i class="ovl '+c+'" style="--i:'+i+'"></i>'; }
+  return h;
+}
 function lvHTML(x){ var h=""; [["imp","impS"],["urg","urgS"]].forEach(function(p){ if(x[p[0]]) h+='<span class="lv l'+x[p[0]]+'">'+esc(t(p[1])+" "+t("lv"+x[p[0]]))+'</span>'; }); return h; }
 function normTask(x){
   var n={id:String(x&&x.id||nid()),text:String(x&&x.text||""),color:COLORS.indexOf(x&&x.color)>=0?x.color:"white",done:!!(x&&x.done)};
@@ -1364,7 +1408,6 @@ function cardHTML(x,k,ed){
   if(isC) h+='<span class="pin" title="'+esc(t("common"))+'">📌</span>';
   else if(sb!=="good"&&sb!=="issues") h+='<button class="ck" type="button" data-act="toggle"'+(ed&&!lock?'':' disabled')+(lock?' title="'+esc(t("ownerOnly"))+'"':'')+' aria-label="'+esc(t("done"))+'" aria-pressed="'+(x.done?'true':'false')+'">✓</button>';
   h+='<div class="tx notranslate" translate="no" data-ph="'+esc(t("ph"))+'"'+trAttr(x.text)+'>'+fmt(tr(x.text))+'</div>';
-  if(x.note) h+='<span class="nti" title="'+esc(t("tNote"))+'">📝</span>';
   if(isSpan){ var a=fromKey(wof(k)); h+='<span class="rg">'+esc(isP?md(fromKey(x.start))+(x.end>x.start?"–"+md(fromKey(x.end)):""):md(addDays(a,x.from))+(x.to>x.from?"–"+md(addDays(a,x.to)):""))+'</span>'; }
   if(ed&&lock){ if(!(x.subs&&x.subs.length)) h+='<button class="more" type="button" data-act="subs" title="'+esc(t("subs"))+'" aria-label="'+esc(t("subs"))+'">☑</button>'; }
   else if(ed&&!hasDetail(sb)) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
@@ -1679,12 +1722,11 @@ function wkCols(k){
 function weekHTML(k,ed){
   var a=fromKey(k), w=WK[k], sh=SK[k], tk=keyOf(new Date());
   var cmEd=ed&&sh&&sh.loaded&&!sh.err;
-  var h='<div class="wrow" data-wk="'+k+'"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
+  var h='<div class="wrow" data-wk="'+k+'">'+ovlHTML(a,tk)+'<div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
   DAYS.forEach(function(dk,i){
     if(i>=NC) return;
     var d=addDays(a,i), arr=w.data.days[dk].concat(coDay(keyOf(d))), dn=arr.filter(function(x){ return x.done; }).length;
-    var lb=view==="mo"?(d.getDate()===1?md(d):String(d.getDate())):md(d);
-    h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+(holOf(keyOf(d))?' hol':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
+    h+=dnumHTML(d,i,arr,dn,tk);
   });
   h+='</div>';
   var cp=CP?perIn(k,CP.data.periods):[];
@@ -1695,9 +1737,11 @@ function weekHTML(k,ed){
     h+='</div>';
   }
   h+='<div class="spans drop" data-list="'+k+'|spans">';
-  if(M) perIn(k,M.data.periods).forEach(function(x){ h+=cardHTML(x,k+"|per",ed); });
-  if(CO) perIn(k,CO.data.tasks.filter(function(x){ return x.start!==x.end; })).forEach(function(x){ h+=cardHTML(x,k+"|co",ed&&coOk()); });
-  w.data.spans.forEach(function(x){ h+=cardHTML(x,k+"|spans",ed); });
+  var sps=[];
+  if(M) perIn(k,M.data.periods).forEach(function(x){ sps.push([x,k+"|per",ed]); });
+  if(CO) perIn(k,CO.data.tasks.filter(function(x){ return x.start!==x.end; })).forEach(function(x){ sps.push([x,k+"|co",ed&&coOk()]); });
+  w.data.spans.forEach(function(x){ sps.push([x,k+"|spans",ed]); });
+  byPri(sps,function(p){ return p[0]; }).forEach(function(p){ h+=cardHTML(p[0],p[1],p[2]); });
   h+='</div><div class="cells">';
   DAYS.forEach(function(dk,i){
     if(i>=NC) return;
@@ -1705,8 +1749,8 @@ function weekHTML(k,ed){
     /* phones leave out the weekend, except the month's last Saturday (a working day) and any day that already holds tasks */
     var off=i>4&&!(i===5&&lastSat(d))&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
     h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+(holOf(keyOf(d))?' hol':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div>'+holHTML(d)+'<div class="drop" data-list="'+key+'">';
-    w.data.days[dk].forEach(function(x){ h+=cardHTML(x,key,ed); });
-    coDay(keyOf(d)).forEach(function(x){ h+=cardHTML(x,k+"|co",ed&&coOk()); });
+    var dl=w.data.days[dk].map(function(x){ return [x,key,ed]; }).concat(coDay(keyOf(d)).map(function(x){ return [x,k+"|co",ed&&coOk()]; }));
+    byPri(dl,function(p){ return p[0]; }).forEach(function(p){ h+=cardHTML(p[0],p[1],p[2]); });
     h+='</div>'+(ed?'<button class="dadd" type="button" data-act="newtask" data-list="'+key+'">'+esc(t("add"))+'</button>':'')+'</div>';
   });
   return h+'</div></div>';
@@ -1717,11 +1761,7 @@ function boardHTML(){
   if(ed) h+='<div class="fhead"><button class="pill adminp" data-act="addcommon" type="button">'+esc(t("addCommon"))+'</button></div>';
   NC=5; weeks().forEach(function(k){ if(WK[k]) NC=Math.max(NC,wkCols(k)); });
   h+='<div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
-  if(view==="mo"){
-    h+='<div class="whead">';
-    DN[lang].forEach(function(x,i){ if(i<NC) h+='<div class="'+(i>4?'we':'')+'">'+esc(x)+'</div>'; });
-    h+='</div>';
-  }
+  h+=wheadHTML();
   weeks().forEach(function(k){ if(WK[k]) h+=weekHTML(k,ed); });
   h+='</div></div></section>';
   var memo='<section class="frame memo"><div class="fhead"><div class="ftitle">'+esc(t("memo"))+'</div></div><div class="subcol">'+listHTML("memo",ed,t("addNote"))+'</div></section>';
@@ -1756,9 +1796,9 @@ function teamCalHTML(ids){
   var ws=weeks(), tk=keyOf(new Date());
   function coOn(dkey){ return teamCo.filter(function(x){ return x.start===x.end&&x.start===dkey; }); }
   function spansOf(k){ var o=[]; ids.forEach(function(id){ teamW[k][id].spans.concat(perIn(k,teamPer[id])).forEach(function(x){ o.push([x,[id],"p"]); }); });
-    perIn(k,teamCo.filter(function(x){ return x.start!==x.end; })).forEach(function(x){ o.push([x,coWho(x),"co"]); }); return o; }
+    perIn(k,teamCo.filter(function(x){ return x.start!==x.end; })).forEach(function(x){ o.push([x,coWho(x),"co"]); }); return byPri(o,function(p){ return p[0]; }); }
   function dayOf(k,i){ var o=[], d=keyOf(addDays(fromKey(k),i)); ids.forEach(function(id){ teamW[k][id].days["d"+i].forEach(function(x){ o.push([x,[id],"p"]); }); });
-    coOn(d).forEach(function(x){ o.push([x,coWho(x),"co"]); }); return o; }
+    coOn(d).forEach(function(x){ o.push([x,coWho(x),"co"]); }); return byPri(o,function(p){ return p[0]; }); }
   NC=5;
   ws.forEach(function(k){
     if(lastSat(addDays(fromKey(k),5))||dayOf(k,5).length) NC=Math.max(NC,6);
@@ -1766,15 +1806,14 @@ function teamCalHTML(ids){
     spansOf(k).forEach(function(p){ if(p[0].from>4) NC=Math.max(NC,p[0].to+1); });
   });
   var h='<section class="frame plan team">'+teamLegend(ids)+'<div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
-  if(view==="mo"){ h+='<div class="whead">'; DN[lang].forEach(function(x,i){ if(i<NC) h+='<div class="'+(i>4?'we':'')+'">'+esc(x)+'</div>'; }); h+='</div>'; }
+  h+=wheadHTML();
   ws.forEach(function(k){
     var a=fromKey(k);
-    h+='<div class="wrow" data-wk="'+k+'"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
+    h+='<div class="wrow" data-wk="'+k+'">'+ovlHTML(a,tk)+'<div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
     DAYS.forEach(function(dk,i){
       if(i>=NC) return;
       var d=addDays(a,i), arr=dayOf(k,i), dn=arr.filter(function(p){ return p[0].done; }).length;
-      var lb=view==="mo"?(d.getDate()===1?md(d):String(d.getDate())):md(d);
-      h+='<div class="dnum'+(keyOf(d)===tk?' today':'')+(outM(d)?' out':'')+(holOf(keyOf(d))?' hol':'')+'">'+(view==="mo"?'':'<span class="wd">'+esc(DN[lang][i])+'</span>')+'<b>'+esc(lb)+'</b>'+(arr.length?'<span class="n">'+dn+'/'+arr.length+'</span>':'')+'</div>';
+      h+=dnumHTML(d,i,arr,dn,tk);
     });
     h+='</div><div class="spans">';
     perIn(k,teamEv).forEach(function(x){ h+=tcHTML(x,[],true,k,"ev"); });
@@ -1811,7 +1850,7 @@ function teamHTML(){
       h+='<span class="'+(isCur&&i===ti?'t':'')+(arr.length&&d===arr.length?' full':'')+'">'+esc(DN[lang][i])+' '+(arr.length?d+'/'+arr.length:'–')+'</span>';
     });
     h+='</div>';
-    var show=isCur?w.days["d"+ti].concat(w.spans.filter(function(x){ return x.from<=ti&&x.to>=ti; })):[];
+    var show=isCur?byPri(w.days["d"+ti].concat(w.spans.filter(function(x){ return x.from<=ti&&x.to>=ti; }))):[];
     if(isCur){
       h+='<div class="tlh">'+esc(t("todayTasks"))+'</div>';
       if(show.length){ h+='<ul class="tl">'; show.slice(0,8).forEach(function(x){ h+='<li class="notranslate'+(x.done?' d':'')+'" translate="no"'+trAttr(x.text.split("\n")[0])+'>'+fmt(tr(x.text.split("\n")[0]))+lvHTML(x)+'</li>'; }); h+='</ul>'; if(show.length>8) h+='<div class="ct">+'+(show.length-8)+'</div>'; }
@@ -2237,10 +2276,10 @@ function carry(id){
 }
 app.addEventListener("click",function(e){
   var tg=e.target;
-  /* phone month grid: a week is too small to work in, so a tap opens that week */
-  if(view==="mo"&&window.matchMedia("(max-width:720px)").matches){
-    var wr=tg.closest(".cal.v-mo .wrow");
-    if(wr&&wr.dataset.wk){ wk=wr.dataset.wk; view="w1"; try{ localStorage.setItem("twk-view","w1"); }catch(_){} quickKey=null; jump=true; closeMenu(); openBoard(); render(); return; }
+  /* phone grid (month, two weeks): a task opens its details, anywhere else opens that week */
+  if(isGrid()&&window.matchMedia("(max-width:720px)").matches){
+    var wr=tg.closest(".cal .wrow");
+    if(wr&&wr.dataset.wk&&!tg.closest(".card")){ wk=wr.dataset.wk; view="w1"; try{ localStorage.setItem("twk-view","w1"); }catch(_){} quickKey=null; jump=true; closeMenu(); openBoard(); render(); return; }
   }
   var tc=tg.closest(".tcard,.card.tc"); if(tc){ leaveTeam(); mid=tc.dataset.mid; openMember(); render(); return; }
   var btn=tg.closest("[data-act]"), card=tg.closest(".card");
@@ -2439,7 +2478,14 @@ function menuAct(b,root){
   else if(m==="mv"){ if(f.task.from+d<0||f.task.to+d>6){ hist.pop(); return ""; } f.task.from+=d; f.task.to+=d; keep=true; }
   else if(m==="rs"){ var nt=f.task.to+d; if(nt<f.task.from||nt>6){ hist.pop(); return ""; } f.task.to=nt; keep=true; }
   else if(m==="collab"){ hist.pop(); closeMenu(); openCollabDlg(f.task.id); return "away"; }
-  else if(m==="subs"){ hist.pop(); openSubs[f.task.id]=true; refSub=f.task.id; closeMenu(); render(); return "away"; }
+  else if(m==="subs"){
+    hist.pop(); openSubs[f.task.id]=true; refSub=f.task.id; closeMenu();
+    if(isGrid()){ /* chips have no room for subtasks: go to that task's week */
+      var sw=WK[f.wk]&&(isDay(f.sub)||f.sub==="spans")?f.wk:(weeks().filter(function(k){ return perIn(k,[f.task]).length; })[0]||wk);
+      wk=sw; view="w1"; try{ localStorage.setItem("twk-view","w1"); }catch(_){} quickKey=null; openBoard();
+    }
+    render(); return "away";
+  }
   else if(m==="rep"){ if(isDay(f.sub)) setRepeat(f,b.dataset.f); }
   else if(m==="dup"){ var c=clone(f.task); c.id=nid(); c.done=false; delete c.carried; delete c.rid; delete c.late; if(c.subs) c.subs.forEach(function(q){ q.id=nid(); q.done=false; }); if(f.sub==="co") c.owner=mid; f.arr.splice(f.idx+1,0,c); }
   else if(m==="del"){ f.arr.splice(f.idx,1); selId=null; }

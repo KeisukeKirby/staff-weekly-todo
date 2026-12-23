@@ -497,6 +497,45 @@ body{overflow-x:clip;max-width:100%}
   .cell.wkoff{display:none}
   .lower.half .memo{order:-1} /* memo sits right under the week's tasks */
 }
+/* ---- phone: month as a calendar grid of small chips, two weeks as two columns ---- */
+@media (max-width:720px){
+  .cal.v-mo{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .cal.v-mo .whead{display:grid;background:#f9f8f8}
+  .cal.v-mo .whead div{padding:4px 0;text-align:center;font-size:11px}
+  .cal.v-mo .wrow{margin:0;border-top:1px solid var(--line);cursor:pointer;background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7) - 1px),var(--line) calc(100%/var(--n,7)))}
+  .cal.v-mo .wlabel,.cal.v-mo .chead,.cal.v-mo .dadd,.cal.v-mo .dnum .n{display:none}
+  .cal.v-mo .dnums{display:grid}
+  .cal.v-mo .dnum{padding:3px 0 1px;justify-content:center;font-size:12px}
+  .cal.v-mo .dnum b{margin:0;padding:1px 6px}
+  .cal.v-mo .spans{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));padding:0;min-height:0}
+  .cal.v-mo .spans .card{grid-column:var(--gc);margin:1px}
+  .cal.v-mo .cells{display:grid}
+  .cal.v-mo .cell,.cal.v-mo .cell.wkoff{display:flex;min-height:58px;padding:0 1px 4px;border-bottom:0;border-radius:0;gap:2px}
+  .cal.v-mo .cell.out{display:flex;background:rgba(249,248,248,.75)}
+  .cal.v-mo .cell .drop{gap:2px;min-height:0}
+  .cal.v-mo .card,.cal.v-mo .card.cm{pointer-events:none;display:block;min-height:0;padding:1px 3px;border:0;border-left:3px solid var(--st);border-radius:3px;background:var(--tint,#e9edf3);font-size:10.5px;line-height:1.45;font-weight:600;white-space:nowrap;overflow:hidden}
+  .cal.v-mo .card.c-white{background:#e9edf3}
+  .cal.v-mo .card.cm.k-other{background:#dfe2e7}
+  .cal.v-mo .card.tc.c-white{background:var(--mc,#e9edf3)}
+  .cal.v-mo .card .tx{display:inline;font-size:10.5px!important;white-space:nowrap}
+  .cal.v-mo .card .ck,.cal.v-mo .card .more,.cal.v-mo .card .meta,.cal.v-mo .card .subs,.cal.v-mo .card .rg,.cal.v-mo .card .pin{display:none}
+  .cal.v-mo .card.tc .who{display:inline;font-size:9px;min-width:0;padding:0 2px;margin-right:2px;background:rgba(255,255,255,.7)!important;border-radius:2px}
+  .cal.v-mo .holb{font-size:9.5px;line-height:1.45;padding:1px 3px;margin:0;border-radius:3px;white-space:nowrap;overflow:hidden}
+  .cal.v-mo .holb b{margin-left:2px}
+  .cal.v-mo .cell.hol,.cal.v-mo .cell.today{border-radius:0}
+  .cal.v-w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;align-items:start}
+  .cal.v-w2 .wrow{min-width:0;margin-bottom:0}
+  .cal.v-w2 .cell{padding:6px 0 8px}
+  .cal.v-w2 .chead{font-size:13px;gap:4px;flex-wrap:wrap}
+  .cal.v-w2 .card{font-size:14px;padding:6px 4px 6px 6px;gap:5px}
+  .cal.v-w2 .card .tx{font-size:14px}
+  .cal.v-w2 .more{width:22px}
+  .cal.v-w2 .meta{padding-left:0}
+  .cal.v-w2 .dadd{font-size:13px;padding:6px 2px}
+  .cal.v-w2 .holb{font-size:11.5px;padding:3px 6px}
+  .cal.v-w2 .card.tc .tx{font-size:13px}
+  .cal.v-w2 .spans .card .rg{flex-basis:100%;order:9;align-self:auto;padding-left:2px}
+}
 /* Reaching the end of a sideways strip must not drag the page along. Pinch zoom stays available. */
 .chips,.pscroll,.tscroll{overscroll-behavior-x:contain}
 </style>
@@ -1613,7 +1652,7 @@ function wkCols(k){
 function weekHTML(k,ed){
   var a=fromKey(k), w=WK[k], sh=SK[k], tk=keyOf(new Date());
   var cmEd=ed&&sh&&sh.loaded&&!sh.err;
-  var h='<div class="wrow"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
+  var h='<div class="wrow" data-wk="'+k+'"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
   DAYS.forEach(function(dk,i){
     if(i>=NC) return;
     var d=addDays(a,i), arr=w.data.days[dk].concat(coDay(keyOf(d))), dn=arr.filter(function(x){ return x.done; }).length;
@@ -1672,7 +1711,7 @@ function tcHTML(x,ids,isSpan,k,kind){
   ids=ids.filter(function(id){ return staff[id]; }); if(!ids.length&&kind!=="ev") return "";
   var line=x.text.split("\n")[0], gc=isSpan?'--gc:'+(Math.min(x.from,NC-1)+1)+' / '+(Math.min(x.to,NC-1)+2)+';':'';
   var cls=kind==="ev"?'c-'+(KCOL[x.cat]||"white")+' cm k-'+(x.cat||"other"):(kind==="co"?'c-purple':'c-white');
-  var h='<div class="card tc '+cls+(x.done&&kind!=="ev"?' done':'')+(x.cl?' cl':'')+(x.cr?' cr':'')+'"'+(ids.length?' data-mid="'+esc(ids[0])+'"':'')+' style="'+gc+(kind==="p"?'--st:'+strongOf(ids[0]):'')+'"'+(ids.length?' role="button" tabindex="0"':'')+'>';
+  var h='<div class="card tc '+cls+(x.done&&kind!=="ev"?' done':'')+(x.cl?' cl':'')+(x.cr?' cr':'')+'"'+(ids.length?' data-mid="'+esc(ids[0])+'"':'')+' style="'+gc+(kind==="p"?'--st:'+strongOf(ids[0])+';--mc:'+colorOf(ids[0]):'')+'"'+(ids.length?' role="button" tabindex="0"':'')+'>';
   if(kind==="ev") h+='<span class="pin">📌</span>';
   ids.forEach(function(id){ h+='<span class="who" style="background:'+esc(colorOf(id))+'" title="'+esc(dispName(id))+'">'+esc(whoTag(id))+'</span>'; });
   h+='<div class="tx notranslate" translate="no"'+trAttr(line)+'>'+(x.done&&kind!=="ev"?'✓ ':'')+fmt(tr(line))+'</div>';
@@ -1703,7 +1742,7 @@ function teamCalHTML(ids){
   if(view==="mo"){ h+='<div class="whead">'; DN[lang].forEach(function(x,i){ if(i<NC) h+='<div class="'+(i>4?'we':'')+'">'+esc(x)+'</div>'; }); h+='</div>'; }
   ws.forEach(function(k){
     var a=fromKey(k);
-    h+='<div class="wrow"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
+    h+='<div class="wrow" data-wk="'+k+'"><div class="wlabel">'+esc(md(a)+" 〜 "+md(addDays(a,6)))+'</div><div class="dnums">';
     DAYS.forEach(function(dk,i){
       if(i>=NC) return;
       var d=addDays(a,i), arr=dayOf(k,i), dn=arr.filter(function(p){ return p[0].done; }).length;
@@ -2114,6 +2153,11 @@ function carry(id){
 }
 app.addEventListener("click",function(e){
   var tg=e.target;
+  /* phone month grid: a week is too small to work in, so a tap opens that week */
+  if(view==="mo"&&window.matchMedia("(max-width:720px)").matches){
+    var wr=tg.closest(".cal.v-mo .wrow");
+    if(wr&&wr.dataset.wk){ wk=wr.dataset.wk; view="w1"; try{ localStorage.setItem("twk-view","w1"); }catch(_){} quickKey=null; jump=true; closeMenu(); openBoard(); render(); return; }
+  }
   var tc=tg.closest(".tcard,.card.tc"); if(tc){ leaveTeam(); mid=tc.dataset.mid; openMember(); render(); return; }
   var btn=tg.closest("[data-act]"), card=tg.closest(".card");
   if(btn){

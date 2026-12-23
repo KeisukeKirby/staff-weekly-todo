@@ -119,7 +119,7 @@ main{padding:14px 24px 80px}
 .seg button.k-sale{border-left-color:#f08a3c}.seg button.k-meet{border-left-color:#4a90e2}.seg button.k-event{border-left-color:#57b46a}.seg button.k-other{border-left-color:#8a9099}
 .seg button.on.k-sale{background:var(--orange);border-color:#f08a3c}.seg button.on.k-meet{background:var(--blue);border-color:#4a90e2}
 .seg button.on.k-event{background:var(--green);border-color:#57b46a}.seg button.on.k-other{background:#eceef1;border-color:#8a9099}
-#menu .seg.k2 button{font-size:11.5px;padding:6px 2px;border-left-width:5px}
+:is(#menu,.mnu) .seg.k2 button{font-size:11.5px;padding:6px 2px;border-left-width:5px}
 .cell.hol,.cell.hol.today{background:rgba(214,69,69,.09)}
 .dnum.hol b,.dnum.hol .wd{color:#c0392b;font-weight:700}
 .holb{font-size:11px;line-height:1.35;font-weight:700;color:#fff;background:#d64545;border-radius:5px;padding:2px 6px;word-break:break-word}
@@ -249,18 +249,18 @@ html,body{background:#f7f8fa}
 .qbtn:hover{background:#255cb0}
 #menu{position:fixed;z-index:70;background:#fff;border:1px solid #e3e5e9;border-radius:12px;box-shadow:0 8px 28px rgba(16,24,40,.2);padding:8px;width:236px}
 #menu[hidden]{display:none}
-#menu .ml{font-size:11px;font-weight:700;color:var(--mute);padding:6px 6px 4px}
-#menu .sw{display:flex;gap:6px;padding:2px 6px 6px}
-#menu .sw button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d5d9df;cursor:pointer;padding:0}
-#menu .sw button.on{box-shadow:0 0 0 2px var(--ink)}
-#menu .dg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 6px 6px}
-#menu .dg button{border:1px solid #e3e5e9;background:#fff;border-radius:8px;padding:6px 0;font-size:12px;font-weight:700;cursor:pointer}
-#menu .dg button:hover{border-color:var(--accent2)}
-#menu .dg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#menu .mi{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:8px;font-size:14px;cursor:pointer}
-#menu .mi:hover{background:#f1f2f4}
-#menu .mi.red{color:#c0392b}
-#menu hr{border:0;border-top:1px solid #eceef1;margin:6px 0}
+:is(#menu,.mnu) .ml{font-size:11px;font-weight:700;color:var(--mute);padding:6px 6px 4px}
+:is(#menu,.mnu) .sw{display:flex;gap:6px;padding:2px 6px 6px}
+:is(#menu,.mnu) .sw button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d5d9df;cursor:pointer;padding:0}
+:is(#menu,.mnu) .sw button.on{box-shadow:0 0 0 2px var(--ink)}
+:is(#menu,.mnu) .dg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 6px 6px}
+:is(#menu,.mnu) .dg button{border:1px solid #e3e5e9;background:#fff;border-radius:8px;padding:6px 0;font-size:12px;font-weight:700;cursor:pointer}
+:is(#menu,.mnu) .dg button:hover{border-color:var(--accent2)}
+:is(#menu,.mnu) .dg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+:is(#menu,.mnu) .mi{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:8px;font-size:14px;cursor:pointer}
+:is(#menu,.mnu) .mi:hover{background:#f1f2f4}
+:is(#menu,.mnu) .mi.red{color:#c0392b}
+:is(#menu,.mnu) hr{border:0;border-top:1px solid #eceef1;margin:6px 0}
 #dlg .lg{display:flex;gap:6px;margin-bottom:14px}
 #dlg .lg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:700;font-size:14px;cursor:pointer}
 #dlg .lg button.on{border-color:var(--accent);background:var(--accent);color:#fff}
@@ -410,11 +410,11 @@ header.top h1{font-size:20px;font-weight:600;letter-spacing:0}
 .sa{width:100%;border:0;border-bottom:1px solid transparent;background:transparent;font-size:12px;padding:3px 0;outline:none}
 .sa:focus{border-bottom-color:var(--accent)}
 #menu{max-height:calc(100vh - 16px);overflow-y:auto}
-#menu .pf{display:grid;grid-template-columns:1fr;gap:6px;padding:2px 8px 6px}
-#menu .pf label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
-#menu .pf input{border:1px solid #cfcbcb;border-radius:6px;padding:5px 6px;font-size:13px;color:var(--ink);background:#fff;width:146px}
-#menu .pf button{border:0;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;font-size:13px;padding:7px;cursor:pointer}
-#menu .dg.r4{grid-template-columns:repeat(4,1fr)}
+:is(#menu,.mnu) .pf{display:grid;grid-template-columns:1fr;gap:6px;padding:2px 8px 6px}
+:is(#menu,.mnu) .pf label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+:is(#menu,.mnu) .pf input{border:1px solid #cfcbcb;border-radius:6px;padding:5px 6px;font-size:13px;color:var(--ink);background:#fff;width:146px}
+:is(#menu,.mnu) .pf button{border:0;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;font-size:13px;padding:7px;cursor:pointer}
+:is(#menu,.mnu) .dg.r4{grid-template-columns:repeat(4,1fr)}
 .qwho{max-width:30%}
 .frame.stats{margin-top:16px}
 .tscroll{overflow-x:auto}
@@ -477,8 +477,8 @@ table.st td.av{box-shadow:inset 3px 0 0 #cfcbcb}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
 .seg button:hover{border-color:var(--accent2)}
-#menu .seg{gap:4px;padding:0 6px 6px}
-#menu .seg button{border:1px solid #e3e5e9;border-radius:8px;padding:6px 0;font-size:12px}
+:is(#menu,.mnu) .seg{gap:4px;padding:0 6px 6px}
+:is(#menu,.mnu) .seg button{border:1px solid #e3e5e9;border-radius:8px;padding:6px 0;font-size:12px}
 .seg button.on.l3,.lv.l3{background:#fde8e8;border-color:#e0a09a;color:#c0392b}
 .seg button.on.l2,.lv.l2{background:#fdf1d6;border-color:#e2c078;color:#8a5a00}
 .seg button.on.l1,.lv.l1{background:#e8eef6;border-color:#b9c6d8;color:#44566e}
@@ -505,6 +505,16 @@ body{overflow-x:clip;max-width:100%}
 .dtx{border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:15px;line-height:1.5;font-weight:600;white-space:pre-wrap;word-break:break-word;outline:none;background:#fff;min-height:1.5em}
 .dtx[contenteditable="true"]:focus{border-color:var(--accent2)}
 .dtx:not([contenteditable="true"]){background:#f9f8f8}
+#dlg .dmenu{margin:12px -6px 0;border-top:1px solid #eceef1;padding-top:6px}
+#dlg .mnu .pf label{margin:0;font-weight:400}
+#dlg .mnu .pf input{width:62%;padding:7px 8px;font-size:14px}
+#dlg .mnu .pf button{padding:9px;font-size:14px}
+#dlg .mnu .dg button,#dlg .mnu .seg button{padding:9px 0;font-size:13px}
+#dlg .mnu .ml{font-size:12px}
+#dlg .nta.sm{min-height:84px}
+#dlg .row.stk{position:sticky;bottom:-20px;background:#fff;margin:14px -20px -20px;padding:10px 20px 16px;border-top:1px solid #eceef1;border-radius:0 0 16px 16px;align-items:center}
+#dlg .row.stk .dn{margin-right:auto;background:#e7f6ec;border-color:#9fd3b0;color:#1d7a3e;font-weight:700}
+#dlg .row.stk .dn.un{background:#fff;border-color:var(--line);color:var(--mute)}
 .chip.admc{display:none}
 @media (max-width:720px){ .chip.admc{display:flex} }
 /* ---- phone: month as a calendar grid of small chips, two weeks as two columns ---- */
@@ -599,7 +609,7 @@ function tryReload(){
 
 /* ---------- i18n ---------- */
 var L={
-ja:{tNote:"メモ",tNotePh:"このタスクのメモ（手順・連絡先・進み具合など）",tClose:"閉じる",tDetail:"詳細",tName:"内容",repDet:"繰り返しの詳細",repDows:"曜日（複数選べます）",repByDate:"日付で指定",repByNth:"第◯曜日で指定",setTeam:"チームを設定",teamName:"チーム名",teamP:"同じチーム名のメンバーは、お互いのボードを見られます（編集はできません）。空欄にするとチームから外れます。",peerRO:"同じチームのメンバーのボードです（閲覧のみ）",lgP:"個人のタスク",lgT:"チーム（コラボ）タスク",lgE:"イベント・お知らせ",evTitle:"予定を追加（全員に表示）",evText:"予定の内容",evKind:"種類",needKind:"種類を選んでください",kSale:"販売イベント系",kMeet:"社内会議系",kEvent:"社内行事・アナウンス系",kOther:"その他",holiday:"祝日",owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
+ja:{tNote:"メモ",tNotePh:"このタスクのメモ（手順・連絡先・進み具合など）",tClose:"閉じる",tDetail:"詳細",tName:"内容",tDone:"完了にする",tUndone:"未完了に戻す",repDet:"繰り返しの詳細",repDows:"曜日（複数選べます）",repByDate:"日付で指定",repByNth:"第◯曜日で指定",setTeam:"チームを設定",teamName:"チーム名",teamP:"同じチーム名のメンバーは、お互いのボードを見られます（編集はできません）。空欄にするとチームから外れます。",peerRO:"同じチームのメンバーのボードです（閲覧のみ）",lgP:"個人のタスク",lgT:"チーム（コラボ）タスク",lgE:"イベント・お知らせ",evTitle:"予定を追加（全員に表示）",evText:"予定の内容",evKind:"種類",needKind:"種類を選んでください",kSale:"販売イベント系",kMeet:"社内会議系",kEvent:"社内行事・アナウンス系",kOther:"その他",holiday:"祝日",owner:"オーナー",ownerOnly:"オーナー以外は、サブタスクの追加と編集だけができます",subWho:"担当",subNo:"担当なし",subEdit:"クリックして編集",collab:"コラボレーター",collabNote:"選んだ人のボードにも同じタスクが表示され、変更・完了・削除は作成したオーナーだけができます。ほかの人はサブタスクの追加と編集ができます。",collabRep:"コラボレーターがいるタスクは繰り返しにできません。",repOne:"繰り返しは、開始日と終了日が同じときに選べます。",newTask:"＋ タスクを追加",tkTitle:"タスクを追加",tkText:"タスクの内容",tkDay:"日付",tkWho:"担当",imp:"重要度",urg:"緊急度",impS:"重要",urgS:"緊急",optional:"任意",lv3:"高",lv2:"中",lv1:"低",needText:"タスクの内容を入力してください。",subs:"サブタスク",addSub:"＋ サブタスク",rep:"繰り返し",rNone:"なし",rDaily:"毎日",rWeekly:"毎週",rMonthly:"毎月",fromAdmin:"管理者から",everyone:"全員",assigned:"割り当てました",lateFrom:"繰り越し",stats:"達成率（直近6週間）",avg:"平均",v1:"1週間",v2:"2週間",vm:"1か月",mPrevW:"前の週へ移動",mNextW:"次の週へ移動",menu:"メニュー",mColor:"色",mMove:"別の日へ移動",pFrom:"開始日",pTo:"終了日",pSet:"この期間にする",perLong:"期間は1年以内で指定してください",mPeriod:"期間",dup:"複製",quickPh:"タスクを入力して Enter",addBtn:"追加",common:"共通の予定",addCommon:"＋ 予定（全員に表示）",team:"チーム全体",me:"自分",staff:"スタッフ",thisWeek:"今週",plan:"今週の予定",ev:"＋ 行事・予定",add:"＋ タスクを追加",
   prev:"先週の実績",pdone:"実施",pundone:"未完了",carryAll:"未完了を今週へ持ち越す",carried:"持ち越し済",carry1:"今週へ持ち越す",
   review:"今週の振り返り・課題",good:"振り返り",issues:"課題・問題点",memo:"メモ（週をまたいで残ります）",addNote:"＋ 追加",
   done:"完了",today:"今日",saved:"保存済み",saving:"保存中…",loading:"読み込み中…",noconn:"保存データに接続できません",
@@ -612,10 +622,10 @@ ja:{tNote:"メモ",tNotePh:"このタスクのメモ（手順・連絡先・進�
   badPin:"PINが違います",pinRule:"PINは数字4〜8桁で入力してください",nameRule:"名前を入力してください（30文字まで）",errGen:"エラーが発生しました。通信状況を確認してください。",
   logout:"この端末からログアウト",admin:"管理者モード",adminOff:"管理者モードを終了",adminSet:"管理者PINを新しく設定（数字6〜12桁）",adminEnter:"管理者PIN",adminRule:"数字6〜12桁で入力してください",
   adminOn:"管理者モード：全員のボードを編集できます",mkAdmin:"管理者にする",rmAdmin:"管理者から外す",mkAdminP:"は自分のPINで管理者モードを使えるようになります。全員のボードの閲覧・編集、タスクの割り当て、PINの再設定ができます。メンバーの削除と管理者の指定はできません。",rmAdminP:"の管理者権限を外します。",isAdmin:"管理者",resetPin:"PINを再設定",newPin:"新しいPIN（数字4〜8桁）",remove:"メンバーを削除",removeP:"のボードとタスクをすべて削除します。元に戻せません。",removeGo:"削除する",back:"戻る",login:"ログイン",register:"登録",doneMsg:"完了しました",
-  hint:"○ を押すと完了／タスクを押すと詳細（内容・メモ）／⋯ で日付の移動・複製・削除／カードはドラッグでも移動できます",
+  hint:"○ を押すと完了／タスクを押すと詳細（内容・メモ・日付の移動・繰り返し・完了・複製・削除）／カードはドラッグでも移動できます",
   none:"なし",noTasks:"まだタスクがありません",todayTasks:"今日のタスク",left:"残り",ph:"入力…",
   tColor:"色を変える",tBold:"太字",tPrev:"前の日へ",tNext:"次の日へ",tShort:"1日短く",tLong:"1日延ばす",tDel:"削除",noPrev:"先週の記録はありません"},
-en:{tNote:"Notes",tNotePh:"Notes for this task (steps, contacts, progress…)",tClose:"Close",tDetail:"Details",tName:"Title",repDet:"Repeat details",repDows:"Days of the week (choose one or more)",repByDate:"By date",repByNth:"By weekday (e.g. 2nd Tue)",setTeam:"Set team",teamName:"Team name",teamP:"Members with the same team name can see each other's boards (view only). Leave empty to take the member off the team.",peerRO:"A teammate's board (view only)",lgP:"Personal task",lgT:"Team (shared) task",lgE:"Event / announcement",evTitle:"Add an event (shown to everyone)",evText:"Event",evKind:"Type",needKind:"Choose a type",kSale:"Sales event",kMeet:"Internal meeting",kEvent:"Company event / announcement",kOther:"Other",holiday:"Holiday",owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
+en:{tNote:"Notes",tNotePh:"Notes for this task (steps, contacts, progress…)",tClose:"Close",tDetail:"Details",tName:"Title",tDone:"Mark done",tUndone:"Mark not done",repDet:"Repeat details",repDows:"Days of the week (choose one or more)",repByDate:"By date",repByNth:"By weekday (e.g. 2nd Tue)",setTeam:"Set team",teamName:"Team name",teamP:"Members with the same team name can see each other's boards (view only). Leave empty to take the member off the team.",peerRO:"A teammate's board (view only)",lgP:"Personal task",lgT:"Team (shared) task",lgE:"Event / announcement",evTitle:"Add an event (shown to everyone)",evText:"Event",evKind:"Type",needKind:"Choose a type",kSale:"Sales event",kMeet:"Internal meeting",kEvent:"Company event / announcement",kOther:"Other",holiday:"Holiday",owner:"Owner",ownerOnly:"Only the owner can change this task. You can add and edit subtasks.",subWho:"Assignee",subNo:"No assignee",subEdit:"Click to edit",collab:"Collaborators",collabNote:"The task also appears on their boards. Only the owner who created it can change, complete or delete it. The others can add and edit subtasks.",collabRep:"A task with collaborators cannot repeat.",repOne:"Repeat is available when the start and end dates are the same.",newTask:"+ Add a task",tkTitle:"Add a task",tkText:"Task",tkDay:"Day",tkWho:"Assignee",imp:"Importance",urg:"Urgency",impS:"Importance",urgS:"Urgency",optional:"optional",lv3:"High",lv2:"Medium",lv1:"Low",needText:"Please enter the task.",subs:"Subtasks",addSub:"+ Subtask",rep:"Repeat",rNone:"None",rDaily:"Daily",rWeekly:"Weekly",rMonthly:"Monthly",fromAdmin:"From admin",everyone:"Everyone",assigned:"Assigned",lateFrom:"Carried over",stats:"Completion rate (last 6 weeks)",avg:"Avg",v1:"1 week",v2:"2 weeks",vm:"Month",mPrevW:"Move to previous week",mNextW:"Move to next week",menu:"Menu",mColor:"Colour",mMove:"Move to another day",pFrom:"Start",pTo:"End",pSet:"Set period",perLong:"A period can be up to one year",mPeriod:"Period",dup:"Duplicate",quickPh:"Type a task and press Enter",addBtn:"Add",common:"Shared event",addCommon:"+ Event (shown to everyone)",team:"Whole team",me:"Me",staff:"Staff",thisWeek:"This week",plan:"This Week's Plan",ev:"+ Event",add:"+ Add a task",
   prev:"Last Week's Results",pdone:"Done",pundone:"Not finished",carryAll:"Carry unfinished tasks to this week",carried:"Carried over",carry1:"Carry to this week",
   review:"This Week's Review & Issues",good:"Review",issues:"Issues & Problems",memo:"Memo (stays across weeks)",addNote:"+ Add",
   done:"done",today:"Today",saved:"Saved",saving:"Saving…",loading:"Loading…",noconn:"Can't reach saved data",
@@ -628,10 +638,10 @@ en:{tNote:"Notes",tNotePh:"Notes for this task (steps, contacts, progress…)",t
   badPin:"Wrong PIN",pinRule:"PIN must be 4–8 digits",nameRule:"Enter a name (up to 30 characters)",errGen:"Something went wrong. Check your connection.",
   logout:"Log out on this device",admin:"Admin mode",adminOff:"Leave admin mode",adminSet:"Set a new admin PIN (6–12 digits)",adminEnter:"Admin PIN",adminRule:"Must be 6–12 digits",
   adminOn:"Admin mode: you can edit everyone's board",mkAdmin:"Make admin",rmAdmin:"Remove admin rights",mkAdminP:"can use admin mode with their own PIN: see and edit everyone's board, assign tasks and reset PINs. They cannot remove members or choose admins.",rmAdminP:": admin rights will be removed.",isAdmin:"Admin",resetPin:"Reset PIN",newPin:"New PIN (4–8 digits)",remove:"Remove member",removeP:": the board and all tasks will be deleted. This cannot be undone.",removeGo:"Delete",back:"Back",login:"Log in",register:"Register",doneMsg:"Done",
-  hint:"Tap ○ to complete / tap a task for details (title, notes) / ⋯ to move, duplicate, delete / drag cards to move",
+  hint:"Tap ○ to complete / tap a task for details (title, notes, move, repeat, done, duplicate, delete) / drag cards to move",
   none:"None",noTasks:"No tasks yet",todayTasks:"Today's tasks",left:"left",ph:"Type…",
   tColor:"Change colour",tBold:"Bold",tPrev:"Move to previous day",tNext:"Move to next day",tShort:"One day shorter",tLong:"One day longer",tDel:"Delete",noPrev:"No record for last week"},
-th:{tNote:"บันทึก",tNotePh:"บันทึกของงานนี้ (ขั้นตอน ผู้ติดต่อ ความคืบหน้า…)",tClose:"ปิด",tDetail:"รายละเอียด",tName:"หัวข้อ",repDet:"รายละเอียดการทำซ้ำ",repDows:"วันในสัปดาห์ (เลือกได้หลายวัน)",repByDate:"ตามวันที่",repByNth:"ตามวันในสัปดาห์ (เช่น อังคารที่ 2)",setTeam:"ตั้งทีม",teamName:"ชื่อทีม",teamP:"สมาชิกที่มีชื่อทีมเดียวกันจะดูบอร์ดของกันและกันได้ (ดูอย่างเดียว) เว้นว่างเพื่อนำออกจากทีม",peerRO:"บอร์ดของเพื่อนร่วมทีม (ดูอย่างเดียว)",lgP:"งานส่วนตัว",lgT:"งานทีม (ทำร่วมกัน)",lgE:"กิจกรรม/ประกาศ",evTitle:"เพิ่มกำหนดการ (แสดงให้ทุกคน)",evText:"รายละเอียดกำหนดการ",evKind:"ประเภท",needKind:"กรุณาเลือกประเภท",kSale:"อีเวนต์ขาย",kMeet:"ประชุมภายใน",kEvent:"กิจกรรม/ประกาศของบริษัท",kOther:"อื่น ๆ",holiday:"วันหยุด",owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการ (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
+th:{tNote:"บันทึก",tNotePh:"บันทึกของงานนี้ (ขั้นตอน ผู้ติดต่อ ความคืบหน้า…)",tClose:"ปิด",tDetail:"รายละเอียด",tName:"หัวข้อ",tDone:"ทำเสร็จแล้ว",tUndone:"ยังไม่เสร็จ",repDet:"รายละเอียดการทำซ้ำ",repDows:"วันในสัปดาห์ (เลือกได้หลายวัน)",repByDate:"ตามวันที่",repByNth:"ตามวันในสัปดาห์ (เช่น อังคารที่ 2)",setTeam:"ตั้งทีม",teamName:"ชื่อทีม",teamP:"สมาชิกที่มีชื่อทีมเดียวกันจะดูบอร์ดของกันและกันได้ (ดูอย่างเดียว) เว้นว่างเพื่อนำออกจากทีม",peerRO:"บอร์ดของเพื่อนร่วมทีม (ดูอย่างเดียว)",lgP:"งานส่วนตัว",lgT:"งานทีม (ทำร่วมกัน)",lgE:"กิจกรรม/ประกาศ",evTitle:"เพิ่มกำหนดการ (แสดงให้ทุกคน)",evText:"รายละเอียดกำหนดการ",evKind:"ประเภท",needKind:"กรุณาเลือกประเภท",kSale:"อีเวนต์ขาย",kMeet:"ประชุมภายใน",kEvent:"กิจกรรม/ประกาศของบริษัท",kOther:"อื่น ๆ",holiday:"วันหยุด",owner:"เจ้าของ",ownerOnly:"เฉพาะเจ้าของเท่านั้นที่แก้ไขงานนี้ได้ คุณเพิ่มและแก้ไขงานย่อยได้",subWho:"ผู้รับผิดชอบ",subNo:"ไม่ระบุ",subEdit:"คลิกเพื่อแก้ไข",collab:"ผู้ร่วมงาน",collabNote:"งานนี้จะแสดงบนบอร์ดของคนที่เลือกด้วย เฉพาะเจ้าของที่สร้างงานเท่านั้นที่แก้ไข ทำเสร็จ หรือลบได้ คนอื่นเพิ่มและแก้ไขงานย่อยได้",collabRep:"งานที่มีผู้ร่วมงานตั้งให้เกิดซ้ำไม่ได้",repOne:"ตั้งให้เกิดซ้ำได้เมื่อวันเริ่มและวันสิ้นสุดเป็นวันเดียวกัน",newTask:"+ เพิ่มงาน",tkTitle:"เพิ่มงาน",tkText:"รายละเอียดงาน",tkDay:"วันที่",tkWho:"ผู้รับผิดชอบ",imp:"ความสำคัญ",urg:"ความเร่งด่วน",impS:"สำคัญ",urgS:"ด่วน",optional:"ไม่บังคับ",lv3:"สูง",lv2:"กลาง",lv1:"ต่ำ",needText:"กรุณากรอกรายละเอียดงาน",subs:"งานย่อย",addSub:"+ งานย่อย",rep:"เกิดซ้ำ",rNone:"ไม่มี",rDaily:"ทุกวัน",rWeekly:"ทุกสัปดาห์",rMonthly:"ทุกเดือน",fromAdmin:"จากผู้ดูแล",everyone:"ทุกคน",assigned:"มอบหมายแล้ว",lateFrom:"ยกมา",stats:"อัตราความสำเร็จ (6 สัปดาห์ล่าสุด)",avg:"เฉลี่ย",v1:"1 สัปดาห์",v2:"2 สัปดาห์",vm:"1 เดือน",mPrevW:"ย้ายไปสัปดาห์ก่อน",mNextW:"ย้ายไปสัปดาห์ถัดไป",menu:"เมนู",mColor:"สี",mMove:"ย้ายไปวันอื่น",pFrom:"วันเริ่ม",pTo:"วันสิ้นสุด",pSet:"ตั้งช่วงวันที่",perLong:"กำหนดช่วงได้ไม่เกิน 1 ปี",mPeriod:"ช่วงเวลา",dup:"ทำซ้ำ",quickPh:"พิมพ์งานแล้วกด Enter",addBtn:"เพิ่ม",common:"กำหนดการร่วม",addCommon:"+ กำหนดการ (แสดงให้ทุกคน)",team:"ทั้งทีม",me:"ฉัน",staff:"พนักงาน",thisWeek:"สัปดาห์นี้",plan:"แผนงานสัปดาห์นี้",ev:"+ กิจกรรม/นัดหมาย",add:"+ เพิ่มงาน",
   prev:"ผลงานสัปดาห์ที่แล้ว",pdone:"ทำแล้ว",pundone:"ยังไม่เสร็จ",carryAll:"ย้ายงานที่ยังไม่เสร็จมาสัปดาห์นี้",carried:"ย้ายแล้ว",carry1:"ย้ายมาสัปดาห์นี้",
   review:"ทบทวนและปัญหาของสัปดาห์นี้",good:"ทบทวน",issues:"ปัญหา / สิ่งที่ต้องแก้ไข",memo:"โน้ต (อยู่ต่อทุกสัปดาห์)",addNote:"+ เพิ่ม",
   done:"เสร็จ",today:"วันนี้",saved:"บันทึกแล้ว",saving:"กำลังบันทึก…",loading:"กำลังโหลด…",noconn:"เชื่อมต่อข้อมูลไม่ได้",
@@ -644,7 +654,7 @@ th:{tNote:"บันทึก",tNotePh:"บันทึกของงานน�
   badPin:"PIN ไม่ถูกต้อง",pinRule:"PIN ต้องเป็นตัวเลข 4–8 หลัก",nameRule:"กรุณากรอกชื่อ (ไม่เกิน 30 ตัวอักษร)",errGen:"เกิดข้อผิดพลาด กรุณาตรวจสอบการเชื่อมต่อ",
   logout:"ออกจากระบบในเครื่องนี้",admin:"โหมดผู้ดูแล",adminOff:"ออกจากโหมดผู้ดูแล",adminSet:"ตั้ง PIN ผู้ดูแลใหม่ (ตัวเลข 6–12 หลัก)",adminEnter:"PIN ผู้ดูแล",adminRule:"ต้องเป็นตัวเลข 6–12 หลัก",
   adminOn:"โหมดผู้ดูแล: แก้ไขบอร์ดของทุกคนได้",mkAdmin:"ตั้งเป็นผู้ดูแล",rmAdmin:"ยกเลิกสิทธิ์ผู้ดูแล",mkAdminP:"จะใช้โหมดผู้ดูแลด้วย PIN ของตัวเองได้: ดูและแก้ไขบอร์ดของทุกคน มอบหมายงาน และรีเซ็ต PIN ได้ แต่ลบสมาชิกหรือตั้งผู้ดูแลไม่ได้",rmAdminP:": สิทธิ์ผู้ดูแลจะถูกยกเลิก",isAdmin:"ผู้ดูแล",resetPin:"รีเซ็ต PIN",newPin:"PIN ใหม่ (ตัวเลข 4–8 หลัก)",remove:"ลบสมาชิก",removeP:": บอร์ดและงานทั้งหมดจะถูกลบ ไม่สามารถกู้คืนได้",removeGo:"ลบ",back:"กลับ",login:"เข้าสู่ระบบ",register:"ลงทะเบียน",doneMsg:"เรียบร้อย",
-  hint:"แตะ ○ เมื่อเสร็จ / แตะงานเพื่อดูรายละเอียด (หัวข้อ บันทึก) / ⋯ เพื่อย้าย ทำซ้ำ ลบ / ลากการ์ดเพื่อย้ายได้",
+  hint:"แตะ ○ เมื่อเสร็จ / แตะงานเพื่อดูรายละเอียด (หัวข้อ บันทึก ย้าย ทำซ้ำ เสร็จ ลบ) / ลากการ์ดเพื่อย้ายได้",
   none:"ไม่มี",noTasks:"ยังไม่มีงาน",todayTasks:"งานวันนี้",left:"เหลือ",ph:"พิมพ์…",
   tColor:"เปลี่ยนสี",tBold:"ตัวหนา",tPrev:"ย้ายไปวันก่อนหน้า",tNext:"ย้ายไปวันถัดไป",tShort:"สั้นลง 1 วัน",tLong:"ยาวขึ้น 1 วัน",tDel:"ลบ",noPrev:"ไม่มีข้อมูลสัปดาห์ที่แล้ว"}
 };
@@ -1357,7 +1367,7 @@ function cardHTML(x,k,ed){
   if(x.note) h+='<span class="nti" title="'+esc(t("tNote"))+'">📝</span>';
   if(isSpan){ var a=fromKey(wof(k)); h+='<span class="rg">'+esc(isP?md(fromKey(x.start))+(x.end>x.start?"–"+md(fromKey(x.end)):""):md(addDays(a,x.from))+(x.to>x.from?"–"+md(addDays(a,x.to)):""))+'</span>'; }
   if(ed&&lock){ if(!(x.subs&&x.subs.length)) h+='<button class="more" type="button" data-act="subs" title="'+esc(t("subs"))+'" aria-label="'+esc(t("subs"))+'">☑</button>'; }
-  else if(ed) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
+  else if(ed&&!hasDetail(sb)) h+='<button class="more" type="button" data-act="menu" title="'+esc(t("menu"))+'" aria-label="'+esc(t("menu"))+'">⋯</button>';
   var meta='';
   if(x.late) meta+='<span class="late" title="'+esc(t("lateFrom"))+'">↪ '+esc(md(fromKey(x.late)))+'</span>';
   meta+=lvHTML(x);
@@ -2047,11 +2057,11 @@ function pruneRule(old,nu,keepId){
     if(ch) save(WK[k]);
   });
 }
-/* details of one task: its name and a free-text note; whoever may not edit the task can still read both */
+/* details of one task: name, note, every setting the ⋯ menu had, and done. Whoever may not edit can still read name and note */
 function openNoteDlg(id,foc){
   var f=findTask(id); if(!f) return;
   var ed=canEdit()&&!lockedT(f);
-  dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
+  closeMenu(); dlgClose(); dlg.classList.add("tsk"); dlg.hidden=false;
   box.appendChild(el("h2","",t("tDetail")));
   box.appendChild(el("div","dlb",t("tName")));
   var ti=el("div","dtx notranslate"); ti.setAttribute("translate","no"); ti.innerHTML=fmt(f.task.text);
@@ -2062,20 +2072,44 @@ function openNoteDlg(id,foc){
   box.appendChild(ti);
   var base=toMd(ti);
   box.appendChild(el("div","dlb","📝 "+t("tNote")));
-  var ta=el("textarea","nta"); ta.maxLength=2000; ta.rows=7; ta.value=f.task.note||""; ta.readOnly=!ed; ta.placeholder=ed?t("tNotePh"):"—";
+  var ta=el("textarea","nta sm"); ta.maxLength=2000; ta.rows=3; ta.value=f.task.note||""; ta.readOnly=!ed; ta.placeholder=ed?t("tNotePh"):"—";
   box.appendChild(ta);
-  var row=el("div","row");
+  /* writes the typed name and note; true when something was saved */
+  function commit(){
+    var raw=toMd(ti), tv=raw.replace(/\u00a0/g," ").replace(/\n+$/,""), v=ta.value.replace(/\s+$/,""), f2=findTask(id);
+    if(!f2||lockedT(f2)) return false;
+    var tch=raw!==base&&!!tv.trim()&&tv!==f2.task.text, nch=(f2.task.note||"")!==v;
+    if(!(tch||nch)||!begin()) return false;
+    if(tch) f2.task.text=tv.slice(0,2000);
+    if(nch){ if(v) f2.task.note=v; else delete f2.task.note; }
+    save(f2.o); return true;
+  }
+  if(ed&&hasDetail(f.sub)){
+    var dm=el("div","dmenu mnu"); dm.innerHTML=menuHTML(f,true); box.appendChild(dm);
+    dm.addEventListener("change",function(e){ pfSync(dm,e); });
+    dm.addEventListener("click",function(e){
+      var b=e.target.closest("[data-m]"); if(!b) return;
+      var m=b.dataset.m, ch=commit(), st=box.scrollTop;
+      menuId=id; var r=menuAct(b,dm); menuId=null;
+      if(r==="away"){ if(m==="subs") dlgClose(); if(ch&&m!=="subs") render(); return; }
+      if(!r){ if(ch) render(); if(findTask(id)){ openNoteDlg(id); box.scrollTop=st; } return; }
+      if(m==="dup"||m==="del"||m==="moveto"||m==="wkmove"||m==="period"||!findTask(id)){ dlgClose(); return; }
+      openNoteDlg(id); box.scrollTop=st;
+    });
+  }
+  var row=el("div","row stk");
+  if(ed&&hasDetail(f.sub)&&!isCm(f.sub)){
+    var dn=el("button","nb dn"+(f.task.done?" un":""),f.task.done?"↩ "+t("tUndone"):"✓ "+t("tDone")); dn.type="button";
+    dn.addEventListener("click",function(){
+      commit(); var f2=findTask(id); dlgClose();
+      if(f2&&!lockedT(f2)&&begin()){ f2.task.done=!f2.task.done; save(f2.o); }
+      render();
+    });
+    row.appendChild(dn);
+  }
   var c=el("button","nb",ed?t("cancel"):t("tClose")); c.type="button"; c.addEventListener("click",dlgClose); row.appendChild(c);
   if(ed){
-    var ok=el("button","nb on",t("ok")); ok.type="button"; ok.addEventListener("click",function(){
-      var raw=toMd(ti), tv=raw.replace(/\u00a0/g," ").replace(/\n+$/,""), v=ta.value.replace(/\s+$/,""), f2=findTask(id); dlgClose();
-      if(!f2||lockedT(f2)) return;
-      var tch=raw!==base&&!!tv.trim()&&tv!==f2.task.text, nch=(f2.task.note||"")!==v;
-      if(!(tch||nch)||!begin()) return;
-      if(tch) f2.task.text=tv.slice(0,2000);
-      if(nch){ if(v) f2.task.note=v; else delete f2.task.note; }
-      save(f2.o); render();
-    }); row.appendChild(ok);
+    var ok=el("button","nb on",t("ok")); ok.type="button"; ok.addEventListener("click",function(){ var ch=commit(); dlgClose(); if(ch) render(); }); row.appendChild(ok);
   }
   box.appendChild(row);
   if(ed&&foc) ta.focus();
@@ -2315,6 +2349,14 @@ function openMenu(id,anchor){
   var f=findTask(id); if(!f||!canEdit()||lockedT(f)) return;
   if(menuId===id){ closeMenu(); return; }
   menuId=id;
+  menu.innerHTML=menuHTML(f); menu.hidden=false;
+  var r=anchor.getBoundingClientRect(), mw=236, mh=menu.offsetHeight;
+  var x=Math.min(window.innerWidth-mw-8,Math.max(8,r.right-mw)), y=r.bottom+6;
+  if(y+mh>window.innerHeight-8) y=Math.max(8,r.top-mh-6);
+  menu.style.left=x+"px"; menu.style.top=y+"px";
+}
+/* inDlg: the block sits inside the details box, which already has the note */
+function menuHTML(f,inDlg){
   var h='';
   if(f.sub==="cper"){
     h+='<div class="ml">'+esc(t("evKind"))+'</div><div class="seg k2">';
@@ -2355,29 +2397,28 @@ function openMenu(id,anchor){
     if(WK[nw]) h+='<button class="mi" type="button" data-m="wkmove" data-d="1">↓ '+esc(t("mNextW"))+'</button>';
   }
   if((isDay(f.sub)||f.sub==="per"||f.sub==="co")&&(f.sub==="co"||collabIds().length)) h+='<button class="mi" type="button" data-m="collab">👥 '+esc(t("collab"))+'</button>';
-  h+='<button class="mi" type="button" data-m="note">📝 '+esc(t("tNote"))+'</button>';
+  if(!inDlg) h+='<button class="mi" type="button" data-m="note">📝 '+esc(t("tNote"))+'</button>';
   h+='<hr><button class="mi" type="button" data-m="dup">⧉ '+esc(t("dup"))+'</button><button class="mi red" type="button" data-m="del">✕ '+esc(t("tDel"))+'</button>';
-  menu.innerHTML=h; menu.hidden=false;
-  var r=anchor.getBoundingClientRect(), mw=236, mh=menu.offsetHeight;
-  var x=Math.min(window.innerWidth-mw-8,Math.max(8,r.right-mw)), y=r.bottom+6;
-  if(y+mh>window.innerHeight-8) y=Math.max(8,r.top-mh-6);
-  menu.style.left=x+"px"; menu.style.top=y+"px";
+  return h;
 }
 menu.addEventListener("click",function(e){
-  var b=e.target.closest("[data-m]"); if(!b||!menuId) return;
-  if(b.dataset.m==="repdet"){ var rid0=menuId; closeMenu(); openRepDlg(rid0); return; }
-  if(b.dataset.m==="note"){ var nid0=menuId; closeMenu(); openNoteDlg(nid0,true); return; }
+  var b=e.target.closest("[data-m]"); if(b&&menuId) menuAct(b,menu);
+});
+/* runs one menu button. Returns "away" (another box took over), "ok" (changed), "keep" (changed, stay open) or "" */
+function menuAct(b,root){
+  if(b.dataset.m==="repdet"){ var rid0=menuId; closeMenu(); openRepDlg(rid0); return "away"; }
+  if(b.dataset.m==="note"){ var nid0=menuId; closeMenu(); openNoteDlg(nid0,true); return "away"; }
   var f=findTask(menuId);
-  if(!f||!begin()){ closeMenu(); return; }
+  if(!f||!begin()){ closeMenu(); return ""; }
   var m=b.dataset.m, d=+b.dataset.d, keep=false;
-  if(lockedT(f)){ hist.pop(); closeMenu(); setStatus(t("ownerOnly")); return; }
+  if(lockedT(f)){ hist.pop(); closeMenu(); setStatus(t("ownerOnly")); return ""; }
   if(m==="period"){
-    var p0=menu.querySelector(".p0").value, p1=menu.querySelector(".p1").value;
-    if(!isDate(p0)||!isDate(p1)){ hist.pop(); return; }
+    var p0=root.querySelector(".p0").value, p1=root.querySelector(".p1").value;
+    if(!isDate(p0)||!isDate(p1)){ hist.pop(); return ""; }
     if(p1<p0){ var ps=p0; p0=p1; p1=ps; }
-    if(p1>keyOf(addDays(fromKey(p0),366))){ hist.pop(); setStatus(t("perLong")); return; }
-    var pd=datesOf(f); if(pd&&pd[0]===p0&&pd[1]===p1){ hist.pop(); closeMenu(); return; }
-    if(!setPeriod(f,p0,p1)){ hist.pop(); setStatus(t("loading")); return; }
+    if(p1>keyOf(addDays(fromKey(p0),366))){ hist.pop(); setStatus(t("perLong")); return ""; }
+    var pd=datesOf(f); if(pd&&pd[0]===p0&&pd[1]===p1){ hist.pop(); closeMenu(); return ""; }
+    if(!setPeriod(f,p0,p1)){ hist.pop(); setStatus(t("loading")); return ""; }
   }
   else if(m==="color") f.task.color=b.dataset.c;
   else if(m==="kind"){ if(CATS.indexOf(b.dataset.v)>=0){ f.task.cat=b.dataset.v; f.task.color=KCOL[f.task.cat]; } }
@@ -2385,36 +2426,38 @@ menu.addEventListener("click",function(e){
   else if(m==="moveto"){ if(b.dataset.k!==f.sub&&isDay(b.dataset.k)){ f.arr.splice(f.idx,1); WK[f.wk].data.days[b.dataset.k].push(f.task); } }
   else if(m==="wkmove"){
     var tw=WK[keyOf(addDays(fromKey(f.wk),7*d))];
-    if(!tw){ hist.pop(); return; }
+    if(!tw){ hist.pop(); return ""; }
     f.arr.splice(f.idx,1);
     if(f.sub==="spans") tw.data.spans.push(f.task); else tw.data.days[f.sub].push(f.task);
     save(tw);
   }
   else if((m==="mv"||m==="rs")&&f.task.start){
     var ne=keyOf(addDays(fromKey(f.task.end),d)), ns=m==="mv"?keyOf(addDays(fromKey(f.task.start),d)):f.task.start;
-    if(ne<ns){ hist.pop(); return; }
+    if(ne<ns){ hist.pop(); return ""; }
     f.task.start=ns; f.task.end=ne; keep=true;
   }
-  else if(m==="mv"){ if(f.task.from+d<0||f.task.to+d>6){ hist.pop(); return; } f.task.from+=d; f.task.to+=d; keep=true; }
-  else if(m==="rs"){ var nt=f.task.to+d; if(nt<f.task.from||nt>6){ hist.pop(); return; } f.task.to=nt; keep=true; }
-  else if(m==="collab"){ hist.pop(); closeMenu(); openCollabDlg(f.task.id); return; }
-  else if(m==="subs"){ hist.pop(); openSubs[f.task.id]=true; refSub=f.task.id; closeMenu(); render(); return; }
+  else if(m==="mv"){ if(f.task.from+d<0||f.task.to+d>6){ hist.pop(); return ""; } f.task.from+=d; f.task.to+=d; keep=true; }
+  else if(m==="rs"){ var nt=f.task.to+d; if(nt<f.task.from||nt>6){ hist.pop(); return ""; } f.task.to=nt; keep=true; }
+  else if(m==="collab"){ hist.pop(); closeMenu(); openCollabDlg(f.task.id); return "away"; }
+  else if(m==="subs"){ hist.pop(); openSubs[f.task.id]=true; refSub=f.task.id; closeMenu(); render(); return "away"; }
   else if(m==="rep"){ if(isDay(f.sub)) setRepeat(f,b.dataset.f); }
   else if(m==="dup"){ var c=clone(f.task); c.id=nid(); c.done=false; delete c.carried; delete c.rid; delete c.late; if(c.subs) c.subs.forEach(function(q){ q.id=nid(); q.done=false; }); if(f.sub==="co") c.owner=mid; f.arr.splice(f.idx+1,0,c); }
   else if(m==="del"){ f.arr.splice(f.idx,1); selId=null; }
-  if(keep){ var dd=datesOf(f), i0=menu.querySelector(".p0"), i1=menu.querySelector(".p1"); if(dd&&i0&&i1){ i0.value=dd[0]; i1.value=dd[1]; } }
+  if(keep){ var dd=datesOf(f), i0=root.querySelector(".p0"), i1=root.querySelector(".p1"); if(dd&&i0&&i1){ i0.value=dd[0]; i1.value=dd[1]; } }
   save(f.o); if(!keep) closeMenu(); render();
-});
+  return keep?"keep":"ok";
+}
 document.addEventListener("mousedown",function(e){
   if(!menu.hidden&&!menu.contains(e.target)&&!(e.target.closest&&e.target.closest('[data-act="menu"]'))) closeMenu();
 });
 window.addEventListener("scroll",function(e){
   if(menu.hidden||e.target===menu||(menu.contains(document.activeElement)&&document.activeElement.type==="date")) return; closeMenu();
 },true);
-menu.addEventListener("change",function(e){
-  var a=menu.querySelector(".p0"), b=menu.querySelector(".p1"); if(!a||!b||!a.value||!b.value||b.value>=a.value) return;
+function pfSync(root,e){
+  var a=root.querySelector(".p0"), b=root.querySelector(".p1"); if(!a||!b||!a.value||!b.value||b.value>=a.value) return;
   if(e.target===a) b.value=a.value; else a.value=b.value;
-});
+}
+menu.addEventListener("change",function(e){ pfSync(menu,e); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!menu.hidden) closeMenu(); });
 
 /* drag & drop */

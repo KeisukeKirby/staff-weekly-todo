@@ -497,6 +497,8 @@ body{overflow-x:clip;max-width:100%}
   .cell.wkoff{display:none}
   .lower.half .memo{order:-1} /* memo sits right under the week's tasks */
 }
+.chip.admc{display:none}
+@media (max-width:720px){ .chip.admc{display:flex} }
 /* ---- phone: month as a calendar grid of small chips, two weeks as two columns ---- */
 @media (max-width:720px){
   .cal.v-mo{border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -1296,6 +1298,8 @@ function renderChips(){
       (id===myId?(dispName(id)===t("me")?'':'<span class="me">'+esc(t("me"))+'</span>')+(ready&&!mock?'<span class="ed" data-rename="1" role="button" title="'+esc(t("rename"))+'">⚙</span>':''):'')+
       '</button>';
   });
+  /* phone: the way into admin mode was only the small gear on one's own chip */
+  if(ready&&!mock&&myId&&!isOwner) h+='<button class="chip join admc" data-admin="1" type="button">🔑 '+esc(t("admin"))+'</button>';
   if(ready&&!mock&&!myId) h+='<button class="chip join" data-join="1" type="button">'+esc(t("start"))+'</button>';
   document.getElementById("chips").innerHTML=h;
 }
@@ -2416,6 +2420,7 @@ app.addEventListener("drop",function(e){
 document.getElementById("chips").addEventListener("click",function(e){
   if(e.target.closest("[data-rename]")){ e.stopPropagation(); openAccount(); return; }
   if(e.target.closest("[data-join]")){ openWho(); return; }
+  if(e.target.closest("[data-admin]")){ openAdmin(); return; }
   var c=e.target.closest(".chip"); if(!c||!ready) return;
   if(c.dataset.team){ if(team||!isOwner) return; enterTeam(); }
   else{ if(!c.dataset.mid||(!team&&mid===c.dataset.mid)) return; if(memberIds().indexOf(c.dataset.mid)<0) return; leaveTeam(); mid=c.dataset.mid; }

@@ -1716,16 +1716,6 @@ function prevHTML(ed){
    the month's last Saturday (a working day), a weekend day that holds tasks, or an event that lies wholly in the weekend */
 var NC=7;
 function lastSat(d){ return addDays(d,7).getMonth()!==d.getMonth(); }
-function wkCols(k){
-  var a=fromKey(k), w=WK[k], sh=SK[k], n=5;
-  function has(i){ return w.data.days["d"+i].length||coDay(keyOf(addDays(a,i))).length; }
-  if(lastSat(addDays(a,5))||has(5)) n=6;
-  if(has(6)) n=7;
-  var sp=w.data.spans.concat(sh?sh.data.spans:[],CP?perIn(k,CP.data.periods):[],M?perIn(k,M.data.periods):[],
-    CO?perIn(k,CO.data.tasks.filter(function(x){ return x.start!==x.end; })):[]);
-  sp.forEach(function(x){ if(x.from>4) n=Math.max(n,x.to+1); });
-  return n;
-}
 function weekHTML(k,ed){
   var a=fromKey(k), w=WK[k], sh=SK[k], tk=keyOf(new Date());
   var cmEd=ed&&sh&&sh.loaded&&!sh.err;
@@ -1753,8 +1743,8 @@ function weekHTML(k,ed){
   DAYS.forEach(function(dk,i){
     if(i>=NC) return;
     var d=addDays(a,i), key=k+"|"+dk, isT=keyOf(d)===tk;
-    /* phones leave out the weekend, except the month's last Saturday (a working day) and any day that already holds tasks */
-    var off=i>4&&!(i===5&&lastSat(d))&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
+    /* the phone's one-week list leaves out Saturday, except the month's last one (a working day) and one that already holds tasks */
+    var off=i===5&&!lastSat(d)&&!w.data.days[dk].length&&!coDay(keyOf(d)).length;
     h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+(holOf(keyOf(d))?' hol':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(function(arr){ return arr.length?'<span class="n">'+arr.filter(function(x){ return x.done; }).length+'/'+arr.length+'</span>':''; })(w.data.days[dk].concat(coDay(keyOf(d))))+'</div>'+holHTML(d)+'<div class="drop" data-list="'+key+'">';
     var dl=w.data.days[dk].map(function(x){ return [x,key,ed]; }).concat(coDay(keyOf(d)).map(function(x){ return [x,k+"|co",ed&&coOk()]; }));
     byPri(dl,function(p){ return p[0]; }).forEach(function(p){ h+=cardHTML(p[0],p[1],p[2]); });
@@ -1766,7 +1756,7 @@ function boardHTML(){
   var ed=canEdit();
   var h=(ed?quickHTML():'')+(mid&&mid!==myId&&!isOwner?'<div class="ronote">👀 '+esc(dispName(mid))+'：'+esc(t("peerRO"))+'</div>':'')+'<section class="frame plan">';
   if(ed) h+='<div class="fhead"><button class="pill adminp" data-act="addcommon" type="button">'+esc(t("addCommon"))+'</button></div>';
-  NC=5; weeks().forEach(function(k){ if(WK[k]) NC=Math.max(NC,wkCols(k)); });
+  NC=7; /* Sunday is always on the calendar, so the grid is the full Monday-to-Sunday week */
   h+='<div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
   h+=wheadHTML();
   weeks().forEach(function(k){ if(WK[k]) h+=weekHTML(k,ed); });
@@ -1806,12 +1796,7 @@ function teamCalHTML(ids){
     perIn(k,teamCo.filter(function(x){ return x.start!==x.end; })).forEach(function(x){ o.push([x,coWho(x),"co"]); }); return byPri(o,function(p){ return p[0]; }); }
   function dayOf(k,i){ var o=[], d=keyOf(addDays(fromKey(k),i)); ids.forEach(function(id){ teamW[k][id].days["d"+i].forEach(function(x){ o.push([x,[id],"p"]); }); });
     coOn(d).forEach(function(x){ o.push([x,coWho(x),"co"]); }); return byPri(o,function(p){ return p[0]; }); }
-  NC=5;
-  ws.forEach(function(k){
-    if(lastSat(addDays(fromKey(k),5))||dayOf(k,5).length) NC=Math.max(NC,6);
-    if(dayOf(k,6).length) NC=7;
-    spansOf(k).forEach(function(p){ if(p[0].from>4) NC=Math.max(NC,p[0].to+1); });
-  });
+  NC=7;
   var h='<section class="frame plan team">'+teamLegend(ids)+'<div class="pscroll"><div class="pgrid cal v-'+view+'" style="--n:'+NC+'">';
   h+=wheadHTML();
   ws.forEach(function(k){
@@ -1828,7 +1813,7 @@ function teamCalHTML(ids){
     h+='</div><div class="cells">';
     DAYS.forEach(function(dk,i){
       if(i>=NC) return;
-      var d=addDays(a,i), arr=dayOf(k,i), isT=keyOf(d)===tk, off=i>4&&!(i===5&&lastSat(d))&&!arr.length;
+      var d=addDays(a,i), arr=dayOf(k,i), isT=keyOf(d)===tk, off=i===5&&!lastSat(d)&&!arr.length;
       h+='<div class="cell'+(isT?' today':'')+(outM(d)?' out':'')+(off?' wkoff':'')+(holOf(keyOf(d))?' hol':'')+'"><div class="chead"><b>'+esc(md(d)+" ("+DN[lang][i]+")")+'</b>'+(isT?'<span class="tb">'+esc(t("today"))+'</span>':'')+(arr.length?'<span class="n">'+arr.filter(function(p){ return p[0].done; }).length+'/'+arr.length+'</span>':'')+'</div>'+holHTML(d)+'<div class="drop">';
       arr.forEach(function(p){ h+=tcHTML(p[0],p[1],false,k,p[2]); });
       h+='</div></div>';

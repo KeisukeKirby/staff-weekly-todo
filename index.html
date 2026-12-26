@@ -183,6 +183,8 @@ main{padding:14px 24px 80px}
 .adm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 24px 0;font-size:12px;color:var(--mute)}
 .adm:empty{display:none}
 .adm .nb{height:30px;font-size:12px}
+.adm .adesc{flex-basis:100%;order:-1}
+.adm .key{order:-2}
 @media (max-width:900px){
   .lower{grid-template-columns:1fr}
 }
@@ -1346,6 +1348,7 @@ function isEditing(){ var a=document.activeElement; return !!(a&&(a.isContentEdi
 function onRemote(){ if(isEditing()){ defer=true; return; } render(); }
 document.addEventListener("focusout",function(){ setTimeout(function(){ if(defer&&!isEditing()){ defer=false; render(); } },0); });
 
+var admOpen=false;
 function showBanner(){
   var b=document.getElementById("banner"), msg="", btn=false;
   if(stale){
@@ -1359,7 +1362,11 @@ function showBanner(){
   if(btn){ var x=document.createElement("button"); x.type="button"; x.textContent=t("start"); x.addEventListener("click",function(){ openWho(); }); b.appendChild(x); }
   var a=document.getElementById("adm"); a.textContent="";
   if(isOwner&&!mock){
-    var s=document.createElement("span"); s.textContent="🔑 "+t("adminOn"); a.appendChild(s);
+    /* admin tools stay folded behind the key button until asked for */
+    var kb=document.createElement("button"); kb.type="button"; kb.className="nb key"+(admOpen?" on":""); kb.setAttribute("aria-expanded",admOpen?"true":"false");
+    kb.textContent="🔑 "+t("admin")+(admOpen?" ▴":" ▾"); kb.addEventListener("click",function(){ admOpen=!admOpen; showBanner(); }); a.appendChild(kb);
+    if(!admOpen) return;
+    var s=document.createElement("span"); s.className="adesc"; s.textContent=t("adminOn"); a.appendChild(s);
     if(!team&&mid&&staff[mid]){
       var acts=[["resetPin",function(){ openReset(mid); }],["setTeam",function(){ openSetTeam(mid); }]];
       if(isRoot()) acts.push([admins[mid]?"rmAdmin":"mkAdmin",function(){ openSetAdmin(mid,!admins[mid]); }],["remove",function(){ openRemove(mid); }]);

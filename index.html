@@ -588,6 +588,17 @@ body{overflow-x:clip;max-width:100%}
   .cal.v-w1 .chead .n{color:#fff}
   .cal.v-w1 .chead .tb{background:#fff;color:#2f7a2a}
 }
+/* previous / next period: large arrows on either side of the period itself */
+.pnav{display:flex;align-items:center;gap:10px}
+.pnav .nb{flex:none;min-width:44px;height:40px;padding:0 0 3px;font-size:26px;line-height:1;background:var(--accent);border-color:var(--accent);color:#fff}
+.pnav .nb:hover{background:#255bb0;border-color:#255bb0;color:#fff}
+.nav .pnav .range{margin:0;order:0;flex:0 1 auto;text-align:center}
+@media (max-width:720px){
+  .nav .vtabs{order:-2}
+  .pnav{flex-basis:100%;order:-1;margin:2px 0 4px;gap:8px}
+  .pnav .nb{min-width:56px;height:44px}
+  .nav .pnav .range{flex:1 1 auto;min-width:0;white-space:normal}
+}
 /* Reaching the end of a sideways strip must not drag the page along. Pinch zoom stays available. */
 .chips,.pscroll,.tscroll{overscroll-behavior-x:contain}
 </style>
@@ -1387,9 +1398,9 @@ function renderNav(){
   [["w1","v1"],["w2","v2"],["mo","vm"]].forEach(function(p){ h+='<button type="button" data-view="'+p[0]+'" class="'+(view===p[0]?'on':'')+'">'+esc(t(p[1]))+'</button>'; });
   h+='</div>';
   h+='<button class="nb'+(hasToday()?' on':'')+'" data-nav="0" type="button">'+esc(t("today"))+'</button>'+
-    '<button class="nb" data-nav="-1" type="button" aria-label="previous">‹</button>'+
-    '<button class="nb" data-nav="1" type="button" aria-label="next">›</button>'+
-    '<div class="range">'+esc(rangeLabel())+'</div>';
+    '<div class="pnav"><button class="nb" data-nav="-1" type="button" aria-label="previous">‹</button>'+
+    '<div class="range">'+esc(rangeLabel())+'</div>'+
+    '<button class="nb" data-nav="1" type="button" aria-label="next">›</button></div>';
   if(!team&&Object.keys(WK).length){
     var c=0,d=0; Object.keys(WK).forEach(function(k){ var x=countWeek(WK[k].data); c+=x.c; d+=x.d; });
     if(M) M.data.periods.forEach(function(x){ if(Object.keys(WK).some(function(k){ return perIn(k,[x]).length; })){ c++; if(x.done) d++; } });
